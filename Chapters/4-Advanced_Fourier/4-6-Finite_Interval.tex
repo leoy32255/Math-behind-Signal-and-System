@@ -62,22 +62,22 @@
 
 在\refsub{poisson_summation}中，我们指出，周期函数可以视作Schwartz函数的周期延拓，并且周期函数的傅里叶级数的系数正比于紧支函数的傅里叶变换在离散点处的取值。因此，我们希望周期函数的卷积的傅里叶系数也具有类似卷积定理的性质。事实也确实如此。我们先引入以下结论：
 \begin{claim}
-    设$1\le p<\infty$，$1/p+1/q=1$，$f\in L^p(\mathbb{R})$，$g\in L^q(\mathbb{R})$，则$f*g$在$\mathbb{R}$上有限且一致连续。
+    设$1\le p<\infty$，$1/p+1/q=1$，$f\in L^p(\mathbb{R})$，$g\in L^q(\mathbb{R})$，则$f*g$在$\mathbb{R}$上有界且一致连续。
 \end{claim}
+
+将$L^2([0,T])$空间中的周期函数$f,g$视作$L^2(\mathbb{R})$空间中紧支函数的周期延拓，则
+\begin{align}
+    \abs{f*g(x)}&=\frac{1}{T}\abs{\int_0^{T}f(y)g(x-y)\,\dd y}\nonumber\\
+    &\leq \frac{1}{T}\paren{\int_0^{T}\abs{f(y)}^2\,\dd y}^{1/2}\paren{\int_0^{T}\abs{g(x-y)}^2\,\dd y}^{1/2}\nonumber\\
+    &=\frac{1}{T}\norm{f}_2\norm{g}_2<\infty,
+\end{align}
+可以看出$L^2([0,T])$中周期函数的卷积有界且一致连续，从而仍在$L^2([0,T])$中。进一步，有以下定理：
+
 \begin{theorem}[周期函数的卷积定理]
     设$f,g\in L^2([0,T])$，且$f,g$为以$T$为周期的周期函数，记它们的傅里叶级数系数分别为$\{a_n\},\{b_n\}$，则它们的卷积$f*g\in L^2([0,T])$，并且傅里叶级数系数$c_n=a_n b_n$。
 \end{theorem}
 \begin{proof}
-    为了验证$f*g\in L^2([0,T])$，我们说明这个函数是一致连续且有界的。首先，
-    \begin{align}
-        \abs{f*g(x)}&=\frac{1}{T}\abs{\int_0^{T}f(y)g(x-y)\,\dd y}\nonumber\\
-        &\leq \frac{1}{T}\paren{\int_0^{T}\abs{f(y)}^2\,\dd y}^{1/2}\paren{\int_0^{T}\abs{g(x-y)}^2\,\dd y}^{1/2}\nonumber\\
-        &=\frac{1}{T}\norm{f}_2\norm{g}_2<\infty,
-    \end{align}
-    因此$f*g$是有界的。其次，$L^2$空间中，卷积$f*g$是一致连续的，因此是可积的，即
-    \begin{equation}
-        f*g\in L^2([0,T]).
-    \end{equation}
+    已经说明$f*g\in L^2([0,T]).$
 
     记$f,g$的基波角频率为$\displaystyle\omega=\frac{2\pi}{T}$，则
     \begin{align}

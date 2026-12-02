@@ -310,7 +310,7 @@ $\rho-\hat{\mathbf{n}}\cdot\mathbf{b}<0$的情况，将在下一性质指出处�
 
 \subsection{Hankel变换}\label{sub:hankel}
 
-如果说多维傅里叶变换是一维傅里叶变换在多维直角坐标系下的版本，那么\textbf{Hankel变换}则是从一维傅里叶变换的“圆形版本”，它适用于具有\textbf{辐射对称}(radial symmetry)或称\textbf{循环对称}(circular symmetry)特性的函数。Hankel变换需要用到\refsub{bessel}中介绍的第一类Bessel函数。
+如果说多维傅里叶变换是一维傅里叶变换在多维直角坐标系下的版本，那么\textbf{Hankel变换}则是一维傅里叶变换的“圆形版本”，它适用于具有\textbf{辐射对称}(radial symmetry)或称\textbf{循环对称}(circular symmetry)特性的函数。Hankel变换需要用到\refsub{bessel}中介绍的第一类Bessel函数。
 
 \begin{definition}[辐射对称性]
     $f:\mathbb{R}^n\to\mathbb{C}$具有\textbf{辐射对称性}(radial symmetry)，如果
@@ -339,7 +339,7 @@ $\rho-\hat{\mathbf{n}}\cdot\mathbf{b}<0$的情况，将在下一性质指出处�
         \boldsymbol{\omega}\cdot\mathbf{x}=\rho r(\cos\theta\cos\phi+\sin\theta\sin\phi)=\rho r\cos(\phi-\theta),
     \end{equation}
     带入二维傅里叶变换的定义，有：
-    \begin{align}
+    \begin{align}\label{eq-4-5-43}
         \mathcal{F}f(\boldsymbol{\omega})&=\int_{\mathbb{R}^2}f(\mathbf{x})\e^{-\im\boldsymbol{\omega}\cdot\mathbf{x}}\,\dd\mathbf{x}\nonumber\\
         &=\int_0^{\infty}\int_0^{2\pi}f(r)\e^{-\im\rho r\cos(\phi-\theta)}r\,\dd\theta\,\dd r\nonumber\\
         &=\int_0^{\infty}f(r)r\,\dd r\int_0^{2\pi}\e^{-\im\rho r\cos(\phi-\theta)}\,\dd\theta\nonumber\\
@@ -359,7 +359,7 @@ $\rho-\hat{\mathbf{n}}\cdot\mathbf{b}<0$的情况，将在下一性质指出处�
     \begin{equation}
         \int_{0}^{2\pi}\e^{-\im\rho r\cos\theta}\,\dd\theta=2\pi J_0(\rho r),
     \end{equation}
-    带入前一引理的证明中推导的傅里叶变换的表达式，得到：
+    带入前一引理的证明中推导的傅里叶变换的表达\eqref{eq-4-5-43}，得到：
     \begin{align}
         \mathcal{F}f(\boldsymbol{\omega})&=\int_0^{\infty}f(r)r\,\dd r\int_0^{2\pi}\e^{-\im\rho r\cos\theta}\,\dd\theta\nonumber\\
         &=2\pi\int_0^{\infty}f(r)J_0(\rho r)r\,\dd r\nonumber\\
