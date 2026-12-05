@@ -9,7 +9,7 @@
 
 \begin{definition}[常系数线性微分方程]
     一个形如
-    \begin{equation}
+    \begin{equation}\label{eq-3-2-1}
         y^{(n)}(t)+a_{1}y^{(n-1)}(t)+\cdots +a_{n-1} y'(t)+a_n y(t)=f(t)
     \end{equation}
     的微分方程称为\textbf{$n$阶常系数线性微分方程}，其中$f(t)\in C(a,b)$，将$f(t)$称为\textbf{非齐次项}。特别地，如果$f(t)=0$，称之为\textbf{$n$阶常系数线性齐次微分方程}。
@@ -17,7 +17,7 @@
 
 不难看出，如果找到了$n$阶常系数线性齐次微分方程的两个解$y_1,y_2$，则$ay_1+by_2$也是齐次方程的解；另外，如果带入$y=\e^{\lambda t}$并消去这一项，则微分方程化为其\textbf{特征方程}：
 \begin{definition}[特征方程]
-    上述方程对应的特征方程为
+    上述方程\eqref{eq-3-2-1}对应的特征方程为
     \begin{equation}
         \lambda^n+a_{1}\lambda^{n-1}+\cdots+a_{n-1}\lambda+a_n=0.
     \end{equation}
@@ -56,12 +56,12 @@
         y_{\text{h}}(t)=C_1\e^{\lambda_1 t}+C_2\e^{\lambda_2 t}.
     \end{equation}
     根据解的线性性，可以将方程拆分为：
-    \begin{equation}
+    \begin{equation}\label{eq-3-2-6}
         y''-3y'+2y=2\e^{-x}\cos x,\quad y''-3y'+2y=\e^{2x}(4x+5).
     \end{equation}
-    对于前一个方程，$-1+\im$不是特征根，设方程特解为$y_{\text{p}}(t)=\e^{-x}(A\cos x+B\sin x)$，带入原方程可得$\displaystyle A=\frac{1}{5},\ B=-\frac{1}{5}$，即$\displaystyle y_{\text{p}}(t)=\frac{1}{5}\e^{-x}(\cos x-\sin x)$。
+    对于上面的第一个方程，$-1+\im$不是特征根，设方程特解为$y_{\text{p}}(t)=\e^{-x}(A\cos x+B\sin x)$，带入原方程可得$\displaystyle A=\frac{1}{5},\ B=-\frac{1}{5}$，即$\displaystyle y_{\text{p}}(t)=\frac{1}{5}\e^{-x}(\cos x-\sin x)$。
 
-    对后一个方程，$2$是一重特征根，设方程特解为$y_{\text{p}}(t)=\e^{2x}x(ax+b)$，带入原方程可得$a=2,\ b=1$，即$y_{\text{p}}(t)=\e^{2x}x(2x+1)$。
+    对于式\eqref{eq-3-2-6}中的后一个方程，$2$是一重特征根，设方程特解为$y_{\text{p}}(t)=\e^{2x}x(ax+b)$，带入原方程可得$a=2,\ b=1$，即$y_{\text{p}}(t)=\e^{2x}x(2x+1)$。
 
     将齐次解与特解相加，得到完全解：
     \begin{align}
@@ -103,14 +103,14 @@
 
 \begin{example}[三种响应划分方式的区别]
     由微分方程及初始条件
-    \begin{equation}
+    \begin{equation}\label{eq-3-2-10}
         y'+2y=10+\e^{-t},\quad y(0)=1,
     \end{equation}
     特征方程$\lambda+2=0$的解为$\lambda=-2$，从而有齐次解（自由响应）$y_{\text{h}}(t)=C\e^{-2t}$（$C$为常数）及特解（强迫响应）$y_{\text{p}}(t)=5+\e^{-t}$，完全解为
     \begin{equation}
         y(t)=y_{\text{h}}(t)+y_{\text{p}}(t)=C\e^{-2t}+5+\e^{-t}.
     \end{equation}
-    带入$y(0)=1$得$C+6=1,\ C=-5$，因此齐次解为$y_{\text{h}}(t)=-5\e^{-2t}$，完全解为
+    将式\eqref{eq-3-2-10}中的初始条件$y(0)=1$代入上式得$C+6=1,\ C=-5$，因此齐次解为$y_{\text{h}}(t)=-5\e^{-2t}$，完全解为
     \begin{equation}
         y(t)=-5\e^{-2t}+5+\e^{-t}.
     \end{equation}
@@ -158,31 +158,31 @@
     由常系数线性微分方程描述的系统总是因果线性时不变系统，不论初始状态是否为$0$。
 \end{definition}
 
-以线性时不变系统的视角来看微分方程，自然会想到求这个系统的单位脉冲响应，也就是说，令方程右侧的激励信号为$\delta$，看所得响应$h(t)$，这样，根据\cref{prop:LTI_conv}，不论方程右侧的激励$e(t)$变为何种形式，都可以直接求出零状态响应$r_{\zs}(t)=(h*e)(t)$，只要再叠加上零输入响应，就可以得到任意给定初始状态下方程的解，这是一个一劳永逸的工作。
+以线性时不变系统的视角来看微分方程，自然会想到求这个系统的单位脉冲响应，也就是说，令方程右侧的激励信号为$\delta$，看所得响应$h(t)$，这样，根据\cref{prop:LTI_conv}及卷积式\eqref{eq-3-1-23}，不论方程右侧的激励$e(t)$变为何种形式，都可以直接求出零状态响应$r_{\zs}(t)=(h*e)(t)$，只要再叠加上零输入响应，就可以得到任意给定初始状态下方程的解，这是一个一劳永逸的工作。
 
 这种处理常系数线性微分方程的方法称为\textbf{基本解法}或\textbf{Green函数法}，单位脉冲响应$h(t)$被称为\textbf{基本解}(fundamental solution)或\textbf{Green函数}。历史上，数学家格林（Green）在1828年关于电势和磁势的论文中首次提出了这种方法并用它来处理带有边界条件的线性偏微分方程。
 
 那么，如何求这个单位脉冲响应呢？我们直接考虑初始条件为$0$的情况，对于微分方程
-\begin{equation}
+\begin{equation}\label{eq-3-2-17}
     r^{(n)}+a_{1}r^{(n-1)}+\cdots +a_{n-1} r'+a_n r=\delta,
 \end{equation}
-要使等式右边出现$\delta$，$r(t)$中一定含有$\delta$及其导数、积分，根据\refsub{general_distributions}中的结果，$u'=\delta$，而$u(t)$的各阶积分及其线性组合可以用$P(t)u(t)$来表示，其中$P(t)$是$t$的多项式，因此可以假定
+要使上式右边出现$\delta$，$r(t)$中一定含有$\delta$及其导数、积分，根据\refsub{general_distributions}中的式\eqref{eq-2-4-10}，$u'=\delta$，而$u(t)$的各阶积分及其线性组合可以用$P(t)u(t)$来表示，其中$P(t)$是$t$的多项式，因此可以假定
 \begin{equation}\label{eq:ode_ansatz}
     r(t)=f_1(t)u(t)+f_2(t)\delta(t)+f_3(t)\delta'(t)+\cdots.
 \end{equation}
-我们知道，$\delta$具有采样性质：$\delta(t)f(t)=\delta(t)f(0)$，还推导过$\delta'$与函数的乘积公式：
+我们知道，$\delta$具有式\eqref{eq-2-4-7}所示的采样性质：$\delta(t)f(t)=\delta(t)f(0)$，还推导过$\delta'$与函数的乘积公式\eqref{eq-2-4-13}：
 \begin{equation}
     g\delta'=g(0)\delta'-g'(0)\delta.
 \end{equation}
-不难想象，$\delta$的各阶导数与函数的乘积都是类似的（可以通过归纳法验证这一点），于是\refeqn{ode_ansatz}简化为
+不难想象，$\delta$的各阶导数与函数的乘积都是类似的（可以通过归纳法验证这一点），于是式\eqref{eq:ode_ansatz}简化为
 \begin{equation}
     r(t)=f(t)u(t)+a_1\delta+a_2\delta'+\cdots.
 \end{equation}
-我们知道，分布与函数乘积的求导也满足Leibniz法则，运用这一点，将上式带入激励取为$\delta$的微分方程，可以通过待定系数法求出各个系数，并得到关于$f(t)$的常规的微分方程。很明显，我们不总是需要$\delta$及其高阶导数项，为此需要研究取到$u(t)$的几阶导数就足以完成基于待定系数法的求解，我们通过一个简单的例子来说明这个问题。
+我们知道，分布与函数乘积的求导也满足Leibniz法则，运用这一点，将上式带入激励取为$\delta$的微分方程\eqref{eq-3-2-17}，可以通过待定系数法求出各个系数，并得到关于$f(t)$的常规的微分方程。很明显，我们不总是需要$\delta$及其高阶导数项，为此需要研究取到$u(t)$的几阶导数就足以完成基于待定系数法的求解，我们通过一个简单的例子来说明这个问题。
 
 \begin{example}
     求微分方程
-    \begin{equation}
+    \begin{equation}\label{eq-3-2-21}
         r''(t)+3r'(t)+2r(t)=e(t)
     \end{equation}
     的单位脉冲响应。
@@ -192,7 +192,7 @@
         r'(t)&=f'(t)u(t)+f(t)\delta=f'(t)u(t)+f(0)\delta,\\
         r''(t)&=f''(t)u(t)+f'(t)\delta+f(0)\delta'=f''(t)u(t)+f'(0)\delta+f(0)\delta'.
     \end{align}
-    再带入原方程：
+    再带入原方程\eqref{eq-3-2-21}：
     \begin{align}
         &\phantom{=}r''(t)+3r'(t)+2r(t)\nonumber\\
         &=\sbr{f''(t)u(t)+f'(0)\delta+f(0)\delta'}+3\sbr{f'(t)u(t)+f(0)\delta}+2\sbr{f(t)u(t)}\nonumber\\
@@ -253,7 +253,7 @@
 下面通过一个例子来说明这一求解方法：
 \begin{example}
     设系统由微分方程
-    \begin{equation}
+    \begin{equation}\label{eq-3-2-32}
         r''(t)+3r'(t)+2r(t)=e''(t)+e(t)
     \end{equation}
     描述，求其单位脉冲响应。
@@ -262,7 +262,7 @@
     \begin{equation}
         r_{\text{h}}(t)=C_1 \e^{-t}+C_2 \e^{-2t}.
     \end{equation}
-    将$\delta$带入右式得到$\delta''+\delta$，为了使左式也出现$\delta''$，设单位脉冲响应为
+    将$\delta$代入式\eqref{eq-3-2-32}右侧得到$\delta''+\delta$，为了使左式也出现$\delta''$，设单位脉冲响应为
     \begin{equation}
         h(t)=r_{\text{h}}(t)u(t)+C\delta,
     \end{equation}
@@ -271,7 +271,7 @@
         h'(t)&=r_{\text{h}}'(t)u(t)+r_{\text{h}}(0)\delta+C\delta',\\
         h''(t)&=r_{\text{h}}''(t)u(t)+r_{\text{h}}'(0)\delta+r_{\text{h}}(0)\delta'+C\delta''.
     \end{align}
-    带入原方程左侧得到：
+    带入原方程\eqref{eq-3-2-32}左侧得到：
     \begin{align}
         \LHS&=\paren{r_{\text{h}}''(t)u(t)+r_{\text{h}}'(0)\delta+r_{\text{h}}(0)\delta'+C\delta''}\nonumber\\
         &\quad+3\paren{r_{\text{h}}'(t)u(t)+r_{\text{h}}(0)\delta+C\delta'}\nonumber\\
@@ -303,13 +303,13 @@
         \sum_{k=0}^{n}a_{k} r^{(n-k)}(t)=\sum_{l=0}^{m}b_{l} \mathrm{e}^{(m-l)}(t)
     \end{equation}
     的单位脉冲响应（其中$a_0=b_0=1$），则该微分方程的通解为
-    \begin{equation}
+    \begin{equation}\label{eq-3-2-42}
         r(t)=(h*e)(t)+y_{\text{h}}(t),
     \end{equation}
     其中$y_{\text{h}}(t)$是对应齐次方程的齐次解。
 \end{theorem}
 
-从数学上，这个结果是令人满意的，但从系统的角度来说，这个通解公式不够用：我们总是只能知道当前时刻以前的激励，甚至只能知道一个有限的时间段上的激励，而卷积$(h*e)(t)$需要知道全时域上的激励；即便仅仅考虑理论计算，在$t$时刻的响应$r(t)$的表达式中引入$t$时刻以后的激励，也是违反因果性的。为了解决这个问题，我们来考察带初值条件的方程的通解公式：
+从数学上，这个结果是令人满意的，但从系统的角度来说，这个通解公式\eqref{eq-3-2-42}不够用：我们总是只能知道当前时刻以前的激励，甚至只能知道一个有限的时间段上的激励，而卷积$(h*e)(t)$需要知道全时域上的激励；即便仅仅考虑理论计算，在$t$时刻的响应$r(t)$的表达式中引入$t$时刻以后的激励，也是违反因果性的。为了解决这个问题，我们来考察带初值条件的方程的通解公式：
 
 \begin{theorem}
     设$h(t)$为微分方程
@@ -321,7 +321,7 @@
         r(0)=r_0,\quad r'(0)=r_1,\quad \cdots,\quad r^{(n-1)}(0)=r_{n-1}
     \end{equation}
     的齐次解为$y_{\text{h}}(t)$，则这个带初值条件的微分方程的通解为
-    \begin{equation}
+    \begin{equation}\label{eq-3-2-45}
         r(t)=\int_{0}^{t}h(s)e(t-s)\,\dd s + y_{\text{h}}(t).
     \end{equation}
 \end{theorem}

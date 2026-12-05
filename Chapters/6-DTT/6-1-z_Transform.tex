@@ -35,14 +35,14 @@
     \begin{align}
         \mathcal{Z}\braces{\cos(\Omega n)u[n]} & =\frac{1}{2}\paren{\mathcal{Z}\braces{\e^{\im\Omega n}u[n]}+\mathcal{Z}\braces{\e^{-\im\Omega n}u[n]}}\nonumber \\
                                                & =\frac{1}{2}\paren{\frac{z}{z-\e^{\im\Omega}}+\frac{z}{z-\e^{-\im\Omega}}}\nonumber                             \\
-                                               & =\frac{z(z-\cos\Omega)}{z^2-2z\cos\Omega+1},\quad \abs{z}>1.
+                                               & =\frac{z(z-\cos\Omega)}{z^2-2z\cos\Omega+1},\quad \abs{z}>1.\label{eq-6-1-5}
     \end{align}
 \end{example}
 \begin{example}[单边正弦序列的z变换]\label{exmp:casual_sin_z}
     \begin{align}
         \mathcal{Z}\braces{\sin(\Omega n)u[n]} & =\frac{1}{2\im}\paren{\mathcal{Z}\braces{\e^{\im\Omega n}u[n]}-\mathcal{Z}\braces{\e^{-\im\Omega n}u[n]}}\nonumber \\
                                                & =\frac{1}{2\im}\paren{\frac{z}{z-\e^{\im\Omega}}-\frac{z}{z-\e^{-\im\Omega}}}\nonumber                             \\
-                                               & =\frac{z\sin\Omega}{z^2-2z\cos\Omega+1},\quad \abs{z}>1.
+                                               & =\frac{z\sin\Omega}{z^2-2z\cos\Omega+1},\quad \abs{z}>1.\label{eq-6-1-6}
     \end{align}
 \end{example}
 
@@ -53,7 +53,7 @@
         \ROC=\braces{z\in\mathbb{C}\;\middle|\;r<\abs{z}<R},
     \end{equation}
     其中
-    \begin{equation}
+    \begin{equation}\label{eq-6-1-8}
         r=\varlimsup_{n\to\infty}\abs{x[n]}^{\frac{1}{n}},\quad R=\paren{\varlimsup_{n\to\infty}\abs{x[-n]}^{\frac{1}{n}}}^{-1}.
     \end{equation}
 \end{definition}
@@ -138,13 +138,13 @@
         \mathcal{Z}\braces{x[nM]}=\sum_{n=-\infty}^{\infty}x[nM]z^{-n}=\sum_{m=nM}x[m]z^{-m/M}\quad(m=nM).
     \end{equation}
     为了处理$m$只能取$n$的整数倍的情况，我们引入\textbf{离散选择函数}：
-    \begin{equation}
+    \begin{equation}\label{eq-6-1-15}
         \shah_M[m]=\frac{1}{M}\sum_{k=0}^{M-1}\e^{\im\frac{2\pi}{M}km}=\begin{dcases}
             1, & \text{if}\ m=nM,  \\
             0, & \text{otherwise}.
         \end{dcases}
     \end{equation}
-    可以利用等比数列求和公式验证上述结论。带入上式并交换求和次序，得到
+    可以利用等比数列求和公式验证上述结论。将上式代入并交换求和次序，得到
     \begin{align}
         \mathcal{Z}\braces{x[nM]} & =\sum_{m=-\infty}^{\infty}x[m]z^{-m/M}\shah_M[m]\nonumber                                                              \\
                                   & =\frac{1}{M}\sum_{k=0}^{M-1}\sum_{m=-\infty}^{\infty}x[m]\paren{z^{\frac{1}{M}}\e^{-\im\frac{2\pi}{M}k}}^{-m}\nonumber \\
@@ -287,13 +287,13 @@ $f(z)$在$\infty$处的性质是通过$f(1/z)$在$z=0$处的性质来研究的�
     \end{itemize}
 \end{definition}
 
-需要注意，无穷远点的留数并不是$c_{-1}$。本质上，留数就是在环绕数为$1$的围道上进行复线积分的结果。取充分大的\textbf{顺时针}圆周$C^-_R:t\mapsto R\e^{-\im t},\ t\in[0,2\pi]$为围道，使得$C^-_R$外只有$\infty$一个极点（可行性由奇点孤立保证），则$\mathrm{Ind}_{C^-_R}(\infty)=1$\footnote{从围道内部看上去，围道的正向是顺时针时，从围道外部（包括无穷远点）看上去是逆时针的，因此环绕数为$1$。学过球极投影的读者可以更好地理解这一点：在Riemann球面上，如果两点位于围道两侧（例如这里的无穷远点与有限极点），计算环绕数时，曲线的正向是相反的。}，根据留数定理，有
+需要注意，无穷远点的留数并不是$c_{-1}$。本质上，留数就是在环绕数为$1$的围道上进行复线积分的结果。取充分大的\textbf{顺时针}圆周$C^-_R:t\mapsto R\e^{-\im t},\ t\in[0,2\pi]$为围道，使得$C^-_R$外只有$\infty$一个极点（可行性由奇点孤立保证），则$\mathrm{Ind}_{C^-_R}(\infty)=1$\footnote{从围道内部看上去，围道的正向是顺时针时，从围道外部（包括无穷远点）看上去是逆时针的，因此环绕数为$1$。学过球极投影的读者可以更好地理解这一点：在Riemann球面上，如果两点位于围道两侧（例如这里的无穷远点与有限极点），计算环绕数时，曲线的正向是相反的。}，根据留数定理中的式\eqref{eq-5-1-39}，有
 \begin{equation}\label{eq:res_infty}
     \Res(f,\infty)=\frac{1}{2\pi\im}\oint_{C^-_R}f(z)\,\dd z.
 \end{equation}
 尽管现在要把$f$展开为$\infty$处的Laurent级数，但在做积分时我们仅仅切换了围道的定向，保留下来的是$f$在$\infty$处的展开式中$1/z$的系数的相反数，即\textbf{无穷远点的留数是$-c_{1}$}。
 
-在\refeqn{res_infty}中，做变量代换
+在式\eqref{eq:res_infty}中，做变量代换
 \begin{equation}
     w=\frac{1}{z},\quad \dd z=-\frac{1}{w^2}\,\dd w,
 \end{equation}
@@ -304,7 +304,7 @@ $f(z)$在$\infty$处的性质是通过$f(1/z)$在$z=0$处的性质来研究的�
 综上我们得到：
 \begin{proposition}[无穷远点的留数]
     设$f(z)$在$\infty$处有孤立奇点，则$f(z)$在$\infty$处的留数为$f$在$\infty$处的展开式中$1/z$的系数的相反数$-c_1$，它可以用以下公式计算：
-    \begin{equation}
+    \begin{equation}\label{eq-6-1-34}
         \Res(f,\infty)=-\Res\paren{\frac{f(1/z)}{z^2},0}.
     \end{equation}
 \end{proposition}
@@ -323,15 +323,15 @@ $f(z)$在$\infty$处的性质是通过$f(1/z)$在$z=0$处的性质来研究的�
     因此$\displaystyle x[n]=\frac{1}{n!}u[n]$。可以验证其收敛域为$\hat{\mathbb{C}}\backslash\{0\}$，并且在$\infty$处展开与上式一致（在没有$0$以外的奇点时，这是必然的，因为同一收敛域上的Laurent级数展开唯一）。
 \end{example}
 
-如果$X(z)$是亚纯函数，计算留数仍然是一个有效的方法，因为要将有理函数展开为部分分式的计算量可能比较大（如\cref{exmp:partial_fraction}）。在$X(z)z^{n-1}=\sum_{m=-\infty}^{\infty}x[m]z^{n-m-1}$中，对比$1/z$项系数，就得到使用该公式计算右边信号的逆z变换公式：
+如果$X(z)$是亚纯函数，计算留数仍然是一个有效的方法，因为要将有理函数展开为部分分式的计算量可能比较大（如\cref{exmp:partial_fraction}）。在$X(z)z^{n-1}=\sum_{m=-\infty}^{\infty}x[m]z^{n-m-1}$中，对比$1/z$项系数，就得到使用留数公式\eqref{eq-6-1-34}计算右边信号的逆z变换公式：
 \begin{theorem}
     设右边信号$x[n]$的z变换为$X(z)$，则有
-    \begin{equation}
+    \begin{equation}\label{eq-6-1-36}
         x[n]=-\Res\paren{X(z)z^{n-1},\infty}=\Res\paren{\frac{X(1/z)}{z^{n+1}},0}.
     \end{equation}
 \end{theorem}
 
-要使用$\displaystyle\Res\paren{\frac{X(1/z)}{z^{n+1}}}$计算逆z变换是非常繁琐的，通常使用留数定理将问题转化为其他极点的留数计算。注意我们并不打算算出复线积分，留数定理是从一些极点到另一些极点的桥梁。
+要使用上式中的$\displaystyle\Res\paren{\frac{X(1/z)}{z^{n+1}}}$计算逆z变换是非常繁琐的，通常使用留数定理将问题转化为其他极点的留数计算。注意我们并不打算算出复线积分，留数定理是从一些极点到另一些极点的桥梁。
 \begin{example}
     设右边信号$x[n]$的z变换为
     \begin{equation}
@@ -339,15 +339,15 @@ $f(z)$在$\infty$处的性质是通过$f(1/z)$在$z=0$处的性质来研究的�
     \end{equation}
     求$x[n]$。
 
-    解：$X(z)$在$\infty$处有极点，因此可以使用留数定理：
+    解：$X(z)$在$\infty$处有极点，因此可以使用留数定理，并结合逆z变换公式\eqref{eq-6-1-36}和无穷远点的留数积分\eqref{eq:res_infty}：
     \begin{equation}
         x[n]=-\Res\paren{X(z)z^{n-1},\infty}=-\frac{1}{2\pi\im}\oint_{C^-_R}X(z)z^{n-1}\,\dd z,\quad n\geq 0,
     \end{equation}
-    其中$C^-_R$为以原点为中心、半径$R$充分大的\textbf{顺时针}圆周，使得$X(z)$的所有极点都在$C^-_R$内。顺时针是为了使它绕$\infty$的环绕数$\mathrm{Ind}_{C^-_R}(\infty)=1$。由于$C^-_R$绕$z=1$的环绕数为$-1$，根据留数定理，有
+    其中$C^-_R$为以原点为中心、半径$R$充分大的\textbf{顺时针}圆周，使得$X(z)$的所有极点都在$C^-_R$内。顺时针是为了使它绕$\infty$的环绕数$\mathrm{Ind}_{C^-_R}(\infty)=1$。由于$C^-_R$绕$z=1$的环绕数为$-1$，根据留数定理中的式\eqref{eq-5-1-39}，有
     \begin{equation}
         -\oint_{C^-_R}X(z)z^{n-1}\,\dd z=\oint_{C_R}X(z)z^{n-1}\,\dd z=2\pi\im\Res\paren{X(z)z^{n-1},1}.
     \end{equation}
-    现在问题转化为一个三阶极点的留数求解：
+    现在可由式\eqref{eq-5-1-43}计算这个三阶极点的留数：
     \begin{align}
         \Res\paren{X(z)z^{n-1},1} & =\lim_{z\to 1}\frac{1}{2!}\frac{\dd^2}{\dd z^2}\sbr{(z-1)^3\frac{z^{n+1}}{(z-1)^3}}\nonumber \\
                                   & =\lim_{z\to 1}\frac{1}{2}\frac{\dd^2}{\dd z^2}z^{n+1}\nonumber                               \\
@@ -371,11 +371,11 @@ $f(z)$在$\infty$处的性质是通过$f(1/z)$在$z=0$处的性质来研究的�
     \begin{equation}
         x[n]=\Res\paren{X(z)z^{n-1},0}=\frac{1}{2\pi\im}\oint_{C_r}X(z)z^{n-1}\,\dd z,
     \end{equation}
-    其中$C_r$为以原点为中心、半径$r$充分小的逆时针圆周，使得$X(z)$的其他极点都在$C_r$外。在$n\geq -1$时，$X(z)z^{n-1}$在$z=0$处为可去奇点，留数为$0$；在$n<-1$时，$X(z)z^{n-1}$在$z=0$处有$-(n-1)$阶极点。为了避免计算高阶极点，我们将其转化为围道外的极点留数计算。由于$\mathrm{Ind}_{C_r}(1)=\mathrm{Ind}_{C_r}(\infty)=-1$，根据留数定理，有
+    其中$C_r$为以原点为中心、半径$r$充分小的逆时针圆周，使得$X(z)$的其他极点都在$C_r$外。在$n\geq -1$时，$X(z)z^{n-1}$在$z=0$处为可去奇点，留数为$0$；在$n<-1$时，$X(z)z^{n-1}$在$z=0$处有$-(n-1)$阶极点。为了避免计算高阶极点，我们将其转化为围道外的极点留数计算。由于$\mathrm{Ind}_{C_r}(1)=\mathrm{Ind}_{C_r}(\infty)=-1$，根据留数定理中的式\eqref{eq-5-1-39}，有
     \begin{equation}
         \oint_{C_r}X(z)z^{n-1}\,\dd z=-2\pi\im\sbr{\Res\paren{X(z)z^{n-1},1}+\Res\paren{X(z)z^{n-1},\infty}}.
     \end{equation}
-    现在问题转化为两个极点的留数求解。前者与上例相同，后者可以使用无穷远点的留数计算公式：
+    现在问题转化为两个极点的留数求解。前者与上例相同，后者可以使用无穷远点的留数计算公式\eqref{eq-6-1-34}：
     \begin{equation}
         \Res\paren{X(z)z^{n-1},\infty}=-\Res\paren{\frac{X(1/z)}{z^{n+1}},0}=-\Res\paren{\frac{1}{(1-z)^3 z^{n-1}},0}.
     \end{equation}
@@ -441,7 +441,7 @@ $n<-1$时，\textbf{无穷远处的留数为$0$}，这并不是偶然现象，�
 注意到上个例子中我们可以选取两条一样的围道，只要它处于收敛域内，即$1<r=R<2$。由此我们可以总结出逆z变换的一般方法：
 \begin{theorem}[逆z变换，留数定理方法]\label{thm:z_inverse}
     设序列$x[n]$的z变换为$X(z)\in\mathcal{M}(\hat{\mathbb{C}})$（即它是有理函数），其收敛域为$r<\abs{z}<R$，任取围道$C\subset\mathcal{A}_0(r,R)$，则有
-    \begin{equation}
+    \begin{equation}\label{eq-6-1-55}
         x[n]=\mathcal{Z}^{-1}X[n]=\frac{1}{2\pi\im}\oint_{C}X(z)z^{n-1}\,\dd z.
     \end{equation}
 \end{theorem}
@@ -450,7 +450,7 @@ $n<-1$时，\textbf{无穷远处的留数为$0$}，这并不是偶然现象，�
 
 \subsection{z域卷积定理}\label{sub:z_convolution}
 
-使用逆z变换公式，我们还可以得到\textbf{z域卷积定理}：
+使用逆z变换公式\eqref{eq-6-1-55}，我们还可以得到\textbf{z域卷积定理}：
 \begin{theorem}[z域卷积定理]
     设序列$x[n],y[n]$的z变换分别为$X(z),Y(z)$，收敛域分别为$\mathcal{A}_0(r_1,R_1),\ \mathcal{A}_0(r_2,R_2)$，则在$\mathcal{A}_0(r_1 r_2,R_1 R_2)$内取围道$C$，有
     \begin{equation}
@@ -458,12 +458,12 @@ $n<-1$时，\textbf{无穷远处的留数为$0$}，这并不是偶然现象，�
     \end{equation}
 \end{theorem}
 \begin{proof}
-    对于收敛域，可以用z变换的收敛域公式验证：
+    对于收敛域，可以用z变换的收敛域公式\eqref{eq-6-1-8}验证：
     \begin{align}
         r & =\varlimsup_{n\to\infty}\abs{x[n]y[n]}^{\frac{1}{n}}=\varlimsup_{n\to\infty}\abs{x[n]}^{\frac{1}{n}}\cdot\varlimsup_{n\to\infty}\abs{y[n]}^{\frac{1}{n}}=r_1 r_2,                                            \\
         R & =\paren{\varlimsup_{n\to\infty}\abs{x[-n]y[-n]}^{\frac{1}{n}}}^{-1}=\paren{\varlimsup_{n\to\infty}\abs{x[-n]}^{\frac{1}{n}}}^{-1}\cdot\paren{\varlimsup_{n\to\infty}\abs{y[-n]}^{\frac{1}{n}}}^{-1}=R_1 R_2.
     \end{align}
-    在$\mathcal{A}_0(r_1 r_2,R_1 R_2)$内取围道$C$，则对于任意$\nu\in C$，都有$\nu\in\mathcal{A}_0(r_1,R_1)$，且$z/\nu\in\mathcal{A}_0(r_2,R_2)$，因此$X(\nu),Y(z/\nu)$均全纯。由逆z变换公式，有
+    在$\mathcal{A}_0(r_1 r_2,R_1 R_2)$内取围道$C$，则对于任意$\nu\in C$，都有$\nu\in\mathcal{A}_0(r_1,R_1)$，且$z/\nu\in\mathcal{A}_0(r_2,R_2)$，因此$X(\nu),Y(z/\nu)$均全纯。由逆z变换公式\eqref{eq-6-1-55}，有
     \begin{align}
         \oint_{C}X(\nu)Y\paren{\frac{z}{\nu}}\nu^{-1}\,\dd\nu & =\oint_{C}\paren{\sum_{m=-\infty}^{\infty}x[m]\nu^{-m}}\paren{\sum_{k=-\infty}^{\infty}y[k]\paren{\frac{z}{\nu}}^{-k}}\nu^{-1}\,\dd\nu\nonumber \\
                                                               & =\sum_{m=-\infty}^{\infty}\sum_{k=-\infty}^{\infty}x[m]y[k]z^{-k}\oint_{C}\nu^{-(m-k+1)}\,\dd\nu\nonumber                                       \\

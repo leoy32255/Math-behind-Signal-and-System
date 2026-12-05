@@ -8,7 +8,7 @@
 鉴于拉普拉斯变换的应用场景中使用角频率明显多于使用频率，我们在本书中采用角频率$\omega$作为拉普拉斯变换的变量；另外，本章默认$u(0)=1$。
 
 \subsection{拉普拉斯变换的引出}\label{sub:introduction_of_laplace}
-在\refsub{introduction_of_fourier}中，我们介绍了傅里叶变换：
+在\refsub{introduction_of_fourier}中，我们介绍了角频率形式的傅里叶变换\eqref{eq-2-2-2}：
 \begin{equation}
     \mathcal{F}f(\omega)=\int_{-\infty}^{\infty}f(t)\e^{-\im\omega t}\,\dd t.
 \end{equation}
@@ -17,7 +17,7 @@
 \begin{definition}[双边拉普拉斯变换]
     \label{def:bi_laplace}
     设函数$f$局部可积，$\exists a,b\in\mathbb{R},\ a<b$（我们允许$a=-\infty$和$b=\infty$），使得$f(t)\e^{-at}$和$f(t)\e^{-bt}$均在$\mathbb{R}$上可积，$f$的双边拉普拉斯变换定义为
-    \begin{equation}
+    \begin{equation}\label{eq-5-2-2}
         \mathcal{L}f(s)=\int_{-\infty}^{\infty}f(t)\e^{-st}\,\dd t,\quad s=\sigma+\im\omega,\quad a\le\sigma\le b.
     \end{equation}
     如果$f(t)$是时域信号，$\mathcal{L}f(s)$称为\textbf{复频域信号}。
@@ -62,11 +62,11 @@
     \begin{align}
         \mathcal{L}f(s)&=\int_0^{\infty}t^\nu \e^{-st}\,\dd t\nonumber\\
         &=\frac{1}{s^{\nu+1}}\int_0^{\infty}x^\nu \e^{-x}\,\dd x&(x=st)\nonumber\\
-        &=\frac{\Gamma(\nu+1)}{s^{\nu+1}},\quad \sigma>0.
+        &=\frac{\Gamma(\nu+1)}{s^{\nu+1}},\quad \sigma>0.\label{eq-5-2-7}
     \end{align}
     尽管积分只在$\sigma>0$时收敛，但$\mathcal{L}f(s)$可以延拓为$\mathbb{C}\backslash\{0\}$上的全纯函数。
     \begin{remark}
-        其实，这个公式对实部大于$-1$的$\nu$都成立。尽管$-1<\Re(\nu)<0$时，$f(t)=t^\nu$在$t=0$处无界，但由于
+        其实，公式\eqref{eq-5-2-7}对实部大于$-1$的$\nu$都成立。尽管$-1<\Re(\nu)<0$时，$f(t)=t^\nu$在$t=0$处无界，但由于
         \begin{align}
             \abs{\int_{0}^{1}t^{\nu}\e^{-st}\,\dd t}&\leq \int_0^1 t^\nu\,\dd t=\frac{1}{\nu+1},\quad \sigma>0,\\
             \abs{\int_{1}^{\infty}t^{\nu}\e^{-st}\,\dd t}&\leq \int_1^\infty \e^{-\sigma t}\,\dd t=\frac{\e^{-\sigma}}{\sigma},\quad \sigma>0,
@@ -101,7 +101,7 @@
             \mathcal{L}[f(t-t_0)u(t)](s)=\e^{-st_0}\mathcal{L}f(s);
         \end{equation}
         \item 频移：
-        \begin{equation}
+        \begin{equation}\label{eq-5-2-13}
             \mathcal{L}[\e^{at}f(t)](s)=\mathcal{L}f(s-a);
         \end{equation}
         \item 伸缩：设$a>0$，则
@@ -109,7 +109,7 @@
             \mathcal{L}[f(at)](s)=\frac{1}{a}\mathcal{L}f\paren{\frac{s}{a}};
         \end{equation}
         \item 时域微分：设$f\in C^1[0,\infty),\ f'\in\mathcal{E}$，则
-        \begin{equation}
+        \begin{equation}\label{eq-5-2-15}
             \mathcal{L}[f'(t)](s)=s\mathcal{L}f(s)-f(0),
         \end{equation}
         $f'(t)$在$0$处的定义为$f$在$0$处的右导数：
@@ -118,25 +118,25 @@
         \end{equation}
         注意我们必须要求$f$是连续的，否则微积分基本定理需要分段使用，会使公式更加复杂。得到时域微分性质至少应该要求$f$是连续且分段光滑的；
         \item 复频域微分：
-        \begin{equation}
+        \begin{equation}\label{eq-5-2-17}
             \mathcal{L}[tf(t)](s)=-\frac{\dd}{\dd s}\mathcal{L}f(s);
         \end{equation}
         \item 时域积分：
-        \begin{equation}
+        \begin{equation}\label{eq-5-2-18}
             \mathcal{L}\sbr{\int_0^t f(x)\,\dd x}(s)=\frac{1}{s}\mathcal{L}f(s);
         \end{equation}
         \item 复频域积分：设$\displaystyle\frac{f(t)}{t}\in\mathcal{E}$，则
-        \begin{equation}
+        \begin{equation}\label{eq-5-2-19}
             \mathcal{L}\sbr{\frac{f(t)}{t}}(s)=\int_s^{\infty}\mathcal{L}f(x)\,\dd x,
         \end{equation}
         此处积分路径为复平面上满足$\Im(s)=\omega$有界的任意从$s$到无穷远处的路径。
     \end{itemize}
 \end{proposition}
 \begin{remark}
-    很明显，时域微分性质和复频域微分性质都可以对更高阶的导数进行推广，其中，时域微分性质推广为
+    很明显，时域微分性质\eqref{eq-5-2-15}和复频域微分性质\eqref{eq-5-2-17}都可以对更高阶的导数进行推广，其中，时域微分性质推广为
     \begin{align}
         \mathcal{L}\sbr{f^{(n)}(t)}(s)&=s^n\mathcal{L}f(s)-\sum_{k=0}^{n-1}s^{n-1-k}f^{(k)}(0)\nonumber\\
-        &=s^n\mathcal{L}f(s)-s^{n-1}f(0)-s^{n-2}f'(0)-\cdots-f^{(n-1)}(0).
+        &=s^n\mathcal{L}f(s)-s^{n-1}f(0)-s^{n-2}f'(0)-\cdots-f^{(n-1)}(0).\label{eq-5-2-20}
     \end{align}
 \end{remark}
 \begin{proof}
@@ -171,12 +171,12 @@
 
     6.\ 复频域微分：已经在上一小节证明过。
 
-    7.\ 时域积分：利用时域微分性质，有
+    7.\ 时域积分：利用时域微分性质\eqref{eq-5-2-15}，有
     \begin{equation}
         \mathcal{L}\sbr{\int_0^t f(x)\,\dd x}(s)=\frac{1}{s}\mathcal{L}\sbr{\frac{\dd}{\dd t}\paren{\int_0^t f(x)\,\dd x}}(s)=\frac{1}{s}\mathcal{L}f(s).
     \end{equation}
 
-    8.\ 复频域积分：利用复频域的微分性质，有
+    8.\ 复频域积分：利用复频域的微分性质\eqref{eq-5-2-17}，有
     \begin{align}
         \frac{\dd}{\dd s}\mathcal{L}\sbr{\frac{f(t)}{t}}(s)&=-\mathcal{L}f(s),\\
         \mathcal{L}\sbr{\frac{f(t)}{t}}(s)&=\int_s^{\infty}\mathcal{L}f(x)\,\dd x.
@@ -185,7 +185,7 @@
 
 \begin{theorem}[卷积定理]
     设$f,g\in\mathcal{E}$，则
-    \begin{equation}
+    \begin{equation}\label{eq-5-2-28}
         \mathcal{L}[(f*g)(t)](s)=\mathcal{L}f(s)\cdot\mathcal{L}g(s).
     \end{equation}
 \end{theorem}
@@ -228,7 +228,7 @@
 \subsection{常用函数的单边拉普拉斯变换}\label{sub:ordinary_laplace}
 
 \begin{example}[指数多项式]
-    设$f(t)=t^\nu \e^{at}u(t),\ \Re(\nu)>-1$，利用拉普拉斯变换的频移性质，有
+    设$f(t)=t^\nu \e^{at}u(t),\ \Re(\nu)>-1$，利用拉普拉斯变换的频移性质\eqref{eq-5-2-13}及幂函数的变换公式\eqref{eq-5-2-7}，有
     \begin{align}
         \mathcal{L}f(s)&=\mathcal{L}\sbr{t^\nu \e^{at}u(t)}(s)\nonumber\\
         &=\mathcal{L}\sbr{t^\nu u(t)}(s-a)\nonumber\\
@@ -249,9 +249,9 @@
         \mathcal{L}[\sin(\omega_0 t)](s)&=\mathcal{L}[\sin(\omega_0 t)u(t)](s)\nonumber\\
         &=\frac{1}{2\im}\mathcal{L}[\e^{\im\omega_0 t}u(t)](s)-\frac{1}{2\im}\mathcal{L}[\e^{-\im\omega_0 t}u(t)](s)\nonumber\\
         &=\frac{1}{2\im}\paren{\frac{1}{s-\im\omega_0}-\frac{1}{s+\im\omega_0}}\nonumber\\
-        &=\frac{\omega_0}{s^2+\omega_0^2},\quad \sigma>0.
+        &=\frac{\omega_0}{s^2+\omega_0^2},\quad \sigma>0.\label{eq-5-2-35}
     \end{align}
-    方法二：利用微分性质：
+    方法二：利用高阶时域微分性质\eqref{eq-5-2-20}：
     \begin{align}
         -\omega_0^2\mathcal{L}[\cos(\omega_0 t)](s)&=\mathcal{L}[\cos''(\omega_0 t)](s)\nonumber\\
         &=s^2\mathcal{L}[\cos(\omega_0 t)](s)-s\cos(0)-\cos'(0)\nonumber\\
@@ -288,7 +288,7 @@
 \begin{example}[采样函数]
     首先，因为$\displaystyle\frac{\sin(\omega_0 t)}{t}$有界，所以$\displaystyle\frac{\sin(\omega_0 t)}{t}\in\mathcal{E}$。
 
-    结合正弦函数的拉普拉斯变换和拉普拉斯变换的复频域积分性质，有
+    结合正弦函数的拉普拉斯变换\eqref{eq-5-2-35}和拉普拉斯变换的复频域积分性质\eqref{eq-5-2-19}，有
     \begin{align}
         \mathcal{L}\sbr{\frac{\sin(\omega_0 t)}{t}}(s)&=\int_s^{\infty}\mathcal{L}[\sin(\omega_0 t)](x)\,\dd x\nonumber\\
         &=\int_s^{\infty}\frac{\omega_0}{x^2+\omega_0^2}\,\dd x\nonumber\\
@@ -299,11 +299,11 @@
 \end{example}
 
 \begin{example}[正弦积分函数]
-    $\mathrm{Si}$函数定义见\refsub{int_sin}。
+    $\mathrm{Si}$函数的定义见\refsub{int_sin}中的式\eqref{eq-1-3-19}。
     \begin{equation}
         \frac{\sin(\omega_0 t)}{t}\leq C\e^{at},\quad a>0\implies\mathrm{Si}(\omega_0 t)\leq\frac{C}{\omega_0 a}\e^{at}\implies\mathrm{Si}(\omega_0 t)\in\mathcal{E}.
     \end{equation}
-    利用正弦函数的拉普拉斯变换和拉普拉斯变换的时域积分性质，有
+    利用正弦函数的拉普拉斯变换和拉普拉斯变换的时域积分性质\eqref{eq-5-2-18}，有
     \begin{align}
         \mathcal{L}[\mathrm{Si}(\omega_0 t)](s)&=\mathcal{L}\sbr{\int_0^{\omega_0 t}\frac{\sin(x)}{x}\,\dd x}(s)\nonumber\\
         &=\mathcal{L}\sbr{\int_0^{t}\frac{\sin(\omega_0 x)}{x}\,\dd x}(s)\nonumber\\

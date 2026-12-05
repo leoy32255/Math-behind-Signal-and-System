@@ -64,7 +64,7 @@
 \begin{example}
     序列$x[n]=\cos(n\pi)$的数字角频率为$\Omega=\pi$，假定采样间隔$T=1$，对应的连续信号为$f(t)=\cos(\pi t)$，其模拟角频率为$\omega=\pi$。
 
-    利用Shannon采样定理的方式还原函数，所得连续信号为
+    利用Shannon采样定理的重建公式\eqref{eq-4-2-7}还原函数，所得连续信号为
     \begin{equation}
         f_{\mathrm{re}}(t)=\sum_{n=-\infty}^{\infty}\cos(n\pi)\sinc\paren{\frac{t-nT}{T}}=\sum_{n=-\infty}^{\infty}(-1)^n\sinc(t-n),
     \end{equation}
@@ -86,7 +86,7 @@
     \end{equation}
 \end{definition}
 
-带入这个定义，不难发现，尽管$E_{\Omega}[n]=\e^{\im\Omega n}$对应的连续信号$f(t)=\e^{\im\Omega t/T}$总是具有周期性，但$E_{\Omega}[n]$本身未必具有周期性：
+将$E_{\Omega}[n]$代入周期性条件，不难发现，尽管$E_{\Omega}[n]=\e^{\im\Omega n}$对应的连续信号$f(t)=\e^{\im\Omega t/T}$总是具有周期性，但$E_{\Omega}[n]$本身未必具有周期性：
 \begin{equation}
     E_{\Omega}[n+N]=\e^{\im\Omega(n+N)}=E_{\Omega}[n]\cdot \e^{\im\Omega N}.
 \end{equation}
@@ -107,7 +107,7 @@
     \Omega=\pi\frac{p}{q}=\pi\frac{p\bmod q}{q}+2k\pi,\quad k\in\mathbb{Z}.
 \end{equation}
 换言之，\textbf{周期为$N$的序列只有$N$种数字角频率}，我们不妨说这$N$种数字角频率为：
-\begin{equation}
+\begin{equation}\label{eq-6-2-13}
     \braces{\Omega_k=\frac{2\pi k}{N}\;\middle|\;k=0,1,\dots,N-1}.
 \end{equation}
 在\refsec{DFT}中我们将看到，周期为$N$的序列总能表示为具有这$N$种数字角频率的复指数序列的线性组合。
@@ -139,7 +139,7 @@
     &=\paren{\mathcal{X}(\Omega)\chi_{[-\pi,\pi]}}*\shah_{2\pi} \nonumber \\
     &=\mathcal{X}(\Omega).
 \end{align}
-第一个等号用到了\refsub{fourier_of_dirac_comb}中给出的$\shah$的角频率形式傅里叶变换：
+上述推导用到了\refsub{fourier_of_dirac_comb}中给出的角频率形式的傅里叶变换公式\eqref{eq-4-1-25}：
 \begin{equation}
     {\color{angcolor}\mathcal{F}\shah=\frac{2\pi}{T}\shah_{2\pi/T},}
 \end{equation}
@@ -165,7 +165,7 @@
     X(\e^{\im\Omega})=\mathcal{X}(\Omega).
 \end{equation}
 不难发现，DTFT实际上是z变换在单位圆上的取值，即以上函数$X$的记号实际上就是$x[n]$的z变换的记号：
-\begin{equation}
+\begin{equation}\label{eq-6-2-24}
     X(\e^{\im\Omega})=\evalat{X(z)}{z=\e^{\im\Omega}}{}.
 \end{equation}
 
@@ -173,7 +173,7 @@
 
 \begin{definition}[离散时间傅里叶变换]\label{def:DTFT}
     序列$x[n]\in l^1$的DTFT定义为
-    \begin{equation}
+    \begin{equation}\label{eq-6-2-25}
         X(\e^{\im\Omega})=\sum_{n=-\infty}^{\infty}x[n]\e^{-\im\Omega n},
     \end{equation}
     记$x[n]\xleftrightarrow{\mathrm{DTFT}}X(\e^{\im\Omega})$。其中，$\Omega$为\textbf{数字角频率}，$l^1$见\cref{def:lp}。
@@ -184,10 +184,10 @@ DTFT是良定义的，因为
     x[n]\in l^1\implies \sum_{n=-\infty}^{\infty}\abs{x[n]\e^{-\im\Omega n}}\leq \sum_{n=-\infty}^{\infty}|x[n]|<\infty.
 \end{equation}
 
-以上探究$x[n]$的分解与合成的过程，已经指出DTFT的反演公式，它可以看作是逆z变换在单位圆上的特例。单位圆在收敛域内，是由$x[n]\in l^1$保证的。
+以上探究$x[n]$的分解与合成的过程，已经指出DTFT的反演公式，它可以看作是逆z变换公式\eqref{eq-6-1-55}在单位圆上的特例。单位圆在收敛域内，是由$x[n]\in l^1$保证的。
 \begin{theorem}[离散时间傅里叶反演公式]\label{thm:DTFT_inv}
     设$x[n]\in l^1$的DTFT为$X(\e^{\im\Omega})$，则$X(\e^{\im\Omega})$的离散时间傅里叶逆变换(IDTFT)即为$x[n]$，即：
-    \begin{equation}
+    \begin{equation}\label{eq-6-2-27}
         x[n]=\frac{1}{2\pi}\int_{-\pi}^{\pi}X(\e^{\im\Omega})\e^{\im\Omega n}\,\dd\Omega.
     \end{equation}
 \end{theorem}
@@ -257,7 +257,7 @@ DTFT的运算性质列举如下：
     \end{itemize}
 \end{proposition}
 \begin{proof}
-    利用
+    利用DTFT与z变换的关系\eqref{eq-6-2-24}
     \begin{equation}
         X(\e^{\im\Omega})=\evalat{X(z)}{z=\e^{\im\Omega}}{},
     \end{equation}
@@ -281,7 +281,7 @@ DTFT的运算性质列举如下：
 \begin{equation}
     \mathcal{X}(\Omega)=X(\e^{\im\Omega}),\quad \mathcal{Y}(\Omega)=Y(\e^{\im\Omega}),
 \end{equation}
-则右式是周期函数的卷积（\cref{def:period_conv}）：
+则右式是周期函数的卷积（\cref{def:period_conv}中的式\eqref{eq-4-6-2}）：
 \begin{equation}
     x[n]y[n]\xleftrightarrow{\mathrm{DTFT}}\frac{1}{2\pi}\mathcal{X}(\Omega)*\mathcal{Y}(\Omega)=\frac{1}{2\pi}\int_{-\pi}^{\pi}\mathcal{X}(\theta)\mathcal{Y}(\Omega-\theta)\,\dd\theta.
 \end{equation}
@@ -289,17 +289,17 @@ DTFT的运算性质列举如下：
 此外，我们给出DTFT的\textbf{Parseval定理}，它表明时域能量与频域能量成正比：
 \begin{theorem}[离散时间傅里叶变换的Parseval定理]\label{thm:DTFT_plancherel}
     设$x[n],y[n]\in l^1\cap l^2$，其DTFT分别为$X(\e^{\im\Omega}),Y(\e^{\im\Omega})$，则有
-    \begin{equation}
+    \begin{equation}\label{eq-6-2-39}
         \sum_{n=-\infty}^{\infty}x[n]\overline{y[n]}=\frac{1}{2\pi}\int_{-\pi}^{\pi}X(\e^{\im\Omega})\overline{Y(\e^{\im\Omega})}\,\dd\Omega.
     \end{equation}
     特别地，当$x[n]=y[n]$时，有
-    \begin{equation}
+    \begin{equation}\label{eq-6-2-40}
         E=\sum_{n=-\infty}^{\infty}|x[n]|^2=\frac{1}{2\pi}\int_{-\pi}^{\pi}|X(\e^{\im\Omega})|^2\,\dd\Omega,
     \end{equation}
     其中$E$为序列$x[n]$的能量。
 \end{theorem}
 \begin{proof}
-    由离散时间傅里叶反演公式，有
+    由离散时间傅里叶反演公式\eqref{eq-6-2-27}，有
     \begin{align}
         \sum_{n=-\infty}^{\infty}x[n]\overline{y[n]}&=\sum_{n=-\infty}^{\infty}x[n]\cdot\frac{1}{2\pi}\int_{-\pi}^{\pi}\overline{Y(\e^{\im\Omega})}\e^{-\im\Omega n}\,\dd\Omega \nonumber \\
         &=\frac{1}{2\pi}\int_{-\pi}^{\pi}\overline{Y(\e^{\im\Omega})}\paren{\sum_{n=-\infty}^{\infty}x[n]\e^{-\im\Omega n}}\,\dd\Omega \nonumber \\
@@ -311,7 +311,7 @@ DTFT的运算性质列举如下：
     \end{equation}
 \end{proof}
 
-利用Parseval定理，可以得到原函数与采样序列的能量关系：
+利用DTFT的Parseval能量恒等式\eqref{eq-6-2-40}与傅里叶变换的Parseval恒等式\eqref{eq-2-2-32}的能量形式，可以得到原函数与采样序列的能量关系：
 
 \begin{theorem}
     设$f(t)\in L^1(\mathbb{R})\cap L^2(\mathbb{R})$是带限函数，采样频率高于Nyquist频率，以$T$表示采样间隔，$E_d$表示采样序列$x[n]$的能量，$E$表示原函数$f(t)$的能量，则它们满足以下关系：

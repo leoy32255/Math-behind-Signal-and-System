@@ -15,7 +15,7 @@
 
 \begin{definition}[Mellin变换]
     设$f\in L^1(\mathbb{R}^+)$，则$f$的Mellin变换定义为
-    \begin{equation}
+    \begin{equation}\label{eq-4-5-2}
         \mathcal{M}f(s)=\int_0^{\infty}f(x)x^{s-1}\,\dd x,
     \end{equation}
     其中$s\in\mathbb{C}$。
@@ -25,13 +25,13 @@
 \begin{equation}
     \mathcal{M}f(s)=\int_{-\infty}^{\infty}f(\e^{-t})\e^{-st}\,\dd t.
 \end{equation}
-这实际上是$f(\e^{-t})$的双边拉普拉斯变换，见\cref{def:bi_laplace}，但如果限制$s=\im\omega$，则是$f(\e^{-t})$的角频率形式的傅里叶变换：
+这实际上是$f(\e^{-t})$的双边拉普拉斯变换，见\cref{def:bi_laplace}中的式\eqref{eq-5-2-2}，但如果限制$s=\im\omega$，则是$f(\e^{-t})$的角频率形式的傅里叶变换：
 \begin{equation}
     \mathcal{M}f(\im\omega)=\int_{-\infty}^{\infty}f(\e^{-t})\e^{-\im\omega t}\,\dd t.
 \end{equation}
 可以通过傅里叶变换的性质研究Mellin变换的性质。显然，Mellin变换是线性的。
 
-首先，利用傅里叶反演公式（见\cref{claim:fourier_inversion}或\cref{thm:fourier_inversion}），可以得到Mellin变换的反变换：
+首先，利用傅里叶反演公式\eqref{eq-2-2-7}（见\cref{claim:fourier_inversion}或\cref{thm:fourier_inversion}），可以得到Mellin变换的反变换：
 \begin{proposition}[Mellin反变换]
     设$f\in L^1(\mathbb{R}^+)$，则有
     \begin{equation}
@@ -39,7 +39,7 @@
     \end{equation}
 \end{proposition}
 \begin{proof}
-    由傅里叶反演公式，有
+    由傅里叶反演公式\eqref{eq-2-2-7}，有
     \begin{equation}
         f(\e^{-t})=\mathcal{F}^{-1}\sbr{\mathcal{M}f(\im\omega)}(t)=\frac{1}{2\pi}\int_{-\infty}^{\infty}\mathcal{M}f(\im\omega)\e^{\im\omega t}\,\dd\omega.
     \end{equation}
@@ -59,7 +59,7 @@ Mellin变换可以看作是傅里叶变换在对数坐标系下的对应。从�
     \end{equation}
 \end{proposition}
 \begin{proof}
-    由Mellin变换的定义，有
+    由Mellin变换的定义式\eqref{eq-4-5-2}，有
     \begin{align}
         \mathcal{M}\sbr{f(ax)}(s)&=\int_0^{\infty}f(ax)x^{s-1}\,\dd x\nonumber\\
         &=\int_0^{\infty}f(u)a^{-1}(u/a)^{s-1}\,\dd u\quad (u=ax,\ \dd x=\dd u/a)\nonumber\\
@@ -77,7 +77,7 @@ Mellin变换可以看作是傅里叶变换在对数坐标系下的对应。从�
     \end{equation}
 \end{proposition}
 \begin{proof}
-    由Mellin变换的定义，有
+    由Mellin变换的定义式\eqref{eq-4-5-2}，有
     \begin{align}
         \mathcal{M}\sbr{x^c f(x)}(s)&=\int_0^{\infty}x^c f(x)x^{s-1}\,\dd x\nonumber\\
         &=\int_0^{\infty}f(x)x^{s+c-1}\,\dd x\nonumber\\
@@ -90,7 +90,7 @@ Mellin变换可以看作是傅里叶变换在对数坐标系下的对应。从�
 此外，Mellin变换还有卷积性质，不过这里的卷积不是通常意义下的卷积，而是\textbf{Mellin卷积}，定义为：
 \begin{definition}[Mellin卷积]
     设$f,g\in L^1(\mathbb{R}^+)$，则它们的\textbf{Mellin卷积}定义为
-    \begin{equation}
+    \begin{equation}\label{eq-4-5-12}
         (f\star g)(x)=\int_0^{\infty}f\paren{\frac{x}{t}}g(t)\frac{\dd t}{t}.
     \end{equation}
 \end{definition}
@@ -104,7 +104,7 @@ Mellin卷积是变换域乘法在时域中的体现：
     \end{equation}
 \end{proposition}
 \begin{proof}
-    由Mellin卷积的定义，有
+    由Mellin卷积的定义式\eqref{eq-4-5-12}，有
     \begin{align}
         \mathcal{M}[f\star g](s)&=\int_0^{\infty}(f\star g)(x)x^{s-1}\,\dd x\nonumber\\
         &=\int_0^{\infty}\int_0^{\infty}f\paren{\frac{x}{t}}g(t)\frac{\dd t}{t}x^{s-1}\,\dd x\nonumber\\
@@ -146,13 +146,13 @@ Radon变换是一种广义的积分变换。积分变换通常将函数与某个
 
 \begin{definition}[线脉冲]
     设$L(\rho,\phi)$为二维平面上的一条直线，则它的\textbf{线脉冲}(line delta function)定义为
-    \begin{equation}
+    \begin{equation}\label{eq-4-5-18}
         \delta_{L(\rho,\phi)}=\delta(l(x,y))=\delta(x\cos\phi+y\sin\phi-\rho),
     \end{equation}
     其中$\delta$为一维Dirac函数。尽管它只是一个形式上的函数，但借助它来理解Radon变换是方便的。
 \end{definition}
 
-以上我们给出了线脉冲在形式上的定义，作为分布而言，线脉冲的作用为：
+上面给出了线脉冲的形式定义式\eqref{eq-4-5-18}。作为分布，线脉冲的作用为：
 \begin{equation}
     \braket{\delta_{L(\rho,\phi)},f}=\int_{\mathbb{R}^2}\delta(l(x,y))f(x,y)\,\dd x\,\dd y=\int_{L(\rho,\phi)}f(x,y)\,\dd s,
 \end{equation}
@@ -183,7 +183,7 @@ Radon变换是一种广义的积分变换。积分变换通常将函数与某个
 现在，终于可以给出Radon变换的定义。
 \begin{definition}[Radon变换]
     给定平面上的二元函数$f(x,y)$，它的Radon变换定义为：
-    \begin{equation}
+    \begin{equation}\label{eq-4-5-23}
         \mathcal{R}f(\rho,\phi)=\braket{\delta_{L(\rho,\phi)},f}=\int_{\mathbb{R}^2}\delta(l(x,y))f(x,y)\,\dd x\,\dd y=\int_{L(\rho,\phi)}f(x,y)\,\dd s.
     \end{equation}
 \end{definition}
@@ -281,17 +281,17 @@ $\rho-\hat{\mathbf{n}}\cdot\mathbf{b}<0$的情况，将在下一性质指出处�
         &=\int_{\mathbb{R}^2}f(x,y)\delta(\rho+x\cos(\phi+\pi)+y\sin(\phi+\pi))\,\dd x\,\dd y\nonumber\\
         &=\mathcal{R}f(\rho,\phi+\pi).
     \end{align}
-    在Radon变换的分布定义$\braket{\delta_{L(\rho,\phi)},f}$中，$\rho$下，这个命题的严格证明也是容易给出的，不过至此已经能看出Radon变换中使用$\delta$函数的好处。
+    在Radon变换的分布定义$\braket{\delta_{L(\rho,\phi)},f}$（式\eqref{eq-4-5-23}）中，$\rho$下，这个命题的严格证明也是容易给出的，不过至此已经能看出Radon变换中使用$\delta$函数的好处。
 \end{proof}
 
 \begin{theorem}[投影切片定理]
     将$\mathcal{R}f(\rho,\phi)$关于$\rho$做一维傅里叶变换（这是含参变量$\phi$的积分变换），我们记之为$\mathcal{F}_{\rho}[\mathcal{R}f](r,\phi)$，则有：
-    \begin{equation}
+    \begin{equation}\label{eq-4-5-37}
         \mathcal{F}_{\rho}[\mathcal{R}f](r,\phi)=\mathcal{F}f(r\hat{\mathbf{n}})=\mathcal{F}f(r\cos\phi,r\sin\phi).
     \end{equation}
 \end{theorem}
 \begin{proof}
-    带入定义并交换积分次序：
+    代入Radon变换的定义式\eqref{eq-4-5-23}并交换积分次序：
     \begin{align}
         \mathcal{F}_{\rho}[\mathcal{R}f](r,\phi)&=\int_{-\infty}^{\infty}\mathcal{R}f(\rho,\phi)\e^{-2\pi\im r\rho}\,\dd\rho\nonumber\\
         &=\int_{-\infty}^{\infty}\paren{\int_{\mathbb{R}^2}f(x,y)\delta(x\cos\phi+y\sin\phi-\rho)\,\dd x\,\dd y}\e^{-2\pi\im r\rho}\,\dd\rho\nonumber\\
@@ -302,7 +302,7 @@ $\rho-\hat{\mathbf{n}}\cdot\mathbf{b}<0$的情况，将在下一性质指出处�
     要将这个证明严格化，需要限定$f\in\mathcal{S}(\mathbb{R}^2)$，其中$\mathcal{S}(\mathbb{R}^2)$为二维Schwartz函数空间，将$\delta$用类似\refsub{approach}的方法进行逼近，这个过程比较复杂，本书不进行讨论。
 \end{proof}
 
-根据投影切片定理，如果我们能够对$[0,\pi)$区间内的每个角度，对足够宽范围内的$\rho$进行测量，就可以得到$\mathcal{R}f(\rho,\phi)$，于是
+根据投影切片定理中的式\eqref{eq-4-5-37}，如果我们能够对$[0,\pi)$区间内的每个角度，对足够宽范围内的$\rho$进行测量，就可以得到$\mathcal{R}f(\rho,\phi)$，于是
 \begin{equation}
     f(x,y)=\mathcal{F}^{-1}[\mathcal{F}f](x,y)=\mathcal{F}^{-1}\sbr{\mathcal{F}_{\rho}[\mathcal{R}f]}(x,y).
 \end{equation}
@@ -338,14 +338,14 @@ $\rho-\hat{\mathbf{n}}\cdot\mathbf{b}<0$的情况，将在下一性质指出处�
     \begin{equation}
         \boldsymbol{\omega}\cdot\mathbf{x}=\rho r(\cos\theta\cos\phi+\sin\theta\sin\phi)=\rho r\cos(\phi-\theta),
     \end{equation}
-    带入二维傅里叶变换的定义，有：
+    将上式代入二维傅里叶变换的定义式\eqref{eq-4-3-1}，有：
     \begin{align}\label{eq-4-5-43}
         \mathcal{F}f(\boldsymbol{\omega})&=\int_{\mathbb{R}^2}f(\mathbf{x})\e^{-\im\boldsymbol{\omega}\cdot\mathbf{x}}\,\dd\mathbf{x}\nonumber\\
         &=\int_0^{\infty}\int_0^{2\pi}f(r)\e^{-\im\rho r\cos(\phi-\theta)}r\,\dd\theta\,\dd r\nonumber\\
         &=\int_0^{\infty}f(r)r\,\dd r\int_0^{2\pi}\e^{-\im\rho r\cos(\phi-\theta)}\,\dd\theta\nonumber\\
         &=\int_0^{\infty}f(r)r\,\dd r\int_0^{2\pi}\e^{-\im\rho r\cos\theta}\,\dd\theta.&(\theta\to\theta+\phi)
     \end{align}
-    注意到最后一行的表达式与$\phi$无关，因此$\mathcal{F}f(\boldsymbol{\omega})$仅依赖于$\rho$，即具有辐射对称性。
+    注意到上式的最后一行与$\phi$无关，因此$\mathcal{F}f(\boldsymbol{\omega})$仅依赖于$\rho$，即具有辐射对称性。
 \end{proof}
 
 \begin{theorem}
@@ -355,11 +355,11 @@ $\rho-\hat{\mathbf{n}}\cdot\mathbf{b}<0$的情况，将在下一性质指出处�
     \end{equation}
 \end{theorem}
 \begin{proof}
-    根据\refsub{bessel}节中的结论，
+    根据\refsub{bessel}中的Bessel积分公式\eqref{eq-1-3-69}，
     \begin{equation}
         \int_{0}^{2\pi}\e^{-\im\rho r\cos\theta}\,\dd\theta=2\pi J_0(\rho r),
     \end{equation}
-    带入前一引理的证明中推导的傅里叶变换的表达\eqref{eq-4-5-43}，得到：
+    将上式代入前一引理证明中的傅里叶变换表达式\eqref{eq-4-5-43}，可得：
     \begin{align}
         \mathcal{F}f(\boldsymbol{\omega})&=\int_0^{\infty}f(r)r\,\dd r\int_0^{2\pi}\e^{-\im\rho r\cos\theta}\,\dd\theta\nonumber\\
         &=2\pi\int_0^{\infty}f(r)J_0(\rho r)r\,\dd r\nonumber\\

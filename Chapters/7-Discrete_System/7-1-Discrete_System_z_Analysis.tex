@@ -82,14 +82,14 @@
 这样，核函数可以用单位脉冲响应来表示，线性时不变系统的响应可以用卷积和来表示：
 \begin{align}
     k[m,n]&=H_m[\delta[m-n]]=H(\tau_n \delta[m])=\tau_n H(\delta[m])=h[m-n], \\
-    r[n]&=\sum_{m=-\infty}^{\infty}h[n-m]e[m]=(h*e)[n].
+    r[n]&=\sum_{m=-\infty}^{\infty}h[n-m]e[m]=(h*e)[n].\label{eq-7-1-12}
 \end{align}
 
 可见对于离散系统，“线性时不变系统”与“卷积和系统”仍然是等价的概念。
 
 \subsection{离散系统的系统函数}\label{sub:discrete_system_function}
 
-在上一小节中，我们得到$r[n]=(h*e)[n]$，对等式两边做z变换，得到
+在上一小节中，我们得到卷积和公式\eqref{eq-7-1-12}，即$r[n]=(h*e)[n]$。对等式两边做z变换，得到
 \begin{equation}
     R(z)=H(z)E(z),
 \end{equation}

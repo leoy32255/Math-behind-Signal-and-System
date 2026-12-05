@@ -7,7 +7,7 @@
 
 \begin{definition}[$n$维傅里叶变换]
     设$f\in L^1(\mathbb{R}^n)$，则其$n$维傅里叶变换定义为：
-    \begin{lralign}
+    \begin{lralign}[eq-4-3-1]
         \mathcal{F}f(\boldsymbol{\xi})&=\int_{\mathbb{R}^n}f(\mathbf{x})\e^{-2\pi\im\mathbf{x}\cdot\boldsymbol{\xi}}\,\dd\mathbf{x},
         \switch
         \mathcal{F}f(\boldsymbol{\omega})&=\int_{\mathbb{R}^n}f(\mathbf{x})\e^{-\im\mathbf{x}\cdot\boldsymbol{\omega}}\,\dd\mathbf{x}.
@@ -20,7 +20,7 @@
     设$f\in L^1(\mathbb{R}^n)$，则其$n$维傅里叶变换$\mathcal{F}f$是有界的、一致连续的。
 \end{proposition}
 \begin{proof}
-    有界性：由定义，有
+    有界性：由定义式\eqref{eq-4-3-1}，有
     \begin{lralign}
         \abs{\mathcal{F}f(\boldsymbol{\xi})}&=\abs{\int_{\mathbb{R}^n}f(\mathbf{x})\e^{-2\pi\im\mathbf{x}\cdot\boldsymbol{\xi}}\,\dd\mathbf{x}}\\
         &\leq \int_{\mathbb{R}^n}\abs{f(\mathbf{x})}\abs{\e^{-2\pi\im\mathbf{x}\cdot\boldsymbol{\xi}}}\,\dd\mathbf{x}\\
@@ -75,7 +75,7 @@
 傅里叶反演公式仍然成立，因此$n$维傅里叶变换也是一一的，从而前文中傅里叶变换对的记号$f\overset{\mathcal{F}}{\longleftrightarrow}F$是合理的。
 \begin{claim}[$n$维傅里叶反演公式]
     设$f\in L^1(\mathbb{R}^n)$且$\mathcal{F}f\in L^1(\mathbb{R}^n)$，则
-    \begin{lralign}
+    \begin{lralign}[eq-4-3-7]
         f(\mathbf{x})&=\int_{\mathbb{R}^n}\mathcal{F}f(\boldsymbol{\xi})\e^{2\pi\im\mathbf{x}\cdot\boldsymbol{\xi}}\,\dd\boldsymbol{\xi}.
         \switch
         f(\mathbf{x})&=\frac{1}{(2\pi)^n}\int_{\mathbb{R}^n}\mathcal{F}f(\boldsymbol{\omega})\e^{\im\mathbf{x}\cdot\boldsymbol{\omega}}\,\dd\boldsymbol{\omega}.
@@ -85,7 +85,7 @@
     多维情况下很难讲清楚什么是“左右极限平均值”，一种处理方式是通过球平均在半径趋于$0$时的极限来替代$\displaystyle\frac{f(t+)+f(t-)}{2}$，但这样比较复杂，因此我们不妨说$\mathcal{F}f$的傅里叶逆变换几乎处处收敛到$f$，或者要求$f\in C(\mathbb{R}^n)$。
 \end{remark}
 
-为了说明空间角频率形式的傅里叶逆变换的系数$\displaystyle\frac{1}{(2\pi)^n}$的由来，我们可以令$\boldsymbol{\omega}=2\pi\boldsymbol{\xi}$，则$\dd\boldsymbol{\omega}=(2\pi)^n\,\dd\boldsymbol{\xi}$，以上两种傅里叶逆变换的公式是等价的。
+为了说明空间角频率形式的傅里叶逆变换的系数$\displaystyle\frac{1}{(2\pi)^n}$的由来，我们可以令$\boldsymbol{\omega}=2\pi\boldsymbol{\xi}$，则$\dd\boldsymbol{\omega}=(2\pi)^n\,\dd\boldsymbol{\xi}$，式\eqref{eq-4-3-7}中两种形式的傅里叶逆变换公式是等价的。
 
 下面给出几个例子来建立多维傅里叶变换的直观。
 \begin{definition}[可分函数]
@@ -146,7 +146,7 @@ $f(\mathbf{x})$的傅里叶变换为（以频率为例）：
         \mathcal{F}\sbr{\chi_{[-T/2,T/2]}}(\omega)&=T\Sa\paren{\frac{T\omega}{2}}.
     \end{lralign}
     因此，$n$维矩形函数的傅里叶变换为：
-    \begin{lralign}
+    \begin{lralign}[eq-4-3-15]
         \mathcal{F}\chi_I(\boldsymbol{\xi})&=T^n\prod_{j=1}^n\sinc(T\xi_j).
         \switch
         \mathcal{F}\chi_I(\boldsymbol{\omega})&=T^n\prod_{j=1}^n\Sa\paren{\frac{T\omega_j}{2}}.
@@ -198,7 +198,7 @@ $f(\mathbf{x})$的傅里叶变换为（以频率为例）：
     \end{lralign}
 \end{proposition}
 \begin{proof}
-    类似一维的情况（\cref{thm:FT_dual}），带入定义可立即得到：
+    类似一维的情况（\cref{thm:FT_dual}），代入定义式\eqref{eq-4-3-1}可立即得到：
     \begin{lralign}
         \mathcal{F}f^-=\mathcal{F}[f^-]=\mathcal{F}^{-1}f.
         \switch
@@ -281,7 +281,7 @@ $f(\mathbf{x})$的傅里叶变换为（以频率为例）：
 
 \begin{proposition}[伸缩定理]
     设$f(\mathbf{x}):\mathbb{R}^n\to\mathbb{C}$，$A$为$n$阶可逆矩阵，则有：
-    \begin{lralign}
+    \begin{lralign}[eq-4-3-30]
         \mathcal{F}\sbr{f(A\mathbf{x})}(\boldsymbol{\xi})&=\frac{1}{\abs{\det A}}\mathcal{F}f\paren{A^{-T}\boldsymbol{\xi}}.
         \switch
         \mathcal{F}\sbr{f(A\mathbf{x})}(\boldsymbol{\omega})&=\frac{1}{\abs{\det A}}\mathcal{F}f\paren{A^{-T}\boldsymbol{\omega}}.
@@ -536,7 +536,7 @@ $\mathcal{S}(\mathbb{R}^n)$是线性空间，因此可以定义其对偶空间�
         &=\frac{1}{\abs{\det A}}\braket{T_f,\sigma_{A^{-1}}\varphi},
     \end{align}
     因此我们定义：
-    \begin{equation}
+    \begin{equation}\label{eq-4-3-58}
         \braket{\sigma_A T,\varphi}=\frac{1}{\abs{\det A}}\braket{T,\sigma_{A^{-1}}\varphi},\quad T\in\mathcal{T}(\mathbb{R}^n),\ \varphi\in\mathcal{S}(\mathbb{R}^n).
     \end{equation}
 \end{example}
@@ -612,7 +612,7 @@ $\mathcal{S}(\mathbb{R}^n)$是线性空间，因此可以定义其对偶空间�
     \end{align}
     即$\delta(\mathbf{x})=\delta(x_1)\delta(x_2)\cdots\delta(x_n)$。
 
-    对于伸缩性质，直接套用作用于分布的伸缩算子的定义：
+    对于伸缩性质，直接套用作用于分布的伸缩算子的定义式\eqref{eq-4-3-58}：
     \begin{align}
         \braket{\sigma_A\delta,\varphi}&=\frac{1}{\abs{\det A}}\braket{\delta,\sigma_{A^{-1}}\varphi}\nonumber\\
         &=\frac{1}{\abs{\det A}}(\sigma_{A^{-1}}\varphi)(\mathbf{0})\nonumber\\
@@ -736,7 +736,7 @@ $\mathcal{S}(\mathbb{R}^n)$是线性空间，因此可以定义其对偶空间�
     \end{equation}
 \end{definition}
 \begin{theorem}[二维Poisson求和公式]
-    \begin{equation}
+    \begin{equation}\label{eq-4-3-85}
         \sum_{\mathbf{k}\in\mathbb{Z}^2}\mathcal{F}\varphi(\mathbf{k})=\sum_{\mathbf{k}\in\mathbb{Z}^2}\varphi(\mathbf{k}),\quad \varphi\in\mathcal{S}(\mathbb{R}^2).
     \end{equation}
 \end{theorem}
@@ -756,17 +756,17 @@ $\mathcal{S}(\mathbb{R}^n)$是线性空间，因此可以定义其对偶空间�
     \begin{equation}
         \Phi(\mathbf{x})=\sum_{\mathbf{k}\in\mathbb{Z}^2}\mathcal{F}\varphi(\mathbf{k})\e^{2\pi\im\mathbf{k}\cdot\mathbf{x}},
     \end{equation}
-    令$\mathbf{x}=\mathbf{0}$，即得所需结论。
+    在上式中令$\mathbf{x}=\mathbf{0}$，即得所需结论。
 \end{proof}
 
-通过二维Poisson求和公式，可以得到Dirac梳状分布的傅里叶变换：
+通过二维Poisson求和公式\eqref{eq-4-3-85}，可以得到Dirac梳状分布的傅里叶变换：
 \begin{proposition}[二维Dirac梳状分布的傅里叶变换]
     \begin{equation}
         \mathcal{F}\shah=\shah.
     \end{equation}
 \end{proposition}
 
-考虑使用傅里叶变换的伸缩性质，可以得到：
+将傅里叶变换的伸缩公式\eqref{eq-4-3-30}推广到分布，可以得到：
 \begin{proposition}
     设$\mathcal{L}=A(\mathbb{Z}^2)$为$\mathbb{R}^2$中的格，则由该格生成的二维Dirac梳状分布的傅里叶变换为
     \begin{equation}
@@ -838,7 +838,7 @@ $\shah_{\mathcal{L}}$的$\delta$分布位于格$\mathcal{L}$的格点上，而�
 \begin{equation}
     \mathcal{F}f(\boldsymbol{\xi})=\chi_{[-1/2,1/2]^2}(\boldsymbol{\xi})\paren{\mathcal{F}f(\boldsymbol{\xi})*\shah}
 \end{equation}
-取傅里叶逆变换，由\refsub{multi_fourier}中的结果可知$\mathcal{F}^{-1}\chi_{[-1/2,1/2]^2}(\mathbf{x})=\sinc(\mathbf{x})$，我们得到：
+对上式取傅里叶逆变换，由\refsub{multi_fourier}中的式\eqref{eq-4-3-15}可知$\mathcal{F}^{-1}\chi_{[-1/2,1/2]^2}(\mathbf{x})=\sinc(\mathbf{x})$，我们得到：
 \begin{align}
     f(\mathbf{x})&=\mathcal{F}^{-1}\braces{\chi_{[-1/2,1/2]^2}(\boldsymbol{\xi})(\mathcal{F}f(\boldsymbol{\xi})*\shah)}(\mathbf{x})\nonumber\\
     &=\mathcal{F}^{-1}\chi_{[-1/2,1/2]^2}(\mathbf{x})*\paren{f(\mathbf{x})*\shah(\mathbf{x})}\nonumber\\
@@ -852,14 +852,14 @@ $\shah_{\mathcal{L}}$的$\delta$分布位于格$\mathcal{L}$的格点上，而�
         f\in L^1(\mathbb{R}^2),\quad \supp(\mathcal{F}f)\subset\left\{(\xi_1,\xi_2)\;\middle|\;\abs{\xi_1}\leq\frac{1}{2},\ \abs{\xi_2}\leq\frac{1}{2}\right\},
     \end{equation}
     则有
-    \begin{equation}
+    \begin{equation}\label{eq-4-3-102}
         f(\mathbf{x})=\sum_{\mathbf{k}\in\mathbb{Z}^2}f(\mathbf{k})\sinc(x_1-k_1)\sinc(x_2-k_2).
     \end{equation}
 \end{lemma}
 
 更一般地，我们考虑$\supp(\mathcal{F}f)$属于格$\mathcal{L}=A(\mathbb{Z}^2),\ A=[\mathbf{u}_1,\mathbf{u}_2]$的某个基本平行四边形内。显而易见，带限等价于存在这样一个平行四边形，使得频域信号$\mathcal{F}f$支于它。由于我们通常考虑实信号，不妨设这个基本平行四边形是关于原点对称的。
 
-我们希望利用已经得到的方形采样公式来推导格采样公式。为此，考虑将频域信号$\mathcal{F}f$进行伸缩变换，这对应时域上“对偶”的伸缩变换：
+我们希望利用已经得到的方形采样公式\eqref{eq-4-3-102}来推导格采样公式。为此，考虑将频域信号$\mathcal{F}f$进行伸缩变换。由伸缩公式\eqref{eq-4-3-30}，这对应时域上“对偶”的伸缩变换：
 \begin{equation}
     \mathcal{F}f(A\boldsymbol{\xi})=\frac{1}{\abs{\det A}}\mathcal{F}\sbr{f(A^{-T}\mathbf{x})}(\boldsymbol{\xi}).
 \end{equation}
@@ -873,7 +873,7 @@ $\shah_{\mathcal{L}}$的$\delta$分布位于格$\mathcal{L}$的格点上，而�
     f(A^{-T}\mathbf{x})=\sum_{\mathbf{k}\in\mathbb{Z}^2}f(A^{-T}\mathbf{k})\sinc(x_1-k_1)\sinc(x_2-k_2).
 \end{equation}
 
-以上结果可以改写为\textbf{格采样公式}：
+上式可以改写为\textbf{格采样公式}：
 \begin{theorem}[格采样公式]
     设
     \begin{equation}

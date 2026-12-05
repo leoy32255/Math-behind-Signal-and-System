@@ -24,19 +24,19 @@
 差分方程总能展开为递推式的形式，因此可以仿照微分方程，给出差分方程的定义。其中，我们最关注的是常系数线性差分方程，由这种方程描述的系统是通常是因果的线性时不变系统。
 \begin{definition}[常系数线性差分方程]
     关于$y[n]$的差分方程
-    \begin{equation}
+    \begin{equation}\label{eq-7-4-4}
         \sum_{k=0}^{N}a_k y[n-k]=f[n]
     \end{equation}
     称为\textbf{常系数线性差分方程}，其中$a_k$为常数，$f[n]$为已知函数。将$N$称为方程的\textbf{阶数}，将$f[n]$称为方程的\textbf{非齐次项}，如果$f[n]=0$，则称方程为\textbf{齐次差分方程}。
 \end{definition}
 
-以上定义中的差分方程是$N$阶的，是因为$N$阶差分能表示为（可以用归纳法证明）：
+以上定义中的差分方程\eqref{eq-7-4-4}是$N$阶的，是因为$N$阶差分能表示为（可以用归纳法证明）：
 \begin{equation}
     \nabla^N y[n]=\sum_{k=0}^{N}\binom{N}{k}(-1)^{N-k}y[n-k].
 \end{equation}
-于是，从$0$到$N$阶差分的线性组合就可以表示为$y[n],y[n-1],\cdots,y[n-N]$的线性组合，即方程左侧的形式。
+于是，从$0$到$N$阶差分的线性组合就可以表示为$y[n],y[n-1],\cdots,y[n-N]$的线性组合，即方程\eqref{eq-7-4-4}左侧的形式。
 
-以上方程是由后向差分方程转化而来的差分方程，即后向差分方程。类似地，也可以定义前向差分方程，但前向差分方程所描述的系统可能不具备因果性。
+方程\eqref{eq-7-4-4}是由后向差分方程转化而来的差分方程，即后向差分方程。类似地，也可以定义前向差分方程，但前向差分方程所描述的系统可能不具备因果性。
 
 不难看出，这种方程的解构成线性空间，因此可以将解划分为\textbf{齐次解}与\textbf{特解}两部分。我们仍用记号$y_h[n]$和$y_p[n]$分别表示齐次解与特解。类似于微分方程，齐次解可以由特征方程确定：
 \begin{definition}[常系数线性差分方程的特征方程]
@@ -64,7 +64,7 @@
 其中，$\sum_{k=0}^{N}a_k \lambda^{-k}$在$\lambda$处的$j$阶导数为零，是因为$\lambda$是特征方程的$k$重根，且$j<k$。
 
 齐次解的线性组合仍为齐次解。一般地，可以将差分方程的齐次解表示为
-\begin{equation}
+\begin{equation}\label{eq-7-4-10}
     y_h[n]=\sum_{i=1}^{s}P_i(n) \lambda_i^n=\sum_{i=1}^{s}\sum_{j=0}^{k_i-1}A_{ij} n^j \lambda_i^n,
 \end{equation}
 其中$s$为特征根的个数，$P_i(n)$为关于$n$的$k_i$阶多项式，$k_i$为第$i$个特征根$\lambda_i$的重数，$A_{ij}$为常数。
@@ -97,7 +97,7 @@
 下面给出一个常系数线性差分方程的求解例子：
 \begin{example}
     求解差分方程
-    \begin{equation}
+    \begin{equation}\label{eq-7-4-15}
         y[n]-3y[n-1]+2y[n-2]=2^n.
     \end{equation}
 
@@ -105,16 +105,16 @@
     \begin{equation}
         y_h[n]=A+B\cdot 2^n.
     \end{equation}
-    设特解为$y_p[n]=C n 2^n$，代入原方程可得$C=4$，因此特解为$y_p[n]=4 n 2^n$，通解为
+    设特解为$y_p[n]=C n 2^n$，代入原方程\eqref{eq-7-4-15}可得$C=4$，因此特解为$y_p[n]=4 n 2^n$，通解为
     \begin{equation}
         y[n]=y_h[n]+y_p[n]=A+B\cdot 2^n+4 n 2^n.
     \end{equation}
 \end{example}
 
-如果希望消去以上通解中的常数$A$和$B$，就需要两个初始条件。更一般地，一个$N$阶的差分方程的解，需要通过$N$个初始条件来确定。这些初始条件可以通过$n=0$时刻的各阶后向差分来给出。
+如果希望消去上述通解中的常数$A$和$B$，就需要两个初始条件。更一般地，一个$N$阶的差分方程的解，需要通过$N$个初始条件来确定。这些初始条件可以通过$n=0$时刻的各阶后向差分来给出。
 
 对于$k$阶后向差分$\nabla^k y[0]$，可以将它展开为$y[-k],y[-k+1],\dots,y[0]$的线性组合，因此将这$N$个初始条件取为$n=0$时刻的前$N-1$阶后向差分，就相当于给出
-\begin{equation}
+\begin{equation}\label{eq-7-4-18}
     y[1-N],y[2-N],\cdots,y[0]
 \end{equation}
 这$N$个值作为初始条件。习惯上，我们称这些条件为\textbf{初始值}以区分于微分方程的初始条件。
@@ -123,7 +123,7 @@
 
 如果将方程的非齐次项视作系统的激励$e[n]$，将方程的解视作系统的响应$r[n]$，则齐次解对应系统的的零输入响应$y_{\zi}[n]$，特解对应系统的零状态响应$y_{\zs}[n]$。容易验证，零输入响应对激励具有线性性和时不变性，因此这种系统是一个线性时不变系统，并且我们很快会看到它还是因果的。
 
-对于离散系统，通常认为激励是在$n=0$时刻施加的，此时这个激励就可能影响到上述初始值。连续系统中，我们用起始状态来描述系统的初始储能，从而避开了初值条件依赖于激励的问题。类似地，对于离散系统，定义：
+对于离散系统，通常认为激励是在$n=0$时刻施加的，此时这个激励就可能影响到式\eqref{eq-7-4-18}所列的初始值。连续系统中，我们用起始状态来描述系统的初始储能，从而避开了初值条件依赖于激励的问题。类似地，对于离散系统，定义：
 \begin{definition}[离散系统的初始值与零输入初始值]
     设离散系统的激励为$e[n]$，响应为$r[n]$，则系统的\textbf{初始值}为
     \begin{equation}
@@ -159,7 +159,7 @@
 
 \begin{example}
     求差分方程
-    \begin{equation}
+    \begin{equation}\label{eq-7-4-24}
         y[n]-2y[n-1]+y[n-2]=x[n]
     \end{equation}
     的单位脉冲响应。
@@ -168,7 +168,7 @@
     \begin{equation}
         h[n]=(A n+B)u[n].
     \end{equation}
-    代入原方程，得
+    代入原方程\eqref{eq-7-4-24}，得
     \begin{equation}
         \sbr{An+B}u[n]-2\sbr{A(n-1)+B}u[n-1]+\sbr{A(n-2)+B}u[n-2]=\delta[n].
     \end{equation}
@@ -194,7 +194,7 @@
 
 \begin{example}
     求差分方程
-    \begin{equation}
+    \begin{equation}\label{eq-7-4-31}
         y[n]-2y[n-1]+y[n-2]=x[n]+x[n-2]
     \end{equation}
     的单位脉冲响应。
@@ -207,12 +207,12 @@
     \begin{equation}
         h[n]=(A n+B)u[n]+C\delta[n].
     \end{equation}
-    代入原方程，得
+    代入原方程\eqref{eq-7-4-31}，得
     \begin{align}
         \delta[n]+\delta[n-2]&=\sbr{An+B}u[n]-2\sbr{A(n-1)+B}u[n-1]+\sbr{A(n-2)+B}u[n-2]\nonumber\\
         &\quad+C(\delta[n]-2\delta[n-1]+\delta[n-2]).
     \end{align}
-    代入$n=0,1,2$，得
+    在上式中代入$n=0,1,2$，得
     \begin{equation}
         \begin{dcases}
             B+C=1,\\
@@ -229,12 +229,12 @@
 从基本解的形式可以看出$h[n]$总是因果信号，因此\textbf{差分方程所描述的系统是因果的线性时不变系统}。
 
 在得到单位脉冲响应后，差分方程的解就可以通过卷积和来得到：
-\begin{equation}
+\begin{equation}\label{eq-7-4-37}
     r_{\zs}[n]=(h*e)[n]=\sum_{m=-\infty}^{\infty}h[n-m]e[m].
 \end{equation}
 我们又一次将非齐次方程的求解化为卷积的计算。因为这个原因，可以将$h[n]$称为差分方程的\textbf{基本解}。
 
-我们认为激励$e[n]$是在$n=0$时刻施加于系统的，因此$e[n]$和$h[n]$都是因果信号，上式简化为：
+我们认为激励$e[n]$是在$n=0$时刻施加于系统的，因此$e[n]$和$h[n]$都是因果信号，卷积和公式\eqref{eq-7-4-37}简化为：
 \begin{equation}
     r_{\zs}[n]=\sum_{m=0}^{n}h[n-m]e[m].
 \end{equation}
@@ -247,7 +247,7 @@
 \begin{equation}
     \sum_{k=0}^{N}a_k r_{\zi}[n-k]=0.
 \end{equation}
-上一小节中已经得到齐次方程的通解：
+由上一小节的齐次通解公式\eqref{eq-7-4-10}，得到：
 \begin{equation}
     r_{\zi}[n]=\sum_{i=1}^{s}P_i(n) \lambda_i^n=\sum_{i=1}^{s}\sum_{j=0}^{k_i-1}A_{ij} n^j \lambda_i^n.
 \end{equation}
@@ -266,7 +266,7 @@
     其中零输入响应$r_{\zi}[n]$由零输入初始值唯一确定。
 \end{theorem}
 
-尽管$N>1$时，差分方程的解不仅依赖于$r_{\zi}[0]$，还依赖于$r_{\zi}[1-N]$，但我们还是认为系统有Markov性，这与\refsub{discrete_system_overview}中提到的Markov性并不矛盾——在\refsub{difference_equation}的最后我们指出，这些初始值相当于$n=0$时刻$r_{\zi}$的$0$到$N-1$阶差分，并且给定这些初始值后，$n>0$时刻的响应的确不依赖于$n<0$时刻的激励。
+尽管$N>1$时，差分方程的解不仅依赖于$r_{\zi}[0]$，还依赖于$r_{\zi}[1-N]$，但我们还是认为系统有Markov性，这与\refsub{discrete_system_overview}中提到的Markov性并不矛盾——在\refsub{difference_equation}的最后我们指出，式\eqref{eq-7-4-18}所列的初始值相当于$n=0$时刻$r_{\zi}$的$0$到$N-1$阶差分，并且给定这些初始值后，$n>0$时刻的响应的确不依赖于$n<0$时刻的激励。
 
 \subsection{单边z变换}\label{sub:single_z}
 
@@ -279,7 +279,7 @@
 \end{definition}
 
 单边z变换相当于因果信号的双边z变换，收敛域为
-\begin{equation}
+\begin{equation}\label{eq-7-4-45}
     \braces{z\in\mathbb{C}\;\middle|\;|z|>r,\ r=\varlimsup_{n\to\infty}|x[n]|^{1/n}}.
 \end{equation}
 当然，作为Laurent级数，我们还是可以通过奇点判断收敛域。
@@ -288,7 +288,7 @@
 \begin{proposition}[单边z变换的移位性质]
     设$x[n]$的单边z变换为$X(z)$，则
     \begin{align}
-        \mathcal{Z}\{x[n-k]u[n]\}&=z^{-k}X(z)+\sum_{i=0}^{k-1}x[i-k]z^{-i}=z^{-k}\sbr{X(z)+\sum_{i=1}^{k}x[-i]z^{i}}, \\
+        \mathcal{Z}\{x[n-k]u[n]\}&=z^{-k}X(z)+\sum_{i=0}^{k-1}x[i-k]z^{-i}=z^{-k}\sbr{X(z)+\sum_{i=1}^{k}x[-i]z^{i}},\label{eq-7-4-46} \\
         \mathcal{Z}\{x[n+k]u[n]\}&=z^{k}X(z)-\sum_{i=-k}^{-1}x[i+k]z^{-i}=z^{k}\sbr{X(z)-\sum_{i=0}^{k-1}x[i]z^{-i}}.
     \end{align}
 \end{proposition}
@@ -338,7 +338,7 @@
     \end{equation}
 \end{theorem}
 \begin{proof}
-    $X(z)$的收敛域为$|z|>1$。由逆z变换的留数定理公式，以半径$R>1$的圆$C_R:t\mapsto R\e^{\im t},\ t\in[0,2\pi]$为围道，有
+    $X(z)$的收敛域为$|z|>1$。由逆z变换的留数定理公式\eqref{eq-6-1-55}，以半径$R>1$的圆$C_R:t\mapsto R\e^{\im t},\ t\in[0,2\pi]$为围道，有
     \begin{equation}
         x[n]u[n]=\frac{1}{2\pi\im}\oint_{C_R}X(z)z^{n-1}\,\dd z=\Res(X(z)z^{n-1},1)+\sum_{k}\Res(X(z)z^{n-1},p_k),
     \end{equation}
@@ -352,7 +352,7 @@
         &\leq \frac{1}{2\pi}\oint_{C_r}|X(z)|r^{n-1}\,\abs{\dd z} \nonumber \\
         &\leq \max_{|z|=r}|X(z)|\cdot r^{n}.
     \end{align}
-    令$n\to\infty$，由于$r<1$，上式以指数函数的速度趋于$0$，因此
+    令$n\to\infty$，由于$r<1$，上式给出的其余极点留数和的上界以指数函数的速度趋于$0$，因此
     \begin{align}
         \lim_{n\to\infty}x[n]&=\frac{1}{2\pi\im}\lim_{n\to\infty}\oint_{C_R}X(z)z^{n-1}\,\dd z \nonumber \\
         &=\lim_{n\to\infty}\Res(X(z)z^{n-1},1)+\lim_{n\to\infty}\sum_{k}\Res(X(z)z^{n-1},p_k) \nonumber \\
@@ -362,11 +362,11 @@
 
 下面对终值定理作三点说明。
 
-首先，令$z=\e^{\im\Omega}$，并使$z\to 1$，即$\Omega\to 0$，可见终值由变换域中的零频成分决定。这与连续时间终值定理$\lim_{t\to\infty}f(t)=\lim_{s\to 0}sF(s)$一致，都体现了“\textbf{低频成分对应时域的稳态行为}”。
+首先，令$z=\e^{\im\Omega}$，并使$z\to 1$，即$\Omega\to 0$，可见终值由变换域中的零频成分决定。这与连续时间终值定理给出的$\lim_{t\to\infty}f(t)=\lim_{s\to 0}sF(s)$一致（见式\eqref{eq-5-4-29}），都体现了“\textbf{低频成分对应时域的稳态行为}”。
 
 其次，上面的留数证明要求$X(z)$的奇点均为极点，类似的论证曾用于\refsub{causual_static_delay}。若存在其他类型的奇点，可仿照\refsub{initial_and_final_value}，将$X(z)$分解为$z=1$处的一阶分式与$|z|>r$上的全纯函数之和，从而得到相同结论。
 
-最后，多数文献也允许$z=1$不是奇点。若$X(z)$的奇点都严格位于单位圆内，则其收敛域的内边界半径$r<1$。由Laurent级数的收敛半径公式，
+最后，多数文献也允许$z=1$不是奇点。若$X(z)$的奇点都严格位于单位圆内，则其收敛域的内边界半径$r<1$。由单边z变换的收敛半径公式\eqref{eq-7-4-45}，
 \begin{equation}
     \varlimsup_{n\to\infty}|x[n]|^{1/n}=r<1,
 \end{equation}
@@ -395,7 +395,7 @@
 \begin{equation}
     \sum_{k=0}^{N}a_k \mathcal{Z}\{y[n-k]u[n]\}=\sum_{l=0}^{M}b_l \mathcal{Z}\{x[n-l]u[n]\}.
 \end{equation}
-利用上一小节中得到的移位性质，有
+利用上一小节中得到的移位公式\eqref{eq-7-4-46}，有
 \begin{equation}
     \sum_{k=0}^{N}a_k z^{-k}\sbr{Y(z)+\sum_{i=1}^{k}y[-i]z^{i}}=\sum_{l=0}^{M}b_l z^{-l}\sbr{X(z)+\sum_{j=1}^{l}x[-j]z^{j}},
 \end{equation}
@@ -425,7 +425,7 @@
     \begin{equation}
         Y(z)-3(z^{-1}Y(z)+y[-1])+2(z^{-2}Y(z)+y[-2]+y[-1]z^{-1})=\frac{z}{z-2},
     \end{equation}
-    代入并整理得
+    将初始值代入上式并整理得
     \begin{equation}
         (1-3z^{-1}+2z^{-2})Y(z)=\frac{z}{z-2}+3y[-1]-2y[-2]-2y[-1]z^{-1}=\frac{z}{z-2}+3-2z^{-1},
     \end{equation}
@@ -433,7 +433,7 @@
     \begin{equation}
         Y(z)=\frac{z}{(z-2)(1-3z^{-1}+2z^{-2})}+\frac{3-2z^{-1}}{1-3z^{-1}+2z^{-2}}=\frac{4z(z-1)}{(z-2)^2}.
     \end{equation}
-    由逆z变换的留数定理公式，选取$|z|>2$中的围道$C$，有
+    由逆z变换的留数定理公式\eqref{eq-6-1-55}，选取$|z|>2$中的围道$C$，有
     \begin{align}
         y[n]u[n]&=\frac{1}{2\pi\im}\oint_{C}Y(z)z^{n-1}\,\dd z \nonumber \\
         &=\Res\paren{\frac{4z^n(z-1)}{(z-2)^2},2} \nonumber \\

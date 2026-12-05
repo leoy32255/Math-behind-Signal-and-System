@@ -29,7 +29,7 @@
 
 另外，还有一种插值的思路将采样时产生的误差也考虑了进来，以这种视角进行最优线性拟合，就是\textbf{最小二乘法}，在测量误差可能比较大时，这一类拟合方法的表现会更好。
 
-以上插值方式对原信号的逼近效果比较有限，一些数学家们开始转向研究如何重建整个信号。1948年，克劳德·香农（Claude Shannon）发表了他的巨著《通信的数学原理》，明确提出了\textbf{Shannon采样定理}，并给出下一节中将介绍的还原带限函数的公式。要还原大带宽信号需要很高的采样频率，会对硬件设备提出很高的要求。我们可以通过另外的插值流程还原信号，例如对于一些信号可以利用其稀疏性和相关性，用远低于$f_N$的采样频率还原信号。
+以上插值方式对原信号的逼近效果比较有限，一些数学家们开始转向研究如何重建整个信号。1948年，克劳德·香农（Claude Shannon）发表了他的巨著《通信的数学原理》，明确提出了\textbf{Shannon采样定理}，并给出下一节中将介绍的还原带限函数的公式\eqref{eq-4-2-7}。要还原大带宽信号需要很高的采样频率，会对硬件设备提出很高的要求。我们可以通过另外的插值流程还原信号，例如对于一些信号可以利用其稀疏性和相关性，用远低于$f_N$的采样频率还原信号。
 
 就信息通信而言，我们最关注的是如何\textbf{用更低的成本传递更多的信息}。可以想象，传递序列要比传递连续信号更为高效，而序列是我们用来近似描述连续信号的，其本质就是对连续信号的采样。因此，本书所要研究的内容集中在以下两个方面：
 \begin{itemize}
@@ -59,7 +59,7 @@
 \begin{equation}
     \shah_T f(t)=\sum_{k=-\infty}^{\infty}f(kT)\delta_{kT}.
 \end{equation}
-可以看到，这个式子就是我们对采样信号的理想化描述，采样所得信号在每个采样点处的强度就是原信号在该点处的值，而在其他位置处幅值为$0$。
+可以看到，上式就是我们对采样信号的理想化描述，采样所得信号在每个采样点处的强度就是原信号在该点处的值，而在其他位置处幅值为$0$。
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.4\textwidth]{shah.jpeg}
@@ -92,7 +92,7 @@
 \subsection{Poisson求和公式}\label{sub:poisson_summation}
 本小节旨在说明\textbf{Poisson求和公式}，它揭示了傅里叶级数与傅里叶变换的深刻关系。
 \begin{theorem}[Poisson求和公式]
-    \begin{lralign}
+    \begin{lralign}[eq-4-1-11]
         \sum_{k=-\infty}^{\infty}\varphi(k)=\sum_{k=-\infty}^{\infty}\mathcal{F}\varphi(k).
         \switch
         \sum_{k=-\infty}^{\infty}\varphi(k)=\sum_{k=-\infty}^{\infty}\mathcal{F}\varphi(2\pi k).
@@ -113,7 +113,7 @@
         &=\int_{-\infty}^{\infty}\varphi(t)\e^{-2\pi\im kt}\,\dd t,
     \end{align}
     即
-    \begin{lralign}
+    \begin{lralign}[eq-4-1-14]
         \hat{\Phi}(k)=\mathcal{F}\varphi(k).
         \switch
         \hat{\Phi}(k)=\mathcal{F}\varphi(2\pi k).
@@ -140,7 +140,7 @@
 %我们当然也可以对$\shah_T*\varphi$做类似的推导，但其结论远不如以上两式简洁，这实际上是整数集$\mathbb{Z}$的自对偶性的体现。
 
 \subsection{Dirac梳状分布的傅里叶变换}\label{sub:fourier_of_dirac_comb}
-借助Poisson求和公式，可以得到$\shah$分布的傅里叶变换：
+借助Poisson求和公式\eqref{eq-4-1-11}，可以得到$\shah$分布的傅里叶变换：
 \begin{lralign}
     \braket{\mathcal{F}\shah,\varphi}=\braket{\shah,\mathcal{F}\varphi}=\sum_{k=-\infty}^{\infty}\mathcal{F}\varphi(k)=\sum_{k=-\infty}^{\infty}\varphi(k)=\braket{\shah,\varphi}.
     \switch
@@ -148,7 +148,7 @@
 \end{lralign}
 
 \begin{proposition}[$\shah$的傅里叶变换]
-    \begin{lralign}
+    \begin{lralign}[eq-4-1-19]
         \mathcal{F}\shah=\shah.
         \switch
         \mathcal{F}\shah_{2\pi}=\shah.
@@ -156,12 +156,12 @@
 \end{proposition}
 $\shah$分布的傅里叶变换具有自对偶性，即{\color{freqcolor}$\shah\overset{\mathcal{F}}{\longleftrightarrow}\shah$}。有关于采样的问题，使用频率形式的傅里叶变换要简洁得多，但我们还是同时给出角频率形式的推导以便第六章使用。
 
-利用以上结果，我们来讨论周期化在频域上的行为。对$f*\shah_T$做频率形式的傅里叶变换，有
+利用式\eqref{eq-4-1-19}，我们来讨论周期化在频域上的行为。对$f*\shah_T$做频率形式的傅里叶变换，有
 \begin{equation}
     {\color{freqcolor}\mathcal{F}\sbr{f*\shah_T}(\xi)=\mathcal{F}f(\xi)\cdot\mathcal{F}\shah_T(\xi)=\mathcal{F}f(\xi)\cdot\frac{1}{T}\shah_{1/T}(\xi)=\frac{1}{T}\sum_{k=-\infty}^{\infty}\mathcal{F}f(k/T)\delta_{k/T}(\xi).}
 \end{equation}
 
-可以看到，\textbf{将$f$以周期$T$进行周期化，相当于在频域上以$1/T$的采样间隔进行采样}（还需要乘以常数$1/T$，但它不改变这一观点的本质）；结合傅里叶反演公式，容易推知：\textbf{在频域以周期$T$进行周期化，在时域上的表现是以$1/T$为采样间隔进行采样}。它们是整个信号与系统课程最核心的观点，我们还将在后面反复使用。
+由上式可见，\textbf{将$f$以周期$T$进行周期化，相当于在频域上以$1/T$的采样间隔进行采样}（还需要乘以常数$1/T$，但它不改变这一观点的本质）；结合傅里叶反演公式，容易推知：\textbf{在频域以周期$T$进行周期化，在时域上的表现是以$1/T$为采样间隔进行采样}。它们是整个信号与系统课程最核心的观点，我们还将在后面反复使用。
 
 根据分布的傅里叶变换的连续性（见\refsub{continuity_of_distribution}），我们还可以直接对$\shah$分布的傅里叶变换做另一种推导：
 \begin{lralign}
@@ -176,14 +176,14 @@ $\shah$分布的傅里叶变换具有自对偶性，即{\color{freqcolor}$\shah\
     &=\sum_{k=-\infty}^{\infty}\e^{-2\pi\im k\omega},
 \end{lralign}
 
-结合$\shah$的频率形式傅里叶变换公式可以得到$\shah$分布作为形式上的函数的另一种定义。实际上，这就是$\shah$作为一个周期分布的傅里叶级数展开（分布的周期性是通过$\tau_1\shah=\shah$体现的）：
+结合$\shah$的频率形式傅里叶变换公式\eqref{eq-4-1-19}可以得到$\shah$分布作为形式上的函数的另一种定义。实际上，这就是$\shah$作为一个周期分布的傅里叶级数展开（分布的周期性是通过$\tau_1\shah=\shah$体现的）：
 \begin{definition}[$\shah$的傅里叶级数形式]
     \label{def:shah_fourier_series}
-    \begin{equation}
+    \begin{equation}\label{eq-4-1-22}
         \shah(x)=\sum_{k=-\infty}^{\infty}\e^{-2\pi\im kx}.
     \end{equation}
 \end{definition}
-右边正是\refsub{dirichlet_kernel}中提到的Dirichlet核在$N\to\infty$时的式子。需要注意，这个式子仅在分布的意义下成立：任取检验函数$\varphi\in\mathcal{S}(\mathbb{R})$，有
+上式的右边正是\refsub{dirichlet_kernel}中Dirichlet核的表达式\eqref{eq-A-1-1}在$N\to\infty$时的极限。需要注意，这个等式仅在分布的意义下成立：任取检验函数$\varphi\in\mathcal{S}(\mathbb{R})$，有
 \begin{equation}
     \lim_{N\to\infty}\int_{-\infty}^{\infty}\paren{\sum_{k=-N}^{N}\e^{-2\pi\im kx}}\varphi(x)\,\dd x=\langle\shah,\varphi\rangle=\sum_{n=-\infty}^{\infty}\varphi(n).
 \end{equation}
@@ -193,9 +193,9 @@ $\shah$分布的傅里叶变换具有自对偶性，即{\color{freqcolor}$\shah\
 \end{equation}
 几乎处处不收敛（例如在$x=1/2$处，通项为$(-1)^k$），因此不能作为常规函数理解，只能在奇异分布的意义下定义。
 
-根据角频率形式下的$\shah$分布的傅里叶变换，可以想到$\shah$的伸缩的傅里叶变换仍具有$\shah$的形式，下面就来找出具体的公式：
+根据角频率形式下的$\shah$分布的傅里叶变换公式\eqref{eq-4-1-19}，可以想到$\shah$的伸缩的傅里叶变换仍具有$\shah$的形式，下面就来找出具体的公式：
 \begin{proposition}[$\shah_T$的傅里叶变换]
-    \begin{lralign}
+    \begin{lralign}[eq-4-1-25]
         \mathcal{F}\shah_T=\frac{1}{T}\shah_{1/T}.
         \switch
         \mathcal{F}\shah_{T}=\frac{2\pi}{T}\shah_{2\pi/T}.
@@ -209,7 +209,7 @@ $\shah$分布的傅里叶变换具有自对偶性，即{\color{freqcolor}$\shah\
     \end{lralign}
 \end{proof}
 
-可以看到，傅里叶变换前后$\delta$的位置具有倒数关系。事实上，在多维傅里叶变换的理论中，我们还将看到更为深刻的关系。直观上，我们曾提出对函数和分布的一维傅里叶变换的伸缩定理：
+由式\eqref{eq-4-1-25}可见，傅里叶变换前后$\delta$的位置具有倒数关系。事实上，在多维傅里叶变换的理论中，我们还将看到更为深刻的关系。直观上，我们曾提出对函数和分布的一维傅里叶变换的伸缩公式，分别见式\eqref{eq-2-2-24}与\eqref{eq-2-4-76}：
 \begin{equation}
     f(at)\overset{\mathcal{F}}{\longleftrightarrow}\frac{1}{|a|}F\paren{\frac{\xi}{a}},\quad \sigma_a T\overset{\mathcal{F}}{\longleftrightarrow}\frac{1}{|a|}\sigma_{1/a}\mathcal{F}T,
 \end{equation}

@@ -19,7 +19,7 @@
     \begin{equation}
         e(t)=u_R(t)+u_L(t)+u_C(t).
     \end{equation}
-    带入电容和电感的伏安关系，得到
+    将电容和电感的伏安关系代入上式，得到
     \begin{align}
         \frac{\dd i_L(t)}{\dd t}&=-\frac{R}{L}i_L(t)-\frac{1}{L}u_C(t)+\frac{1}{L}e(t),\\
         \frac{\dd u_C(t)}{\dd t}&=\frac{1}{C}i_L(t).
@@ -49,7 +49,7 @@
     \end{equation}
 \end{example}
 
-尽管还未引入这个定义，直观告诉我们，以上微分方程组是\textbf{常系数线性微分方程组}。通过适当的消元和代入，可以由\refeqn{rlc_state_eq}得到二阶常系数线性微分方程\refeqn{rlc_ode}；通过引入参量$u_C(t)$，又可以由\refeqn{rlc_ode}得到微分方程组\refeqn{rlc_state_eq}。我们将看到，\textbf{常系数线性的微分方程组与高阶微分方程是等价的}，它们的解法有诸多相通之处。
+尽管还未引入这个定义，直观告诉我们，以上微分方程组是\textbf{常系数线性微分方程组}。通过适当的消元和代入，可以由式\eqref{eq:rlc_state_eq}得到二阶常系数线性微分方程\eqref{eq:rlc_ode}；通过引入参量$u_C(t)$，又可以由式\eqref{eq:rlc_ode}得到微分方程组\eqref{eq:rlc_state_eq}。我们将看到，\textbf{常系数线性的微分方程组与高阶微分方程是等价的}，它们的解法有诸多相通之处。
 
 在上例中，$i_L(t),u_C(t)$是系统的\textbf{状态变量}，给出它们的表达式就完全描述了系统的状态，因此，单独研究这种微分方程组是很有意义的。我们将在接下来的三个小节中讨论微分方程组的解法并由此获得对高阶方程的进一步认识，再在\refsub{state_variable_analysis}中给出状态变量的严格定义，从而引出系统的可观性和可控性。
 
@@ -132,7 +132,7 @@ $J$是块对角矩阵，每个块为一个Jordan块，可以通过代入消元�
 
 \begin{example}
     设
-    \begin{equation}
+    \begin{equation}\label{eq-3-3-14}
         \frac{\dd}{\dd t}\begin{bmatrix}
             z_1\\
             z_2\\
@@ -147,11 +147,11 @@ $J$是块对角矩阵，每个块为一个Jordan块，可以通过代入消元�
             z_3
         \end{bmatrix}.
     \end{equation}
-    利用第一个方程得到
+    利用上述方程组中的第一个方程得到
     \begin{equation}
         z_2=\frac{\dd z_1}{\dd t}-\lambda z_1,
     \end{equation}
-    代入第二个方程得到：
+    将上式代入方程组\eqref{eq-3-3-14}中的第二个方程得到：
     \begin{equation}
         \frac{\dd}{\dd t}\paren{\frac{\dd z_1}{\dd t}-\lambda z_1}=\lambda\paren{\frac{\dd z_1}{\dd t}-\lambda z_1}+z_3,
     \end{equation}
@@ -159,7 +159,7 @@ $J$是块对角矩阵，每个块为一个Jordan块，可以通过代入消元�
     \begin{equation}
         z_3=\frac{\dd^2 z_1}{\dd t^2}-2\lambda\frac{\dd z_1}{\dd t}+\lambda^2 z_1,
     \end{equation}
-    代入第三个方程得到
+    将上式代入方程组\eqref{eq-3-3-14}中的第三个方程得到
     \begin{equation}
         \frac{\dd}{\dd t}\paren{\frac{\dd^2 z_1}{\dd t^2}-2\lambda\frac{\dd z_1}{\dd t}+\lambda^2 z_1}=\lambda\paren{\frac{\dd^2 z_1}{\dd t^2}-2\lambda\frac{\dd z_1}{\dd t}+\lambda^2 z_1},
     \end{equation}
@@ -400,7 +400,7 @@ Picard定理适用范围很广，但我们仅仅关注线性微分方程组，�
         \frac{\dd\mathbf{y}}{\dd t}=A(t)\mathbf{y}+\mathbf{f}(t)
     \end{equation}
     的通解为
-    \begin{equation}
+    \begin{equation}\label{eq-3-3-47}
         \mathbf{y}(t)=\phi(t)\paren{\mathbf{c}+\int_{t_0}^t \phi^{-1}(s)\mathbf{f}(s)\,\dd s}.
     \end{equation}
 \end{theorem}
@@ -421,7 +421,7 @@ Picard定理适用范围很广，但我们仅仅关注线性微分方程组，�
     \begin{equation}
         \mathbf{c}=\phi^{-1}(t_0)\mathbf{y}_0,
     \end{equation}
-    代入前一公式即证。
+    代入通解公式\eqref{eq-3-3-47}即证。
 \end{proof}
 
 \begin{example}
@@ -453,7 +453,7 @@ Picard定理适用范围很广，但我们仅仅关注线性微分方程组，�
         \sin 3t & \cos 3t
         \end{bmatrix}.
     \end{equation}
-    利用以上定理中的通解公式，可知非齐次方程组的通解为
+    利用以上定理中的通解公式\eqref{eq-3-3-47}，可知非齐次方程组的通解为
     \begin{align}
         \mathbf{y}(t)&=\phi(t)\paren{\phi^{-1}(0)\mathbf{y}_0+\int_{0}^t \phi^{-1}(s)\begin{bmatrix}
             \cos 3s\\
@@ -573,7 +573,7 @@ Picard定理适用范围很广，但我们仅仅关注线性微分方程组，�
 \end{equation}
 进行计算。不过，本书不打算详细讲解这种计算方法，因为在\refsec{Laplace_ODE}中我们将使用拉普拉斯变换给出更为简洁有效的计算方式。对此感兴趣的读者可以参考常微分方程\cite{ode}或矩阵论的教材。
 
-除了能够求出基本解矩阵，线性方程组是否是常系数的，在求解流程上并没有很显著的区别。代入非齐次方程的通解计算公式，可得：
+除了能够求出基本解矩阵，线性方程组是否是常系数的，在求解流程上并没有很显著的区别。代入非齐次方程的通解计算公式\eqref{eq-3-3-47}，可得：
 \begin{theorem}
     设$\phi(t)=\e^{At}$是齐次线性微分方程组
     \begin{equation}
@@ -591,7 +591,7 @@ Picard定理适用范围很广，但我们仅仅关注线性微分方程组，�
 
 \begin{corollary}\label{cor:differential_equation_system}
     非齐次方程组满足初始条件$\mathbf{y}(t_0)=\mathbf{y}_0$的解为
-    \begin{equation}
+    \begin{equation}\label{eq-3-3-67}
         \mathbf{y}(t)=\e^{A(t-t_0)}\mathbf{y}_0+\int_{t_0}^t \e^{A(t-s)}\mathbf{f}(s)\,\dd s.
     \end{equation}
 \end{corollary}
@@ -607,9 +607,9 @@ Picard定理适用范围很广，但我们仅仅关注线性微分方程组，�
 
 特别地，向量值函数和数量值函数也可视作特殊的矩阵值函数，只要矩阵的形状能够进行矩阵乘法即可。由于矩阵的乘法通常不具有交换律，\textbf{矩阵值函数的卷积也不具有交换律}。
 
-以上公式同样可以用线性时不变系统的视角来解释：如果以$\mathbf{f}(t)$作为系统的激励，$\mathbf{y}(t)$作为系统的响应，则以上公式中前半部分为零输入响应，\textbf{后半部分为零状态响应，它是基本解矩阵与激励的“卷积”}。
+解的公式\eqref{eq-3-3-67}同样可以用线性时不变系统的视角来解释：如果以$\mathbf{f}(t)$作为系统的激励，$\mathbf{y}(t)$作为系统的响应，则以上公式中前半部分为零输入响应，\textbf{后半部分为零状态响应，它是基本解矩阵与激励的“卷积”}。
 
-类似于\refsub{fundamental_solution}中用基本解得到的方程的解的公式，
+类似于\refsub{fundamental_solution}中用基本解得到的方程的解的公式\eqref{eq-3-2-45}，
 \begin{equation}
     \mathbf{y}(t)=\e^{A(t-t_0)}\mathbf{y}_0+\int_{t_0}^t \e^{A(t-s)}\mathbf{f}(s)\,\dd s
 \end{equation}
@@ -658,7 +658,7 @@ Picard定理适用范围很广，但我们仅仅关注线性微分方程组，�
 \end{definition}
 
 \begin{example}
-    本节开头的例子中，方程
+    本节开头的例子中，方程\eqref{eq:rlc_state_eq}
     \begin{equation}
         \begin{bmatrix}
             \frac{\dd i_L(t)}{\dd t}\\
@@ -680,8 +680,8 @@ Picard定理适用范围很广，但我们仅仅关注线性微分方程组，�
     就描述了这个系统中的状态变量与激励的关系，状态变量满足一个常系数线性微分方程组，而激励为方程组的非齐次项；响应直接取自两个状态变量。
 \end{example}
 
-上一节中，我们已经给出了关于状态变量的方程组的求解方法。已知初始条件$\mathbf{q}(0)$，则状态变量的解为
-\begin{equation}
+上一节中，我们已经给出了关于状态变量的方程组的求解方法，所用的解的公式见式\eqref{eq-3-3-67}。已知初始条件$\mathbf{q}(0)$，则状态变量的解为
+\begin{equation}\label{eq-3-3-75}
     \mathbf{q}(t)=\e^{At}\mathbf{q}(0)+\int_{0}^t \e^{A(t-s)}B\mathbf{e}(s)\,\dd s,
 \end{equation}
 因此又将方程的基本解矩阵$\e^{At}$称为\textbf{状态转移矩阵}(state transition matrix)，它与激励共同决定了状态矢量在状态空间中的移动情况。
@@ -777,7 +777,7 @@ Picard定理适用范围很广，但我们仅仅关注线性微分方程组，�
         z_{1f}=\e^{\lambda T}\int_0^T \e^{-\lambda s}z_2(s)\,\dd s.
     \end{equation}
     这是一个关于$z_2(t)$的积分方程。考虑到$z_2(t)$满足
-    \begin{equation}
+    \begin{equation}\label{eq-3-3-87}
         z_2(0)=0,\quad z_2(T)=z_{2f},\quad \int_{0}^T \e^{-\lambda s}z_2(s)\,\dd s=z_{1f}\e^{-\lambda T}
     \end{equation}
     这三个约束条件，我们不妨尝试给$z_2(t)$分配三个待定系数，并考虑最简单的情况，即$z_2(t)$为二阶多项式：
@@ -785,7 +785,7 @@ Picard定理适用范围很广，但我们仅仅关注线性微分方程组，�
         z_2(t)=at^2+bt+c.
     \end{equation}
 
-    代入约束条件，得到
+    代入约束条件\eqref{eq-3-3-87}，得到
     \begin{equation}
         c=0,\quad 2aT+b=z_{2f},
     \end{equation}
@@ -863,7 +863,7 @@ Picard定理适用范围很广，但我们仅仅关注线性微分方程组，�
 
 \begin{theorem}[可控性的满秩判别法]
     一个$n$阶系统是可控的，当且仅当它的\textbf{可控矩阵}(controllable matrix)
-    \begin{equation}
+    \begin{equation}\label{eq-3-3-100}
         \mathcal{C}=\begin{bmatrix}
         B & AB & A^2B & \cdots & A^{n-1}B
         \end{bmatrix}
@@ -871,7 +871,7 @@ Picard定理适用范围很广，但我们仅仅关注线性微分方程组，�
     是行满秩的，即$\rank\mathcal{C}=n$。
 \end{theorem}
 \begin{proof}
-    不妨设起始状态为$\mathbf{q}(0-)=\mathbf{0}$。根据状态变量的解的公式，
+    不妨设起始状态为$\mathbf{q}(0-)=\mathbf{0}$。根据状态变量的解的公式\eqref{eq-3-3-75}，
     \begin{equation}
         \mathbf{q}(T)=\int_0^T \e^{A(T-s)}B\mathbf{e}(s)\,\dd s.
     \end{equation}
@@ -937,7 +937,7 @@ Picard定理适用范围很广，但我们仅仅关注线性微分方程组，�
     是列满秩的，即$\rank\mathcal{O}=n$。
 \end{theorem}
 \begin{proof}
-    设系统的状态矩阵、输入矩阵和输出矩阵分别为$A,B,C$，则其对偶系统的状态矩阵、输入矩阵和输出矩阵分别为$A^T,C^T,B^T$。根据可控性的满秩判别法，对偶系统是可控的当且仅当\textbf{可控矩阵}
+    设系统的状态矩阵、输入矩阵和输出矩阵分别为$A,B,C$，则其对偶系统的状态矩阵、输入矩阵和输出矩阵分别为$A^T,C^T,B^T$。根据可控性的满秩判别法与可控矩阵的公式\eqref{eq-3-3-100}，对偶系统是可控的当且仅当\textbf{可控矩阵}
     \begin{equation}
         \begin{bmatrix}
         C^T & A^TC^T & (A^T)^2C^T & \cdots & (A^T)^{n-1}C^T

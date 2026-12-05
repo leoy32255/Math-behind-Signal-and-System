@@ -98,7 +98,7 @@
     \end{equation}
     收敛半径为$\abs{1-z_0}$，即$f$在$z_0$处到点$z=1$的距离。
 
-    我们马上将给出计算复幂级数收敛半径的方法，即Cauchy-Hadamard公式，这时读者可以自行验证这个结果。
+    我们马上将给出计算复幂级数收敛半径的方法，即Cauchy-Hadamard公式\eqref{eq-5-1-21}，这时读者可以自行验证这个结果。
 \end{example}
 
 对实变函数，即便无限阶可导，Taylor级数也未必收敛于函数本身，即未必解析：
@@ -120,12 +120,12 @@
         \sum_{n=0}^{\infty}c_n(z-a)^n
     \end{equation}
     的\textbf{收敛域}(region of convergence, ROC)为$D(a,R)$，其中收敛半径$R$由下式给出：
-    \begin{equation}
+    \begin{equation}\label{eq-5-1-21}
         R=\paren{\varlimsup_{n\to\infty}\abs{c_n}^{1/n}}^{-1}.
     \end{equation}
     这里的极限是广义极限，即允许$R=0$（仅在中心点收敛）或$R=\infty$（级数在整个复平面上收敛）。
 \end{theorem}
-在复幂级数的收敛域上，级数是绝对收敛且内闭一致收敛的。其本质还是与几何级数做比较，收敛半径与实幂级数的收敛半径求法一致，实幂级数的收敛半径可看作是复幂级数的收敛半径在实轴上的投影。使用Cauchy-Hadamard公式求出的收敛半径与前面提到的“到不全纯区域的距离”总是一致的，读者可以对例5.1.1自行验算。
+在复幂级数的收敛域上，级数是绝对收敛且内闭一致收敛的。其本质还是与几何级数做比较，收敛半径与实幂级数的收敛半径求法一致，实幂级数的收敛半径可看作是复幂级数的收敛半径在实轴上的投影。使用Cauchy-Hadamard公式\eqref{eq-5-1-21}求出的收敛半径与前面提到的“到不全纯区域的距离”总是一致的，读者可以对例5.1.1自行验算。
 
 \subsection{复线积分}\label{sub:line_integral}
 在数学分析中，我们曾学过曲线积分，它对于复平面上的复变函数也有意义：
@@ -154,7 +154,7 @@
         f\in C^1(U),\quad D(z_0,r)\subset U,\quad \gamma:[a,b]\to D(z_0,r),
     \end{equation}
     则
-    \begin{equation}
+    \begin{equation}\label{eq-5-1-25}
         \forall z\in D(z_0,r),\quad f(z)=\frac{1}{2\pi\im}\oint_{\gamma}\frac{f(\zeta)}{\zeta-z}\,\dd\zeta.
     \end{equation}
 \end{theorem}
@@ -204,7 +204,7 @@
     \end{equation}
     的级数称为以$a$为中心的\textbf{Laurent级数}，其收敛域记为ROC。
 
-    类似于无穷限积分，Laurent级数的收敛性是由它的正负幂次项部分和的二重极限给出的。将它的负幂次项部分视为$w=1/(z-a)$下的幂级数，则可用Cauchy-Hadamard公式确定它的收敛域为圆环$\mathcal{A}_a(r,R)$，其中$r,R$分别称为Laurent级数的\textbf{外半径}(outer radius)和\textbf{内半径}(inner radius)，满足：
+    类似于无穷限积分，Laurent级数的收敛性是由它的正负幂次项部分和的二重极限给出的。将它的负幂次项部分视为$w=1/(z-a)$下的幂级数，则可用Cauchy-Hadamard公式\eqref{eq-5-1-21}确定它的收敛域为圆环$\mathcal{A}_a(r,R)$，其中$r,R$分别称为Laurent级数的\textbf{外半径}(outer radius)和\textbf{内半径}(inner radius)，满足：
     \begin{equation}
         r=\varlimsup_{n\to\infty}\abs{c_{-n}}^{1/n},\quad R=\paren{\varlimsup_{n\to\infty}\abs{c_n}^{1/n}}^{-1}.
     \end{equation}
@@ -225,7 +225,7 @@
         2\pi\im, & n=1.
     \end{dcases}
 \end{equation}
-我们已经在前面说明了路径无关性，下面设$\gamma(t)=\e^{\im t},\ t\in[0,2\pi]$，则
+我们已经在前面说明了路径无关性。为验证上式，设$\gamma(t)=\e^{\im t},\ t\in[0,2\pi]$，则
 \begin{align}
     \oint_{\gamma}f_n(z)\,\dd z&=\int_0^{2\pi}f_n(\gamma(t))\gamma'(t)\,\dd t\nonumber\\
     &=\int_0^{2\pi}\frac{1}{(\e^{\im t})^n}\im\e^{\im t}\,\dd t\nonumber\\
@@ -236,7 +236,7 @@
     \end{dcases}
 \end{align}
 
-为了验证Cauchy积分公式
+为了验证Cauchy积分公式\eqref{eq-5-1-25}在圆周上的情形
 \begin{equation}
     f(z)=\frac{1}{2\pi\im}\oint_{\gamma}\frac{f(\zeta)}{\zeta-z}\,\dd\zeta,\quad \gamma:t\mapsto z+r\e^{\im t},\ t\in[0,2\pi],
 \end{equation}
@@ -266,10 +266,10 @@
 
 类似地也可以根据Taylor级数或等价无穷小量定义全纯函数的若干阶的零点，不过这不属于我们讨论的范围。
 
-Cauchy积分公式中，$\displaystyle\frac{f(\zeta)}{\zeta-z}$这一结构相当于为$f(\zeta)$添加了一个简单极点。\textbf{留数定理}(residue theorem)就是描述复线积分的值与被积函数在闭曲线内部的“$1/z$”系数关系的定理：
+Cauchy积分公式\eqref{eq-5-1-25}中，$\displaystyle\frac{f(\zeta)}{\zeta-z}$这一结构相当于为$f(\zeta)$添加了一个简单极点。\textbf{留数定理}(residue theorem)就是描述复线积分的值与被积函数在闭曲线内部的“$1/z$”系数关系的定理：
 \begin{theorem}[留数定理]
     设$f$为开集$U\subset\mathbb{C}$上的全纯函数，$a_1,a_2,\cdots,a_n$为$f$在$U$内的极点，$\gamma:[a,b]\to U$为包含所有$a_k$的$C^1$闭曲线，则
-    \begin{equation}
+    \begin{equation}\label{eq-5-1-39}
         \oint_{\gamma}f(z)\,\dd z=2\pi\im\sum_{k=1}^{n}\Res(f,a_k)\mathrm{Ind}_{\gamma}(a_k),
     \end{equation}
     其中$\Res(f,a_k)$称为$f$在$a_k$处的\textbf{留数}(residue)，它等于$f$在$a_k$处Laurent级数展开式中$(z-a_k)^{-1}$项的系数；$\mathrm{Ind}_{\gamma}(a_k)$称为$\gamma$绕点$a_k$的\textbf{环绕数}(winding number)，它表示$\gamma$绕$a_k$转了多少圈。
@@ -280,21 +280,21 @@ Cauchy积分公式中，$\displaystyle\frac{f(\zeta)}{\zeta-z}$这一结构相�
 \begin{equation}
     f(z)=\sum_{n=-k}^{\infty}c_n(z-a)^n,
 \end{equation}
-这里假设$a$为$f$的$k$阶极点。在处理Taylor级数时，我们在$f(x)=\sum_{n=0}^{\infty}a_n x^n$中两边同时对$x$求导再令$x=0$，得到$f^{(m)}(0)=m!a_m$。类似地，在处理Laurent级数时，我们可以将其乘以$(z-a)^k$从而化归到Taylor级数：
+这里假设$a$为$f$的$k$阶极点。在处理Taylor级数时，我们在$f(x)=\sum_{n=0}^{\infty}a_n x^n$中两边同时对$x$求导再令$x=0$，得到$f^{(m)}(0)=m!a_m$。类似地，在处理Laurent级数时，我们可以将级数乘以$(z-a)^k$从而化归到Taylor级数：
 \begin{equation}
     (z-a)^k f(z)=\sum_{n=0}^{\infty}c_{n-k}(z-a)^n,
 \end{equation}
 \begin{equation}
     \frac{\dd^{k-1}}{\dd z^{k-1}}\paren{(z-a)^k f(z)}=\sum_{n=0}^{\infty}c_{n-k}\frac{\dd^{(k-1)}}{\dd z^{(k-1)}}(z-a)^n=\sum_{n=k-1}^{\infty}c_{n-k}\frac{n!}{(n-k+1)!}(z-a)^{n-k+1}.
 \end{equation}
-令$z\to a$，就得到留数的计算公式：
+在上式中令$z\to a$，就得到留数的计算公式：
 \begin{proposition}
     设$f$在$a$处有$k$阶极点，则
-    \begin{equation}
+    \begin{equation}\label{eq-5-1-43}
         \Res(f,a)=\frac{1}{(k-1)!}\lim_{z\to a}\frac{\dd^{(k-1)}}{\dd z^{(k-1)}}\paren{(z-a)^k f(z)},
     \end{equation}
     特别地，对于简单极点，有
-    \begin{equation}
+    \begin{equation}\label{eq-5-1-44}
         \Res(f,a)=\lim_{z\to a}(z-a)f(z).
     \end{equation}
 \end{proposition}
@@ -307,7 +307,7 @@ Cauchy积分公式中，$\displaystyle\frac{f(\zeta)}{\zeta-z}$这一结构相�
     \begin{equation}
         \mathcal{F}f(\omega)=\int_{-\infty}^{\infty}\frac{1}{a^2+t^2}\e^{-\im\omega t}\,\dd t.
     \end{equation}
-    为了使用留数定理计算该积分，我们将其推广为复变量上的积分，注意在$\mathbb{R}$上$z=\Re(z)=t$：
+    为了使用留数定理中的式\eqref{eq-5-1-39}计算上述积分，我们将其推广为复变量上的积分，注意在$\mathbb{R}$上$z=\Re(z)=t$：
     \begin{equation}
         \mathcal{F}f(\omega)=\int_{-\infty}^{\infty}\frac{1}{a^2+z^2}\e^{-\im\omega z}\,\dd z.
     \end{equation}
@@ -368,7 +368,7 @@ Cauchy积分公式中，$\displaystyle\frac{f(\zeta)}{\zeta-z}$这一结构相�
         \cosh z&=\frac{\e^z+\e^{-z}}{2},\\
         \tanh z&=\frac{\sinh z}{\cosh z}=\frac{\e^z-\e^{-z}}{\e^z+\e^{-z}}.
     \end{align}
-    代入$z=\im x$可得
+    在前两个定义式中代入$z=\im x$可得
     \begin{equation}
         \sinh(\im x)=\im\sin x,\quad \cosh(\im x)=\cos x,
     \end{equation}
@@ -387,7 +387,7 @@ Cauchy积分公式中，$\displaystyle\frac{f(\zeta)}{\zeta-z}$这一结构相�
         \cosh(z+w)&=\cos(\im z+\im w)=\cos(\im z)\cos(\im w)-\sin(\im z)\sin(\im w)\nonumber\\
         &=\cosh z\cosh w+\sinh z\sinh w.
     \end{align}
-    以上两式作比，得到双曲正切的和差公式：
+    将以上两式作比，得到双曲正切的和差公式：
     \begin{equation}
         \tanh(z+w)=\frac{\tanh z+\tanh w}{1+\tanh z\cdot\tanh w}.
     \end{equation}

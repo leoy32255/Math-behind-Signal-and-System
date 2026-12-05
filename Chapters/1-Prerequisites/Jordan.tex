@@ -30,13 +30,13 @@
 
 \begin{definition}[特征值、特征向量]
     设$T \in L(V)$。称数$\lambda \in \mathbb{F}$为$T$的\textbf{特征值}(eigenvalue)，若存在$v \in V$使得$v \neq 0$且
-    \begin{equation}
+    \begin{equation}\label{eq-1-2-22}
         Tv = \lambda v,
     \end{equation}
     此时这个$v$称为$T$属于$\lambda$的\textbf{特征向量}(eigenvector)。$\mathbb{F}$是$V$的基域，通常$\mathbb{F}$为$\mathbb{R}$或$\mathbb{C}$。
 \end{definition}
 
-将特征值的定义式移项得到$(T - \lambda I)v = 0$。这个方程有非零解的充要条件是$\det(T - \lambda I) = 0$。
+将特征值的定义式\eqref{eq-1-2-22}移项得到$(T - \lambda I)v = 0$。这个方程有非零解的充要条件是$\det(T - \lambda I) = 0$。
 
 \begin{theorem}
     $\lambda$是$T$的特征值$\iff \det(T - \lambda I) = 0$。
@@ -137,7 +137,7 @@
         (\lambda I - A)(B_0 + B_1\lambda + \cdots + B_{n-1}\lambda^{n-1}) = (\lambda^n + \alpha_1\lambda^{n-1} + \cdots + \alpha_n)I.
     \end{equation}
 
-    比较两边$\lambda$的同次幂系数：
+    比较上式两边$\lambda$的同次幂系数：
     \begin{equation}
         \begin{aligned}
             B_{n-1} &= I, \\
@@ -148,7 +148,7 @@
         \end{aligned}
     \end{equation}
 
-    将第$k$个等式左乘$A^{n-k}$后相加：
+    将上面这组等式中的第$k$个等式左乘$A^{n-k}$后相加：
     \begin{align}
         & A^n B_{n-1} + A^{n-1}(B_{n-2} - AB_{n-1}) + A^{n-2}(B_{n-3} - AB_{n-2}) + \cdots + (-AB_0)\nonumber \\
         =\;& A^n + \alpha_1 A^{n-1} + \alpha_2 A^{n-2} + \cdots + \alpha_n I = \varphi(A).
@@ -269,7 +269,7 @@
     \begin{equation}
         a(t)(t - \lambda_i)^p + b(t)(t - \lambda_j)^q = 1.
     \end{equation}
-    代入$T$并作用于$v$得
+    将$T$代入上式并作用于$v$得
     \begin{equation}
         v = a(T)(T - \lambda_i I)^p v + b(T)(T - \lambda_j I)^q v = 0,
     \end{equation}
@@ -314,7 +314,7 @@
 
 幂零算子启发我们考虑这样一组向量：
 \begin{equation}
-    v,\ Nv,\ N^2v,\ \ldots,\ N^{m-1}v,
+    v,\ Nv,\ N^2v,\ \ldots,\ N^{t-1}v,
 \end{equation}
 其中$t$是使$N^t v=0$的最小整数。可以验证上面一组向量是线性无关的，于是我们考虑它们张成的空间
 \begin{equation}

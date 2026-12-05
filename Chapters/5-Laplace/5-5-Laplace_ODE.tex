@@ -56,7 +56,7 @@
     设$f\in C^1[0,\infty),\ f'$局部可积，且$\exists a\in\mathbb{R}$，使得$f(t)\e^{-at}$绝对可积，则对$\Re(s)\in[a,\infty)$，有：
     \begin{itemize}
         \item 时域微分性质：
-        \begin{equation}
+        \begin{equation}\label{eq-5-5-7}
             \mathcal{L}[f'](s)=s\mathcal{L}f(s)-f(0-);
         \end{equation}
         \item 初值定理：
@@ -71,7 +71,7 @@
         &=\evalat{f(t)\e^{-st}}{0-}{\infty}+\int_{0-}^{\infty}f(t)s\e^{-st}\,\dd t\nonumber\\
         &=s\mathcal{L}f(s)-f(0-).
     \end{align}
-    对于初值定理，只要在\cref{thm:initial_value}的证明中使用这个时域微分性质即可。
+    对于初值定理，只要在\cref{thm:initial_value}的证明中使用时域微分公式\eqref{eq-5-5-7}即可。
 \end{proof}
 
 形式上，$u(0-)=\delta(0-)=0$，自然得到
@@ -82,7 +82,7 @@
 $\delta$的各阶导数同理，可见这样的定义方式帮助我们避开了$u(t)$在$t=0$处的跳变问题和$\delta(0)=\infty$的问题。另外，我们将在下一小节中看到，这有助于我们讨论微分方程描述的系统的起始状态。
 
 \subsection{拉普拉斯变换求解常系数线性微分方程}\label{sub:laplace_ODE}
-拉普拉斯变换是处理常系数线性微分方程的有力工具。根据拉普拉斯变换的时域微分性质：
+拉普拉斯变换是处理常系数线性微分方程的有力工具。根据拉普拉斯变换的时域微分性质\eqref{eq-5-5-7}的高阶形式，即
 \begin{equation}
     \mathcal{L}\sbr{f^{(n)}(t)}(s)=s^n\mathcal{L}f(s)-s^{n-1}f(0-)-s^{n-2}f'(0-)-\cdots-f^{(n-1)}(0-)
 \end{equation}
@@ -349,7 +349,7 @@ $\delta$的各阶导数同理，可见这样的定义方式帮助我们避开了
 \begin{equation}
     \mathbf{y}(t)=\mathcal{L}^{-1}\sbr{(sI-A)^{-1}\mathbf{y}_0}(t)+\mathcal{L}^{-1}\sbr{(sI-A)^{-1}\mathbf{F}(s)}(t).
 \end{equation}
-根据拉普拉斯变换的卷积定理，令$\mathcal{L}^{-1}\sbr{(sI-A)^{-1}}(t)=\phi(t)u(t)$，则解为
+根据拉普拉斯变换的卷积定理中的式\eqref{eq-5-2-28}，令$\mathcal{L}^{-1}\sbr{(sI-A)^{-1}}(t)=\phi(t)u(t)$，则解为
 \begin{align}
     \mathbf{y}(t)&=\phi(t)u(t)\mathbf{y}_0+(\phi(t)u(t))*\mathbf{f}(t)\nonumber\\
     &=\phi(t)u(t)\mathbf{y}_0+\int_0^{t}\phi(t-\tau)\mathbf{f}(\tau)\,\dd\tau,\quad t>0.
@@ -451,14 +451,14 @@ $\delta$的各阶导数同理，可见这样的定义方式帮助我们避开了
 要求其系统函数，使用输出与输入的复频域形式之比的定义较为方便。对状态变量方程两边进行拉普拉斯变换，有
 \begin{align}
     s\mathbf{Q}(s)-\mathbf{q}(0-)&=A\mathbf{Q}(s)+B\mathbf{E}(s),\\
-    \mathbf{R}(s)&=C\mathbf{Q}(s)+D\mathbf{E}(s).
+    \mathbf{R}(s)&=C\mathbf{Q}(s)+D\mathbf{E}(s).\label{eq-5-5-66}
 \end{align}
-由前一方程，
+由前一个方程，
 \begin{align}
     \mathbf{Q}(s)&=(sI-A)^{-1}\mathbf{q}(0-)+(sI-A)^{-1}B\mathbf{E}(s)\nonumber\\
     &=\Phi(s)\mathbf{q}(0-)+\Phi(s)B\mathbf{E}(s).
 \end{align}
-代入后一方程，得到
+代入方程\eqref{eq-5-5-66}，得到
 \begin{align}
     \mathbf{R}(s)&=C\sbr{\Phi(s)\mathbf{q}(0-)+\Phi(s)B\mathbf{E}(s)}+D\mathbf{E}(s)\nonumber\\
     &=C\Phi(s)\mathbf{q}(0-)+\sbr{C\Phi(s)B+D}\mathbf{E}(s),

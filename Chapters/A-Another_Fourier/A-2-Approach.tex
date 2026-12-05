@@ -2,7 +2,7 @@
 \section{傅里叶反演公式}\label{sec:Approach}
 
 \subsection{\texorpdfstring{$\delta$分布的逼近}{delta分布的逼近}}\label{sub:approach}
-在\refsub{shannon}中，我们对带限函数提出了公式：如果$\supp(\mathcal{F} f)\subset\sbr{-\frac{T}{2},\frac{T}{2}}$，则有
+在\refsub{shannon}中，我们提出了带限函数的卷积公式\eqref{eq-4-2-3}：如果$\supp(\mathcal{F} f)\subset\sbr{-\frac{T}{2},\frac{T}{2}}$，则有
 \begin{equation}
     f(t)=T\sinc(Tt)*f(t).
 \end{equation}
@@ -11,7 +11,7 @@
 \begin{equation}
     \nexists g,\quad f*g=f,\quad\forall f,
 \end{equation}
-但很容易构造一个函数列$g_n$，使得$f*g_n\to f$\cite{folland}。回忆我们在\refsub{intuition_of_convolution}中提到的“平均化”卷积，设
+但很容易构造一个函数列$g_n$，使得$f*g_n\to f$\cite{folland}。回忆我们在\refsub{intuition_of_convolution}中提到的“平均化”卷积公式\eqref{eq-2-3-17}，设
 \begin{equation}
     g_a(x)=\frac{1}{2a}\chi_{[-a,a]},
 \end{equation}
@@ -31,28 +31,28 @@
 \end{equation}
 更一般地，我们给出接下来要频繁使用的引理：
 \begin{lemma}
-    \begin{equation}
+    \begin{equation}\label{eq-A-2-7}
         \int_{a}^{b}g_\lambda(x)\,\dd x=\int_{a/\lambda}^{b/\lambda}g(y)\,\dd y.
     \end{equation}
 \end{lemma}
 
 \begin{theorem}
     设$g\in L^1(\mathbb{R}),\ \int_{-\infty}^{\infty}g(x)\,\dd x=1$，并记$\alpha=\int_{-\infty}^{0}g(x)\,\dd x,\ \beta=\int_{0}^{\infty}g(x)\,\dd x$。假设$f\in PC(\mathbb{R})$，则当$g(x)$时限或$f(x)$有界时，$f*g(x)$良定义，并且
-    \begin{equation}
+    \begin{equation}\label{eq-A-2-8}
         \lim_{\lambda\to 0}f*g_\lambda(x)=\alpha f(x+)+\beta f(x-).
     \end{equation}
-    特别地，如果$f(x)$在点$x$连续，则有$\lim_{\lambda\to 0}f*g_\lambda(x)=f(x)$；如果$f(x)$在某个闭区间$[a,b]$上连续，则以上极限是一致收敛于$f(x)$的。
+    特别地，如果$f(x)$在点$x$连续，则有$\lim_{\lambda\to 0}f*g_\lambda(x)=f(x)$；如果$f(x)$在某个闭区间$[a,b]$上连续，则上述极限是一致收敛于$f(x)$的。
 \end{theorem}
 \begin{proof}
     以下证明中，我们需要使用$\epsilon-\delta$语言，暂时不用$\delta$表示Dirac分布。
     \begin{equation}
         f*g_\lambda(x)-\alpha f(x+)-\beta f(x-)=\int_{-\infty}^{0}[f(x-y)-f(x+)]g_\lambda(y)\,\dd y+\int_{0}^{\infty}[f(x-y)-f(x-)]g_\lambda(y)\,\dd y.
     \end{equation}
-    我们希望证明在$\lambda$充分小时，以上两个积分也充分小。以$\int_{0}^{\infty}$为例，由于$f\in PC(\mathbb{R})$，存在$\delta>0$，使得当$|y|<\delta$时，$|f(x-y)-f(x-)|<\epsilon$。于是
+    我们希望证明在$\lambda$充分小时，上式右侧的两个积分也充分小。以$\int_{0}^{\infty}$为例，由于$f\in PC(\mathbb{R})$，存在$\delta>0$，使得当$|y|<\delta$时，$|f(x-y)-f(x-)|<\epsilon$。于是
     \begin{equation}
         \abs{\int_{0}^{\delta}[f(x-y)-f(x-)]g_\lambda(y)\,\dd y}<\epsilon\abs{\int_{0}^{\delta}g_\lambda(y)\,\dd y}=\epsilon\abs{\int_{0}^{\delta/\lambda}g(y)\,\dd y}\leq\epsilon\int_{0}^{\infty}|g(y)|\,\dd y.
     \end{equation}
-    我们用剩下的条件估计$\int_{\delta}^{\infty}[f(x-y)-f(x-)]g_\lambda(y)\,\dd y$。如果$g(x)$时限，设$\supp(g)\subset[-T,T]$，则当$\lambda<\delta/T$时，
+    我们用缩放公式\eqref{eq-A-2-7}和剩下的条件估计$\int_{\delta}^{\infty}[f(x-y)-f(x-)]g_\lambda(y)\,\dd y$。如果$g(x)$时限，设$\supp(g)\subset[-T,T]$，则当$\lambda<\delta/T$时，
     \begin{align}
         y>\delta/\lambda>T\implies g(y)=0&\implies\int_{\delta}^{\infty}[f(x-y)-f(x-)]g_\lambda(y)\,\dd y \nonumber \\
         &=\int_{\delta/\lambda}^{\infty}[f(x-\lambda y)-f(x-)]g(y)\,\dd y=0.
@@ -64,7 +64,7 @@
         &\leq 2M\int_{\delta}^{\infty}|g_\lambda(y)|\,\dd y \nonumber \\
         &=2M\int_{\delta/\lambda}^{\infty}|g(y)|\,\dd y.
     \end{align}
-    $\int_{-\infty}^{\infty}|g(y)|\,\dd y<\infty$的必要条件是$\int_{\delta/\lambda}^{\infty}|g(y)|\,\dd y\to 0,\ \delta/\lambda\to\infty$，因此上式随$\lambda\to 0$趋于$0$。
+    $\int_{-\infty}^{\infty}|g(y)|\,\dd y<\infty$的必要条件是$\int_{\delta/\lambda}^{\infty}|g(y)|\,\dd y\to 0,\ \delta/\lambda\to\infty$，因此上式给出的上界随$\lambda\to 0$趋于$0$。
 
     最后，如果$f(x)$在闭区间$[a,b]$上连续，则它在该区间上一致连续，以上证明中的$\delta$与$x$无关，极限是一致收敛的。
 \end{proof}
@@ -94,11 +94,11 @@
     \begin{equation}
         f\in C(\mathbb{R}),\quad f(x)=0,\quad\forall x\in (-\infty,a-1]\cup[b+1,\infty),
     \end{equation}
-    则$\lim_{\lambda\to 0}f*G_\lambda \rightrightarrows f,\ \forall x\in[a,b]$，即$f*G_\lambda$在区间$[a,b]$上一致收敛到$f$。具体来说，
+    则由式\eqref{eq-A-2-8}可知$\lim_{\lambda\to 0}f*G_\lambda \rightrightarrows f,\ \forall x\in[a,b]$，即$f*G_\lambda$在区间$[a,b]$上一致收敛到$f$。具体来说，
     \begin{equation}
         \forall \epsilon>0,\ \exists \lambda>0,\quad \sup_{a\leq x\leq b}\abs{f(x)-\frac{1}{\lambda\sqrt{\pi}}\int_{a-1}^{b+1}\e^{-(x-y)^2/\lambda^2}f(y)\,\dd y}<\frac{\epsilon}{2}.
     \end{equation}
-    考虑将右边的积分用多项式近似。我们知道，$\e^{-t^2}$可以展开为Taylor级数，并且在$\mathbb{C}$上内闭一致收敛，即
+    考虑将上式中的积分用多项式近似。我们知道，$\e^{-t^2}$可以展开为Taylor级数，并且在$\mathbb{C}$上内闭一致收敛，即
     \begin{equation}
         \sum_{n=0}^{N}\frac{(-1)^n t^{2n}}{n!}\rightrightarrows \e^{-t^2},\quad N\to\infty.
     \end{equation}
@@ -230,7 +230,7 @@
 \begin{theorem}[傅里叶反演公式]
     \label{thm:fourier_inversion_1}
     设$f\in L^1(\mathbb{R})\cap PC(\mathbb{R})$，则对于任意点$x$，都有
-    \begin{lralign}
+    \begin{lralign}[eq-A-2-41]
         \frac{f(x+)+f(x-)}{2}&=\lim_{\lambda\to 0}\int_{-\infty}^{\infty}\e^{2\pi\im\xi x}\mathcal{F} f(\xi)\e^{-\pi^2\lambda^2\xi^2}\,\dd\xi
     \switch
         \frac{f(x+)+f(x-)}{2}&=\lim_{\lambda\to 0}\frac{1}{2\pi}\int_{-\infty}^{\infty}\e^{\im\omega x}\mathcal{F} f(\omega)\e^{-\lambda^2\omega^2/4}\,\dd\omega,
@@ -258,7 +258,7 @@
 \switch
     \int_{-\infty}^{\infty}\e^{\im\omega (x-y)}\,\dd\omega
 \end{lralign}
-两个积分是发散的，无法进行积分换序。我们可以使用“收敛因子”来处理这个问题，从信号处理的角度，这就是\textbf{加窗}(windowing)的手法，见\refsub{window}。这里我们用高斯窗，仍记$G_\lambda(\xi)=\displaystyle\frac{1}{\lambda\sqrt{\pi}}\e^{-\xi^2/\lambda^2}$，有
+上式中的两个积分是发散的，无法进行积分换序。我们可以使用“收敛因子”来处理这个问题，从信号处理的角度，这就是\textbf{加窗}(windowing)的手法，见\refsub{window}。这里我们用高斯窗，仍记$G_\lambda(\xi)=\displaystyle\frac{1}{\lambda\sqrt{\pi}}\e^{-\xi^2/\lambda^2}$，有
 \begin{lralign}
     \mathcal{F} G_\lambda(\xi)=\e^{-\pi^2\lambda^2\xi^2}
 \switch
@@ -277,7 +277,7 @@
         &=\frac{1}{2\pi}\int_{-\infty}^{\infty}f(y)\,\dd y\int_{-\infty}^{\infty}\e^{\im\omega (x-y)}\e^{-\lambda^2\omega^2/4}\,\dd\omega.
     \end{lralign}
 
-    以上过程利用了高斯函数的速降性质，保证了积分的绝对收敛性，从而可以进行积分换序。内层的积分恰为傅里叶变换：
+    以上过程利用了高斯函数的速降性质，保证了积分的绝对收敛性，从而可以进行积分换序。上式中的内层积分恰为傅里叶变换：
     \begin{lralign}
         &\int_{-\infty}^{\infty}\e^{2\pi\im\xi (x-y)}\e^{-\pi^2\lambda^2\xi^2}\,\dd\xi\\
         &=\mathcal{F}^{-1}\sbr{\e^{-\pi^2\lambda^2\xi^2}}(x-y)\\
@@ -299,7 +299,7 @@
         &=\int_{-\infty}^{\infty}f(y)G_{\lambda}(x-y)\,\dd y\\
         &=f*G_{\lambda}(x).
     \end{lralign}
-    我们知道，$\lim_{\lambda\to 0}f*G_{\lambda}(x)=\displaystyle\frac{f(x+)+f(x-)}{2}$，因此
+    由式\eqref{eq-A-2-8}可知$\lim_{\lambda\to 0}f*G_{\lambda}(x)=\displaystyle\frac{f(x+)+f(x-)}{2}$，因此
     \begin{lralign}
         \lim_{\lambda\to 0}\int_{-\infty}^{\infty}\e^{2\pi\im\xi x}\mathcal{F} f(\xi)\e^{-\pi^2\lambda^2\xi^2}\,\dd\xi&=\frac{f(x+)+f(x-)}{2}
     \switch
@@ -324,13 +324,13 @@
 \begin{theorem}[傅里叶反演公式]
     \label{thm:fourier_inversion}
     设$f\in L^1(\mathbb{R})\cap PS(\mathbb{R})$，则对于任意点$x$，都有
-    \begin{lralign}
+    \begin{lralign}[eq-A-2-52]
         \frac{f(x+)+f(x-)}{2}&=\lim_{R\to\infty}\int_{-R}^{R}\e^{2\pi\im\xi x}\mathcal{F} f(\xi)\,\dd\xi
     \switch
         \frac{f(x+)+f(x-)}{2}&=\lim_{R\to\infty}\frac{1}{2\pi}\int_{-R}^{R}\e^{\im\omega x}\mathcal{F} f(\omega)\,\dd\omega.
     \end{lralign}
 \end{theorem}
-等式右侧的积分与反常积分是有区别的，无穷限的反常积分要求积分上下限以二重极限的方式趋于无穷，而这里给出的是\textbf{主值意义下的积分}，即
+上式右侧的积分与反常积分是有区别的，无穷限的反常积分要求积分上下限以二重极限的方式趋于无穷，而这里给出的是\textbf{主值意义下的积分}，即
 \begin{equation}
     \int_{-\infty}^{\infty}f(x)\,\dd x=\lim_{a\to-\infty,\ b\to\infty}\int_{a}^{b}f(x)\,\dd x\neq \lim_{R\to\infty}\int_{-R}^{R}f(x)\,\dd x=\pv\int_{-\infty}^{\infty}f(x)\,\dd x.
 \end{equation}
@@ -346,7 +346,7 @@
         \frac{1}{2\pi}\int_{-R}^{R}\e^{\im\omega x}\,\dd\omega&=\frac{\e^{\im R x}-\e^{-\im R x}}{2\im x}\\
         &=\frac{\sin(R x)}{\pi x},
     \end{lralign}
-    以及\cref{thm:dirichlet_int}：
+    以及由\cref{thm:dirichlet_int}的公式\eqref{eq-1-3-24}得到的等式：
     \begin{equation}
         \int_{-\infty}^{0}\frac{\sin(ax)}{\pi x}\,\dd x=\int_{0}^{\infty}\frac{\sin(ax)}{\pi x}\,\dd x=\frac{1}{2}.
     \end{equation}
@@ -374,7 +374,7 @@
         &=\int_{-\infty}^{0}[f(x-y)-f(x+)]\frac{\sin(R y)}{\pi y}\,\dd y\\
         &\quad+\int_{0}^{\infty}[f(x-y)-f(x-)]\frac{\sin(R y)}{\pi y}\,\dd y.
     \end{lralign}
-    我们需要证明当$R\to\infty$时，以上两个积分都趋于$0$。以$\int_{0}^{\infty}$为例，仍然考虑分段估计：$\int_{0}^{\infty}=\int_{0}^{K}+\int_{K}^{\infty}$，取$K\geq 1$，有
+    我们需要证明当$R\to\infty$时，上式中的两个半轴积分都趋于$0$。以$\int_{0}^{\infty}$为例，仍然考虑分段估计：$\int_{0}^{\infty}=\int_{0}^{K}+\int_{K}^{\infty}$，取$K\geq 1$，有
     \begin{lralign}
         \abs{\int_{K}^{\infty}\frac{\sin(2\pi Ry)}{\pi y}f(x-y)\,\dd y}&\leq \int_{K}^{\infty}\abs{\frac{\sin(2\pi Ry)}{\pi y}}|f(x-y)|\,\dd y\\
         &\leq \int_{K}^{\infty}|f(x-y)|\,\dd y

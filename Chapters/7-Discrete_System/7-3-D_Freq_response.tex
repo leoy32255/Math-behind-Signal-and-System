@@ -22,7 +22,7 @@
 \begin{example}[相时延]
     设输入信号为单频复指数序列$e[n]=\e^{\im\Omega_0 n}\ (-\pi<\Omega_0\leq\pi)$，求频率响应为$H(\e^{\im\Omega})$的线性时不变系统的输出序列$r[n]$。
 
-    解：利用\cref{exmp:exp_DTFT}的结果，$e[n]$的DTFT为$E(\e^{\im\Omega})=2\pi\delta_{\Omega_0}$，因此输出序列的DTFT为
+    解：利用\cref{exmp:exp_DTFT}中的变换公式\eqref{eq-6-4-15}，$e[n]$的DTFT为$E(\e^{\im\Omega})=2\pi\delta_{\Omega_0}$，因此输出序列的DTFT为
     \begin{equation}
         R(\e^{\im\Omega})=H(\e^{\im\Omega})E(\e^{\im\Omega})=2\pi H(\e^{\im\Omega_0})\delta_{\Omega_0},
     \end{equation}
@@ -51,16 +51,16 @@
     \begin{equation}
         e[n]=\frac{1}{2}\sbr{\cos((\Omega_c+\Omega_m)n)+\cos((\Omega_c-\Omega_m)n)}.
     \end{equation}
-    利用\cref{lemma:digital_cos_filter}，有：
+    利用\cref{lemma:digital_cos_filter}中的响应公式\eqref{eq-7-2-7}，有：
     \begin{align}
         r[n]&=\frac{1}{2}\abs{H(\e^{\im(\Omega_c+\Omega_m)})}\cos((\Omega_c+\Omega_m)n+\varphi(\Omega_c+\Omega_m)) \nonumber \\
-        &\quad+\frac{1}{2}\abs{H(\e^{\im(\Omega_c-\Omega_m)})}\cos((\Omega_c-\Omega_m)n+\varphi(\Omega_c-\Omega_m)).
+        &\quad+\frac{1}{2}\abs{H(\e^{\im(\Omega_c-\Omega_m)})}\cos((\Omega_c-\Omega_m)n+\varphi(\Omega_c-\Omega_m)).\label{eq-7-3-8}
     \end{align}
     由于$\Omega_c\gg\Omega_m$，可以将$\abs{H(\e^{\im(\Omega_c+\Omega_m)})}$近似为$\abs{H(\e^{\im\Omega_c})}$，将$\varphi(\Omega)$在$\Omega_c$处做Taylor展开：
     \begin{equation}
         \varphi(\Omega_c+\Omega)\approx\varphi(\Omega_c)+\evalat{\frac{\dd\varphi(\Omega)}{\dd\Omega}}{\Omega=\Omega_c}{}\Omega,
     \end{equation}
-    代入得
+    将相频特性的近似式代入响应式\eqref{eq-7-3-8}，得
     \begin{align}
         r[n]&=\frac{1}{2}\abs{H(\e^{\im\Omega_c})}\left[\cos\paren{(\Omega_c+\Omega_m)n+\varphi(\Omega_c)+\evalat{\frac{\dd\varphi(\Omega)}{\dd\Omega}}{\Omega=\Omega_c}{}\Omega_m}\right. \nonumber \\
         &\qquad+\left.\cos\paren{(\Omega_c-\Omega_m)n+\varphi(\Omega_c)-\evalat{\frac{\dd\varphi(\Omega)}{\dd\Omega}}{\Omega=\Omega_c}{}\Omega_m}\right] \nonumber \\
@@ -100,7 +100,7 @@
     \end{equation}
     为了求出$R(z)$的逆z变换，我们考虑使用留数定理的方法。由于系统函数$H(z)$的收敛域包含$|z|\geq 1$，只要选取一个半径$R>1$的圆$C_R:t\mapsto R\e^{\im t},\ t\in[0,2\pi)$作为围道，就能够保证$R(z)$在$C_R$上解析，从而留数定理的方法适用。
 
-    设$H(z)$没有本性奇点，记它的极点集合为$\{p_k\}$，它们都在围道$C_R$的内部。由逆z变换的留数定理公式，有：
+    设$H(z)$没有本性奇点，记它的极点集合为$\{p_k\}$，它们都在围道$C_R$的内部。由逆z变换的留数定理公式\eqref{eq-6-1-55}，有：
     \begin{align}
         r[n]&=\frac{1}{2\pi\im}\oint_{C_R}R(z)z^{n-1}\,\dd z \nonumber \\
         &=\sum_{k}\Res\paren{R(z)z^{n-1},p_k}+\Res\paren{R(z)z^{n-1},\e^{\im\Omega}} \nonumber \\
@@ -120,8 +120,8 @@
         &\leq \frac{1}{2\pi}\int_{0}^{2\pi}|H(r\e^{\im t})|r^{n-1}\,\dd t \nonumber \\
         &\leq \max_{t\in[0,2\pi)}|H(r\e^{\im t})|r^{n-1}.
     \end{align}
-    令$n\to\infty$，由于$r<1$，上式以指数函数的速度趋于$0$。也就是说，响应中包含两部分，一部分是快速衰减的暂态项，另一部分是稳态项。在$n$充分大时，近似有
-    \begin{equation}
+    令$n\to\infty$，由于$r<1$，上式给出的暂态项上界以指数函数的速度趋于$0$。也就是说，响应中包含两部分，一部分是快速衰减的暂态项，另一部分是稳态项。在$n$充分大时，近似有
+    \begin{equation}\label{eq-7-3-18}
         r[n]\approx H(\e^{\im\Omega})\e^{\im\Omega n}=|H(\e^{\im\Omega})|\e^{\im(\Omega n+\varphi(\Omega))}.
     \end{equation}
 
@@ -142,7 +142,7 @@
     \begin{equation}
         e[n]=\cos(\Omega_m n)\cos(\Omega_c n)u[n],
     \end{equation}
-    其中$\Omega_m$为调制频率，$\Omega_c$为载波频率，且满足$0<\Omega_m\ll\Omega_c<\pi$。利用积化和差公式以及单边余弦序列的z变换公式，可以求得激励信号的z变换为
+    其中$\Omega_m$为调制频率，$\Omega_c$为载波频率，且满足$0<\Omega_m\ll\Omega_c<\pi$。利用积化和差公式以及单边余弦序列的z变换公式\eqref{eq-6-1-5}，可以求得激励信号的z变换为
     \begin{align}
         E(z)&=\mathcal{Z}\braces{\frac{1}{2}\paren{\cos(\Omega_c+\Omega_m)n+\cos(\Omega_c-\Omega_m)n}u[n]} \nonumber \\
         &=\frac{1}{4}\left[\frac{z}{z-\e^{\im(\Omega_c+\Omega_m)}}+\frac{z}{z-\e^{-\im(\Omega_c+\Omega_m)}}\right. \nonumber \\
@@ -155,18 +155,18 @@
         &\qquad+\left.\frac{zH(z)}{z-\e^{\im(\Omega_c-\Omega_m)}}+\frac{zH(z)}{z-\e^{-\im(\Omega_c-\Omega_m)}}\right].
     \end{align}
 
-    根据前一例子中的结果，在$n$充分大时，稳态响应近似为
+    根据前一例子中的稳态响应公式\eqref{eq-7-3-18}，在$n$充分大时，稳态响应近似为
     \begin{align}
         r[n]&=\frac{1}{4}\left[H(\e^{\im(\Omega_c+\Omega_m)})\e^{\im(\Omega_c+\Omega_m)n}+H(\e^{-\im(\Omega_c+\Omega_m)})\e^{-\im(\Omega_c+\Omega_m)n}\right. \nonumber \\
         &\qquad+\left.H(\e^{\im(\Omega_c-\Omega_m)})\e^{\im(\Omega_c-\Omega_m)n}+H(\e^{-\im(\Omega_c-\Omega_m)})\e^{-\im(\Omega_c-\Omega_m)n}\right] \nonumber \\
         &=\frac12\left[\abs{H(\e^{\im(\Omega_c+\Omega_m)})}\cos((\Omega_c+\Omega_m)n+\varphi(\Omega_c+\Omega_m))\right. \nonumber \\
-        &\qquad\left.+\abs{H(\e^{\im(\Omega_c-\Omega_m)})}\cos((\Omega_c-\Omega_m)n+\varphi(\Omega_c-\Omega_m))\right].
+        &\qquad\left.+\abs{H(\e^{\im(\Omega_c-\Omega_m)})}\cos((\Omega_c-\Omega_m)n+\varphi(\Omega_c-\Omega_m))\right].\label{eq-7-3-23}
     \end{align}
     由于$\Omega_m\ll\Omega_c$，可以将幅频特性近似为$|H(\e^{\im\Omega_c})|$，对相频特性进行Taylor展开：
     \begin{equation}
         \varphi(\Omega_c\pm\Omega_m)\approx \varphi(\Omega_c)\pm \evalat{\frac{\dd\varphi(\Omega)}{\dd\Omega}}{\Omega=\Omega_c}{}\Omega_m.
     \end{equation}
-    代入$r[n]$的表达式中，得到
+    将近似式代入$r[n]$的表达式\eqref{eq-7-3-23}，得到
     \begin{align}
         r[n]&\approx \frac{1}{2}\abs{H(\e^{\im\Omega_c})}\left[\cos\paren{(\Omega_c+\Omega_m)n+\varphi(\Omega_c)+\evalat{\frac{\dd\varphi(\Omega)}{\dd\Omega}}{\Omega=\Omega_c}{}\Omega_m}\right. \nonumber \\
         &\qquad\left.+\cos\paren{(\Omega_c-\Omega_m)n+\varphi(\Omega_c)-\evalat{\frac{\dd\varphi(\Omega)}{\dd\Omega}}{\Omega=\Omega_c}{}\Omega_m}\right] \nonumber \\
@@ -191,7 +191,7 @@
 
 \begin{lemma}[离散全通系统]
     对于一个因果且稳定的离散线性时不变系统，如果它的系统函数$H(z)$可以表示为以下形式：
-    \begin{equation}
+    \begin{equation}\label{eq-7-3-27}
         H(z)=\prod_{k=1}^{M}\frac{1-\overline{z_k}z}{z-z_k},
     \end{equation}
     其中$|z_k|<1$，则该系统是全通系统。
@@ -199,7 +199,7 @@
 \begin{proof}
     $H(z)$的零点、极点分别为$\braces{\overline{1/z_k}}$和$\{z_k\}$，由于$|z_k|<1$，$\overline{1/z_k}$位于单位圆外，而$z_k$位于单位圆内，因此系统是稳定的。
 
-    我们来验证，以上乘积式中的每一项都是全通系统，从而它们的级联也是全通系统。记
+    我们来验证，乘积式\eqref{eq-7-3-27}中的每一项都是全通系统，从而它们的级联也是全通系统。记
     \begin{equation}
         H_k(z)=\frac{1-\overline{z_k}z}{z-z_k},
     \end{equation}
@@ -249,7 +249,7 @@
     \begin{equation}
         \varphi_A(\Omega)=\sum_{k=1}^{M}\sbr{\Omega-2\arg(\e^{\im\Omega}-z_k)}=M\Omega-2\sum_{k=1}^{M}\arg(\e^{\im\Omega}-z_k).
     \end{equation}
-    我们无法判断上式的符号，因此相时延$\tau_{p,A}(\Omega)=-\varphi_A(\Omega)/\Omega$的符号是不确定的。下面计算群时延：
+    我们无法判断上式给出的相频特性的符号，因此相时延$\tau_{p,A}(\Omega)=-\varphi_A(\Omega)/\Omega$的符号是不确定的。下面计算群时延：
     \begin{align}
         \tau_{g,A}(\Omega)=-\frac{\dd\varphi_A(\Omega)}{\dd\Omega}&=-M+2\sum_{k=1}^{M}\frac{\dd\arg(\e^{\im\Omega}-z_k)}{\dd\Omega} \nonumber \\
         &=-M+2\sum_{k=1}^{M}\frac{1-r_k\cos(\Omega-\theta_k)}{1-2r_k\cos(\Omega-\theta_k)+r_k^2} \nonumber \\

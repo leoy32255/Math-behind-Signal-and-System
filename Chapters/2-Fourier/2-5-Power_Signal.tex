@@ -58,7 +58,7 @@
 \end{proof}
 
 下面验证$\mathcal{P}$是功率信号中的线性空间：$\forall f,g\in\mathcal{P}$，取两者的频率的并集$\Lambda$，则
-\begin{align}
+\begin{align}\label{eq-2-5-8}
     \lim_{T\to\infty}\frac{1}{T}\int_{-T/2}^{T/2}f(t)\overline{g(t)}\,\dd t
      & =\sum_{\xi,\eta\in\Lambda}a_\xi\overline{b_\eta}
     \lim_{T\to\infty}\frac{1}{T}\int_{-T/2}^{T/2}
@@ -83,7 +83,7 @@
     \end{equation}
 \end{definition}
 
-互能量积分的存在性由$L^2$中的Cauchy-Schwarz不等式保证；互功率极限的存在性则已由平均正交性证明。
+互能量积分的存在性由$L^2$中的Cauchy-Schwarz不等式\eqref{eq-1-2-18}保证；互功率极限的存在性则已由平均正交性证明。
 
 在$\mathcal{P}$上定义\textbf{内积}：
 \begin{equation}
@@ -100,7 +100,7 @@
     =\paren{\sum_{\xi\in\Lambda}|a_\xi|^2}^{1/2}.
 \end{equation}
 
-Cauchy-Schwarz不等式给出
+Cauchy-Schwarz不等式\eqref{eq-1-2-18}给出
 \begin{equation}
     |P_{fg}|\le\sqrt{P_fP_g}.
 \end{equation}
@@ -109,7 +109,7 @@ Cauchy-Schwarz不等式给出
 
 \begin{definition}[功率信号的相关]\label{def:power_correlation}
     功率信号$f,g\in \mathcal{P}$的互相关函数为
-    \begin{equation}
+    \begin{equation}\label{eq-2-5-16}
         R_{fg}(x)=\lim_{T\to\infty}\frac{1}{T}\int_{-T/2}^{T/2}f(x+y)\overline{g(y)}\,\dd y.
     \end{equation}
     当$g=f$时，称为$f$的自相关函数，记为$R_f$。
@@ -120,8 +120,8 @@ Cauchy-Schwarz不等式给出
     f(t)=\sum_{\xi\in\Lambda}a_\xi \e^{2\pi\im\xi t},\qquad g(t)=\sum_{\xi\in\Lambda}b_\xi \e^{2\pi\im\xi t}.
 \end{equation}
 
-对每个固定的$\tau$，平移后的信号仍属于$\mathcal{P}$。应用上一小节的平均正交性，得到
-\begin{equation}
+对每个固定的$\tau$，平移后的信号仍属于$\mathcal{P}$。应用上一小节由平均正交性得到的式\eqref{eq-2-5-8}，得到
+\begin{equation}\label{eq-2-5-18}
     R_{fg}(\tau)=\sum_{\xi\in\Lambda}a_\xi\overline{b_\xi}\e^{2\pi\im\xi\tau},\quad R_f(\tau)=\sum_{\xi\in\Lambda}|a_\xi|^2\e^{2\pi\im\xi\tau}.
 \end{equation}
 由此不仅证明了极限存在，也给出了相关函数的计算方法。不同频率之间的乘积在时间平均后消失；共同频率的乘积则保留下来，并随时延改变相位。
@@ -147,8 +147,8 @@ Cauchy-Schwarz不等式给出
 
 简便起见，本小节中，我们将使用频率形式的傅里叶变换。
 
-对于能量信号$f\in L^2(\mathbb{R})$，如果它还是绝对可积的，即$f\in L^1(\mathbb{R})$，则它的傅里叶变换$F(\xi)$存在，并且满足Parseval定理（\cref{thm:plancherel}）：
-\begin{equation}
+对于能量信号$f\in L^2(\mathbb{R})$，如果它还是绝对可积的，即$f\in L^1(\mathbb{R})$，则它的傅里叶变换$F(\xi)$存在，并且满足Parseval恒等式\eqref{eq-2-2-32}（\cref{thm:plancherel}）：
+\begin{equation}\label{eq-2-5-20}
     \int_{-\infty}^{\infty}|f(t)|^2\,\dd t=\int_{-\infty}^{\infty}|F(\xi)|^2\,\dd\xi,
 \end{equation}
 \begin{equation}
@@ -173,7 +173,7 @@ Cauchy-Schwarz不等式给出
 \begin{equation}
     f_T(t)=f(t)\chi_{[-T/2,T/2]}.
 \end{equation}
-由于$f$有界，$f_T(t)\in L^1(\mathbb{R})\cap L^2(\mathbb{R})$，因此可以定义它的傅里叶变换，记为$F_T(\xi)$。对$f_T(t)$使用Parseval定理，有：
+由于$f$有界，$f_T(t)\in L^1(\mathbb{R})\cap L^2(\mathbb{R})$，因此可以定义它的傅里叶变换，记为$F_T(\xi)$。对$f_T(t)$使用Parseval恒等式\eqref{eq-2-5-20}，有：
 \begin{equation}
     E_{f_T}=\int_{\mathbb{R}}|f_T(t)|^2\,\dd t=\int_{\mathbb{R}}|F_T(\xi)|^2\,\dd\xi.
 \end{equation}
@@ -202,7 +202,7 @@ Cauchy-Schwarz不等式给出
     \end{equation}
 \end{definition}
 
-由相关函数的有限频率表达式，可以直接得到功率谱的计算公式。
+由相关函数的有限频率表达式\eqref{eq-2-5-18}，可以直接得到功率谱的计算公式。
 
 \begin{theorem}[有限频率信号的功率谱]\label{thm:PSD}
     设$f,g\in\mathcal{P}$，在共同的有限频率集$\Lambda$上写成
@@ -215,11 +215,11 @@ Cauchy-Schwarz不等式给出
     \end{equation}
 \end{theorem}
 \begin{proof}
-    由上一小节，
+    由上一小节的互相关公式\eqref{eq-2-5-18}，
     \begin{equation}
         R_{fg}(\tau)=\sum_{\xi\in\Lambda}a_\xi\overline{b_\xi}\e^{2\pi\im\xi\tau}.
     \end{equation}
-    对这个有限和逐项作傅里叶变换，利用$\mathcal{F}\sbr{\e^{2\pi\im\xi\tau}}=\delta_\xi$，便得
+    对这个有限和逐项作傅里叶变换，利用$\mathcal{F}\sbr{\e^{2\pi\im\xi\tau}}=\delta_\xi$（见式\eqref{eq-2-4-51}），便得
     \begin{equation}
         S_{fg}=\mathcal{F}R_{fg}=\sum_{\xi\in\Lambda}a_\xi\overline{b_\xi}\delta_\xi.
     \end{equation}
@@ -269,7 +269,7 @@ Cauchy-Schwarz不等式给出
          & =\frac{1}{T}\int_{\mathbb{R}}f_T(t+\tau)\overline{g_T(t)}\,\dd t\nonumber    \\
          & =\frac{1}{T}\int_{I_T\cap(I_T-\tau)}f(t+\tau)\overline{g(t)}\,\dd t.
     \end{align}
-    这里必须同时保留两个截短窗口。它与相关函数定义中出现的有限平均
+    这里必须同时保留两个截短窗口。它与相关函数定义\eqref{eq-2-5-16}中出现的有限平均
     \begin{equation}
         c_T(\tau)=\frac{1}{T}\int_{I_T}f(t+\tau)\overline{g(t)}\,\dd t
     \end{equation}
@@ -279,7 +279,7 @@ Cauchy-Schwarz不等式给出
     \begin{equation}
         |q_T(\tau)-c_T(\tau)|\le\frac{|\tau|}{T}\|f\|_\infty\|g\|_\infty\longrightarrow 0.
     \end{equation}
-    前面已经证明$c_T(\tau)\to R_{fg}(\tau)$，因此对每个固定的$\tau$，都有$q_T(\tau)\to R_{fg}(\tau)$。
+    前面已经证明$c_T(\tau)\to R_{fg}(\tau)$（见式\eqref{eq-2-5-18}），因此对每个固定的$\tau$，都有$q_T(\tau)\to R_{fg}(\tau)$。
 
     此外，对所有$T>0$和$\tau\in\mathbb{R}$，
     \begin{equation}
@@ -291,7 +291,7 @@ Cauchy-Schwarz不等式给出
     \end{equation}
     这就证明了$q_T\to R_{fg}$在缓增分布的意义下成立。
 
-    另一方面，$f_T,g_T\in L^1(\mathbb{R})\cap L^2(\mathbb{R})$，由能量信号的Wiener-Khinchin定理（\cref{thm:winner-khinchin}），
+    另一方面，$f_T,g_T\in L^1(\mathbb{R})\cap L^2(\mathbb{R})$，由能量信号的Wiener-Khinchin定理中的等式\eqref{eq-2-3-38}（\cref{thm:winner-khinchin}），
     \begin{equation}
         \mathcal{F}q_T=\frac{F_T\overline{G_T}}{T}.
     \end{equation}

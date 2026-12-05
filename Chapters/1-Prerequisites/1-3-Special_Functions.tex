@@ -7,7 +7,7 @@
 
 \begin{definition}
     \textbf{伽马函数}定义在复平面$\mathbb{C}$的右半平面上：
-    \begin{equation}
+    \begin{equation}\label{eq-1-3-1}
         \Gamma(z)=\int_{0}^{\infty}x^{z-1}\e^{-x}\,\dd x,\quad \Re(z)>0.
     \end{equation}
 \end{definition}
@@ -15,7 +15,7 @@
 
 初次接触这个函数时，最好将$z$作为实数来理解。伽马函数是阶乘函数的推广，因为对于正整数$n$，有$\Gamma(n)=(n-1)!$，这是因为伽马函数满足以下递推关系：
 \begin{theorem}
-    \begin{equation}
+    \begin{equation}\label{eq-1-3-2}
         \Gamma(z+1)=z\Gamma(z).
     \end{equation}
 \end{theorem}
@@ -40,17 +40,17 @@
     \end{equation}
 \end{claim}
 
-令$z=1/2$，就得到了刚才提到的结果。这个公式的证明必须借助复变函数中的留数定理，读者可以在复分析教材中找到相关内容，如\cite{Function_Theory}。不过，多数本科生的《复变函数》课程的教材并不涉及特殊函数，本书也将直接使用这一公式。
+在余元公式中令$z=1/2$，就得到了刚才提到的结果。这个公式的证明必须借助复变函数中的留数定理，读者可以在复分析教材中找到相关内容，如\cite{Function_Theory}。不过，多数本科生的《复变函数》课程的教材并不涉及特殊函数，本书也将直接使用这一公式。
 %folland给出了换元方法，转化为我积累过的特定形式，可以考虑补充
 
 下面介绍一个与伽马函数有着紧密联系的特殊函数：\textbf{贝塔函数}。
 
 \begin{definition}[贝塔函数]
-    \begin{equation}
+    \begin{equation}\label{eq-1-3-6}
         B(p,q)=\int_{0}^{1}x^{p-1}(1-x)^{q-1}\,\dd x,\quad \Re(p)>0,\ \Re(q)>0.
     \end{equation}
 \end{definition}
-贝塔函数又称\textbf{B函数}，或\textbf{欧拉第一积分}。只要做变量替换$y=1-x$，就可以看出它是对称的，即$B(p,q)=B(q,p)$。贝塔函数与伽马函数之间有如下关系：
+贝塔函数又称\textbf{B函数}，或\textbf{欧拉第一积分}。只要在上式中做变量替换$y=1-x$，就可以看出它是对称的，即$B(p,q)=B(q,p)$。贝塔函数与伽马函数之间有如下关系：
 \begin{theorem}
     \begin{equation}
         B(p,q)=\frac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)}.
@@ -60,27 +60,26 @@
     \begin{align}
         \Gamma(p)\Gamma(q)&=\int_{0}^{\infty}x^{p-1}\e^{-x}\,\dd x\int_{0}^{\infty}y^{q-1}\e^{-y}\,\dd y\nonumber\\
         &=\int_{0}^{\infty}\int_{0}^{\infty}x^{p-1}y^{q-1}\e^{-(x+y)}\,\dd x\,\dd y\nonumber\\
-        &=\int_{0}^{\infty}\int_{u}^{\infty}x^{p-1}(u-x)^{q-1}\e^{-u}\,\dd x\,\dd u&&(u=x+y)\nonumber\\
-        &=\int_{0}^{\infty}\int_{0}^{x}x^{p-1}(u-x)^{q-1}\e^{-u}\,\dd u\,\dd x\nonumber\\
-        &=\int_{0}^{\infty}\e^{-x}x^{p+q-1}\,\dd x\int_{0}^{1}t^{q-1}(1-t)^{p-1}\,\dd t&&\paren{t=\frac{u}{x}}\nonumber\\
+        &=\int_{0}^{\infty}\int_{x}^{\infty}x^{p-1}(u-x)^{q-1}\e^{-u}\,\dd u\,\dd x&&(u=x+y)\nonumber\\
+        &=\int_{0}^{\infty}\int_{0}^{u}x^{p-1}(u-x)^{q-1}\e^{-u}\,\dd x\,\dd u\nonumber\\
+        &=\int_{0}^{\infty}\e^{-u}u^{p+q-1}\,\dd u\int_{0}^{1}t^{q-1}(1-t)^{p-1}\,\dd t&&\paren{t=\frac{x}{u}}\nonumber\\
         &=\Gamma(p+q)B(q,p)=\Gamma(p+q)B(p,q).
     \end{align}
 \end{proof}
 
-在另一种变量替换下，可以得到贝塔函数的等价定义：
-\begin{definition}[贝塔函数的等价定义]
-    \begin{equation}
-        B(p,q)=\int_{0}^{\pi/2}\cos^{p-1}\theta\sin^{q-1}\theta\,\dd\theta.
+一些特殊的三角函数积分，可以通过变量代换化归为Beta函数的计算，这也可以作为贝塔函数的等价定义：
+\begin{proposition}[贝塔函数的等价定义]
+    \begin{equation}\label{eq-1-3-9}
+        B(p,q)=2\int_{0}^{\pi/2}\cos^{2p-1}\theta\sin^{2q-1}\theta\,\dd\theta=2\int_{0}^{\pi/2}\sin^{2p-1}\theta\cos^{2q-1}\theta\,\dd\theta.
     \end{equation}
-\end{definition}
+\end{proposition}
 
 \begin{proof}
+    令$\sin^2\theta=x$，则$\cos^2\theta=1-x$，$\dd x=2\cos\theta\sin\theta\,\dd\theta$，于是有：
     \begin{align}
-        \Gamma(p)\Gamma(q)&=\int_{0}^{\infty}x^{p-1}\e^{-x}\,\dd x\int_{0}^{\infty}y^{q-1}\e^{-y}\,\dd y\nonumber\\
-        &=\int_{0}^{\infty}\int_{0}^{\infty}x^{p-1}y^{q-1}\e^{-(x+y)}\,\dd x\,\dd y\nonumber\\
-        &=\int_{0}^{\pi/2}\int_{0}^{\infty}(r\cos\theta)^{p-1}(r\sin\theta)^{q-1}\e^{-r}r\,\dd r\,\dd\theta&&\paren{(x,y)=(r\cos\theta,r\sin\theta)}\nonumber\\
-        &=\int_{0}^{\pi/2}\cos^{p-1}\theta\sin^{q-1}\theta\,\dd\theta\int_{0}^{\infty}r^{p+q-1}\e^{-r}\,\dd r\nonumber\\
-        &=\Gamma(p+q)\int_{0}^{\pi/2}\cos^{p-1}\theta\sin^{q-1}\theta\,\dd\theta.
+        2\int_{0}^{\pi/2}\cos^{2p-1}\theta\sin^{2q-1}\theta\,\dd\theta&=2\int_{0}^{\pi/2}\sin^{2p-1}\theta\cos^{2q-1}\theta\,\dd\theta\nonumber\\
+        &=2\int_{0}^{1}x^{p-1}(1-x)^{q-1}\frac{\dd x}{2}\nonumber\\
+        &=B(p,q).
     \end{align}
 \end{proof}
 
@@ -89,7 +88,7 @@
 \begin{example}[伽马函数的变形]
     计算定积分$\int_{0}^{\infty}x^{n}\e^{-ax}\,\dd x,\ a>0,\ n\in\mathbb{N}$。
 
-    解：可以利用分部积分求解，但更简便的方法是利用伽马函数的定义进行变量替换：
+    解：可以利用分部积分求解，但更简便的方法是利用伽马函数的定义\eqref{eq-1-3-1}进行变量替换：
     \begin{align}
         \int_{0}^{\infty}x^{n}\e^{-ax}\,\dd x&=\frac{1}{a^{n+1}}\int_{0}^{\infty}(ax)^{n}\e^{-ax}\,\dd(ax)\nonumber\\
         &=\frac{\Gamma(n+1)}{a^{n+1}}\nonumber\\
@@ -97,23 +96,11 @@
     \end{align}
 \end{example}
 
-%下面是一个比较特殊的例子。
-%\begin{example}[余元公式的使用]
-%    计算定积分$\int_{0}^{\infty}\dfrac{x^{a-1}}{1+x}\,dx,0<a<1$。\\
-%解：令$x=\dfrac{t}{1-t}$，则$dx=\dfrac{1}{(1-t)^2}dt$，积分变为
-%    \begin{align*}
-%        \int_{0}^{\infty}\frac{x^{a-1}}{1+x}\,dx&=\int_{0}^{1}t^{a-1}(1-t)^{-a}\,dt\\
-%                                               &=B(a,1-a)\\
-%                                               &=\frac{\Gamma (a)\Gamma (1-a)}{\Gamma (1)}\\
-%                                               &=\frac{\pi}{\sin(\pi a)}
-%    \end{align*}
-%\end{example}
-
 比起将未知问题化归为已知问题，我们更愿意将大学问题化归为小学问题：
 \begin{example}[贝塔函数的使用]
     计算定积分$\int_{0}^{1}x^2(1-x)^7\,\dd x$。
 
-    解：利用二项式展开或者分部积分都可以计算出结果，但实际计算非常复杂且容易出错。更简便的方法是利用贝塔函数：
+    解：利用二项式展开或者分部积分都可以计算出结果，但实际计算非常复杂且容易出错。更简便的方法是利用贝塔函数的定义\eqref{eq-1-3-6}：
     \begin{align}
         \int_{0}^{1}x^2(1-x)^7\,\dd x&=B(3,8)\nonumber\\
                                      &=\frac{\Gamma(3)\Gamma(8)}{\Gamma(11)}\nonumber\\
@@ -122,25 +109,26 @@
     \end{align}
 \end{example}
 
-利用贝塔函数的等价定义，还可以计算一些特定的三角函数的定积分：
+利用贝塔函数的等价定义\eqref{eq-1-3-9}，还可以计算一些特定的三角函数的定积分：
 \begin{proposition}
-    设$m,n>-1$，则有
-    \begin{equation}
+    设$m,n>-1$，则等价定义\eqref{eq-1-3-9}即：
+    \begin{equation}\label{eq-1-3-13}
         \int_{0}^{\pi/2}\sin^m\theta\cos^n\theta\,\dd\theta=\frac{1}{2}B\paren{\frac{m+1}{2},\frac{n+1}{2}}.
     \end{equation}
-    进一步，若$m,n$是奇数，设$m=2k-1,\ n=2l-1,\ k,l\in\mathbb{N}$，则
+    这个形式更易于直接计算。
+    下面推导一些$m,n$取特殊值时的结果。若$m,n$是奇数，设$m=2k+1,\ n=2l+1,\ k,l\in\mathbb{N}$，则
     \begin{equation}
-        \int_{0}^{\pi/2}\sin^{2k+1}\theta\cos^{2l+1}\theta\,\dd\theta=B(k,l)=\frac{(k-1)!(l-1)!}{(k+l-1)!}.
+        \int_{0}^{\pi/2}\sin^{2k+1}\theta\cos^{2l+1}\theta\,\dd\theta=\frac12 B(k+1,l+1)=\frac{(k!)(l!)}{2(k+l+1)!}.
     \end{equation}
     若$m,n$是偶数，设$m=2k,\ n=2l,\ k,l\in\mathbb{N}$，则
-    \begin{equation}
-        \int_{0}^{\pi/2}\sin^{2k}\theta\cos^{2l}\theta\,\dd\theta=B\paren{k+\frac{1}{2},l+\frac{1}{2}}=\pi\frac{(2k)!(2l)!}{4^{k+l}k!l!(k+l)!}=\pi\frac{(2k-1)!!(2l-1)!!}{((2k+2l)!!)},
+    \begin{equation}\label{eq-1-3-15}
+        \int_{0}^{\pi/2}\sin^{2k}\theta\cos^{2l}\theta\,\dd\theta=\frac12 B\paren{k+\frac{1}{2},l+\frac{1}{2}}=\frac{\pi(2k-1)!!(2l-1)!!}{2(2k+2l)!!}.,
     \end{equation}
     其中$k!!=k(k-2)(k-4)\cdots$表示双阶乘，是公差为$2$的\textbf{正整数}的连乘积。
 
     特别地，当$m=0$或$n=0$时，有
-    \begin{equation}
-        \int_{0}^{\pi/2}\sin^{2k}\theta\,\dd\theta=\int_{0}^{\pi/2}\cos^{2k}\theta\,\dd\theta=B\paren{\frac{1}{2},k+\frac{1}{2}}=\begin{dcases}
+    \begin{equation}\label{eq-1-3-16}
+        \int_{0}^{\pi/2}\sin^{k}\theta\,\dd\theta=\int_{0}^{\pi/2}\cos^{k}\theta\,\dd\theta=\frac12B\paren{\frac{1}{2},\frac{k+1}{2}}=\begin{dcases}
             \frac{(k-1)!!}{k!!},                  & k\text{为奇数}, \\
             \frac{\pi}{2}\cdot\frac{(k-1)!!}{k!!}, & k\text{为偶数}.
         \end{dcases}
@@ -148,24 +136,28 @@
     这个结果称为\textbf{Wallis公式}。
 \end{proposition}
 \begin{proof}
-    我们仅对后两个公式进行一些说明。对于$m=2k,\ n=2l$的情况，有
+    当$m=2k+1,\ n=2l+1$时，有
     \begin{align}
-        B\paren{k+\frac{1}{2},l+\frac{1}{2}}&=\frac{\Gamma\paren{k+\frac{1}{2}}\Gamma\paren{l+\frac{1}{2}}}{\Gamma(k+l+1)}\nonumber\\
-        &=\frac{\paren{k-\frac{1}{2}}\paren{k-\frac{3}{2}}\cdots\frac{1}{2}\cdot\sqrt{\pi}\cdot\paren{l-\frac{1}{2}}\paren{l-\frac{3}{2}}\cdots\frac{1}{2}\cdot\sqrt{\pi}}{(k+l)!}\nonumber\\
-        &=\frac{\pi(2k)!(2l)!}{4^{k+l}k!l!(k+l)!}\nonumber\\
-        &=\pi\frac{(2k-1)!!(2l-1)!!}{((2k+2l)!!)},
+        \int_{0}^{\pi/2}\sin^{2k+1}\theta\cos^{2l+1}\theta\,\dd\theta&=\frac12B(k+1,l+1)\nonumber\\
+    &=\frac12\cdot \frac{\Gamma(k+1)\Gamma(l+1)}{\Gamma(k+l+2)}\nonumber\\
+    &=\frac{(k!)(l!)}{2(k+l+1)!}.
     \end{align}
-    其中我们用到了$\Gamma(1/2)=\sqrt{\pi}$以及伽马函数的递推关系$\Gamma(z+1)=z\Gamma(z)$。
-
-    对于$m=0$或$n=0$的情况，有
+    当$m=2k,\ n=2l$时，有
     \begin{align}
-        B\paren{\frac{1}{2},k+\frac{1}{2}}&=\frac{\Gamma\paren{\frac{1}{2}}\Gamma\paren{k+\frac{1}{2}}}{\Gamma(k+1)}\nonumber\\
-                                          &=\frac{\sqrt{\pi}\cdot\paren{k-\frac{1}{2}}\paren{k-\frac{3}{2}}\cdots\frac{1}{2}\cdot\sqrt{\pi}}{k!}\nonumber\\
-                                          &=\begin{dcases}
-            \frac{(k-1)!!}{k!!},                  & k\text{为奇数}, \\
-            \frac{\pi}{2}\cdot\frac{(k-1)!!}{k!!}, & k\text{为偶数}.
-        \end{dcases}
+        \int_{0}^{\pi/2}\sin^{2k}\theta\cos^{2l}\theta\,\dd\theta&=\frac12B\paren{k+\frac12,l+\frac12}\nonumber\\
+        &=\frac12\cdot \frac{\Gamma(k+\frac12)\Gamma(l+\frac12)}{\Gamma(k+l+1)}.
     \end{align}
+    利用$\Gamma(\frac12)=\sqrt{\pi}$，以及$\Gamma(n+\frac12)=\frac{(2n-1)!!}{2^n}\sqrt{\pi}$，可得：
+    \begin{align}
+        \int_{0}^{\pi/2}\sin^{2k}\theta\cos^{2l}\theta\,\dd\theta&=\frac12 \cdot \frac{\frac{(2k-1)!!}{2^k}\sqrt{\pi} \cdot \frac{(2l-1)!!}{2^l}\sqrt{\pi}}{(k+l)!} \nonumber\\
+        &=\frac{\pi(2k-1)!!(2l-1)!!}{2\cdot 2^{k+l}(k+l)!} \nonumber\\
+        &=\frac{\pi(2k-1)!!(2l-1)!!}{2(2k+2l)!!}.
+    \end{align}
+    取 $m=0,\,n=k$（或 $m=k,\,n=0$），代入式 \eqref{eq-1-3-13} 得 $\dfrac{1}{2}B\left(\dfrac{1}{2}, \dfrac{k+1}{2}\right)$；
+    当 $k = 2r+1$ 为奇数时：
+    $$\frac{1}{2}B\left(\frac{1}{2}, r+1\right) = \frac{1}{2}\frac{\sqrt{\pi}\,r!}{\frac{(2r+1)!!}{2^{r+1}}\sqrt{\pi}} = \frac{2^r r!}{(2r+1)!!} = \frac{(2r)!!}{(2r+1)!!} = \frac{(k-1)!!}{k!!}.$$
+    当 $k = 2r$ 为偶数时：
+    $$\frac{1}{2}B\left(\frac{1}{2}, r+\frac{1}{2}\right) = \frac{1}{2}\frac{\sqrt{\pi}\cdot\frac{(2r-1)!!}{2^r}\sqrt{\pi}}{r!} = \frac{\pi}{2}\cdot\frac{(2r-1)!!}{2^r r!} = \frac{\pi}{2}\cdot\frac{(k-1)!!}{k!!}.$$
 \end{proof}
 
 初次接触双阶乘的读者，最好对照以上证明检查自己的运算结果作为练习。使用特殊函数的方法算出这样的结果后，相信任何一个理智的人都会采用特殊函数的方法进行计算。
@@ -175,7 +167,7 @@
 本小节介绍\textbf{正弦积分函数}及\textbf{Dirichlet积分}。正弦积分函数是作为采样函数的反导数\footnote{反导数(antiderivative)可以粗略地理解为变限积分，因为变限积分的导数是被积函数，但在复变函数中它具有更深刻的意义。}定义的：
 
 \begin{definition}[正弦积分函数]
-    \begin{equation}
+    \begin{equation}\label{eq-1-3-19}
         \mathrm{Si}(x)=\int_{0}^{x}\frac{\sin t}{t}\,\dd t.
     \end{equation}
 \end{definition}
@@ -206,13 +198,13 @@ $\displaystyle \frac{\sin t}{t}$是\refsub{signal}中介绍的采样函数，在
 进一步，正弦积分函数在$\infty$处收敛于$\pi/2$，这个结果称为\textbf{Dirichlet积分}，它可以通过留数定理或傅里叶变换来证明，我们将在\refsub{fourier_of_signal}中给出基于傅里叶变换的证明。
 \begin{theorem}[Dirichlet积分]
     \label{thm:dirichlet_int}
-    \begin{equation}
+    \begin{equation}\label{eq-1-3-24}
         \int_{0}^{\infty}\frac{\sin t}{t}\,\dd t=\mathrm{Si}(\infty)=\frac{\pi}{2}.
     \end{equation}
 \end{theorem}
 
 \begin{corollary}
-    由于正弦积分函数是偶函数，有
+    由于正弦积分函数是奇函数，有
     \begin{equation}
         \int_{-\infty}^{\infty}\frac{\sin t}{t}\,\dd t=\pi.
     \end{equation}
@@ -281,7 +273,7 @@ $\sum_{n=1}^{\infty}\frac{1}{n}$是发散的调和级数。综上，我们说明
     \e^{\im k\omega t}=\cos(k\omega t)+\im\sin(k\omega t)
 \end{equation}
 可得：
-\begin{equation}
+\begin{equation}\label{eq-1-3-32}
     \cos(k\omega t)=\frac{\e^{\im k\omega t}+\e^{-\im k\omega t}}{2},\quad \sin(k\omega t)=\frac{\e^{\im k\omega t}-\e^{-\im k\omega t}}{2\im}.
 \end{equation}
 
@@ -304,7 +296,7 @@ $\sum_{n=1}^{\infty}\frac{1}{n}$是发散的调和级数。综上，我们说明
 \begin{definition}[第一类Chebyshev多项式]
     \label{def:chebychev_polynomial}
     \textbf{第一类Chebyshev多项式}是定义在$[-1,1]$上的多项式：
-    \begin{equation}
+    \begin{equation}\label{eq-1-3-35}
         T_n(x)=\cos(n\arccos(x)).
     \end{equation}
 \end{definition}
@@ -329,9 +321,9 @@ $\sum_{n=1}^{\infty}\frac{1}{n}$是发散的调和级数。综上，我们说明
     &=2T_n(\cos\theta)\cos\theta-T_{n-1}(\cos\theta).
 \end{align}
 由此我们得到：
-\begin{theorem}[第一类Chebyshev多项式的递推公式]
-    \begin{equation}
-        T_{n+1}(x)=2xT_n(x)-T_{n-1}(x).
+\begin{theorem}[第一类Chebyshev多项式的递推公式]\label{thm:chebyshev_recursion}
+    \begin{equation}\label{eq-1-3-40}
+        T_{n+1}(x)=2xT_n(x)-T_{n-1}(x),\quad n\ge 1.
     \end{equation}
 \end{theorem}
 
@@ -345,7 +337,7 @@ $\sum_{n=1}^{\infty}\frac{1}{n}$是发散的调和级数。综上，我们说明
         &\cdots
     \end{aligned}
 \end{equation}
-可以看出，$n$为偶数时，$T_n(x)$为偶函数；$n$为奇数时，$T_n(x)$为奇函数。根据递推式可以验证这一点。
+可以看出，$n$为偶数时，$T_n(x)$为偶函数；$n$为奇数时，$T_n(x)$为奇函数。根据递推式\eqref{eq-1-3-40}可以验证这一点。
 
 尽管$\arccos$的定义域只有$[-1,1]$，但得到$T_n(x)$的多项式定义式后，自然可以将定义域延拓至整个实轴。下图给出了这四个多项式在区间$[-1.5,1.5]$范围内的图像：
 \begin{figure}[H]
@@ -375,31 +367,33 @@ $\sum_{n=1}^{\infty}\frac{1}{n}$是发散的调和级数。综上，我们说明
 \begin{equation}
     C(x)=\frac{a_0}{2}+\sum_{k=1}^n a_k\cos(k\omega x).
 \end{equation}
-利用$T_n(\cos\theta)=\cos(n\theta)$，并令$\theta=\omega x$，可得：
+利用式\eqref{eq-1-3-35}中的$T_n(\cos\theta)=\cos(n\theta)$，并令$\theta=\omega x$，可得：
 \begin{equation}
     C(x)=\frac{a_0}{2}+\sum_{k=1}^n a_k T_k(\cos(\omega x)).
 \end{equation}
-可以归纳证明，$T_n(x)$是$n$次多项式，因此以上关系式表明$n$次余弦多项式总能表示为$\cos(\omega x)$的$n$次多项式，因此用$n$作为余弦多项式的“次数”是合理的。
+可以归纳证明$T_n(x)$是$n$次多项式，因此以上关系式表明$n$次余弦多项式总能表示为$\cos(\omega x)$的$n$次多项式，因此用$n$作为余弦多项式的“次数”是合理的。
 
 更一般地，一个$n$次的三角多项式$P_n(x)$总能写成关于$\sin(\omega x)$和$\cos(\omega x)$的$n$次二元多项式。其中正弦函数的转化可以借助第二类Chebyshev多项式：
 \begin{definition}[第二类Chebyshev多项式]
     \textbf{第二类Chebyshev多项式}是定义在$(-1,1)$上的多项式：
-    \begin{equation}
-        U_n(x)=\frac{\sin((n+1)\arccos x)}{\sin(\arccos x)}.
+    \begin{equation}\label{eq-1-3-47}
+        U_n(x)=\frac{\sin((n+1)\arccos x)}{\sin(\arccos x)},\quad n\in\mathbb{N}.
     \end{equation}
-    $U_n(x)$是关于$x$的$n$次多项式。
 \end{definition}
 
-它的初始值与第一类Chebyshev多项式不同：
+根据定义式\eqref{eq-1-3-47}，
 \begin{equation}
     U_0(x)=1,\quad U_1(x)=2x.
 \end{equation}
-Chebyshev多项式具有相同的递推式：
+
+使用类似于\refthm{chebyshev_recursion}的方法，可以证明Chebyshev多项式具有相同的递推式：
 \begin{theorem}[第二类Chebyshev多项式的递推公式]
     \begin{equation}
-        U_{n+1}(x)=2xU_n(x)-U_{n-1}(x).
+        U_{n+1}(x)=2xU_n(x)-U_{n-1}(x),\quad n\ge 1.
     \end{equation}
 \end{theorem}
+
+同样可以归纳验证$U_n(x)$是关于$x$的$n$次多项式。
 
 利用$\sin(k\theta)=\sin\theta \cdot U_k(\cos\theta),\ k\ge 1$，可得：
 \begin{align}
@@ -412,7 +406,7 @@ Chebyshev多项式具有相同的递推式：
 Bessel函数是研究物理和工程问题时时常遇到的一种特殊函数，尤其是在涉及圆柱对称问题时。Bessel函数是Bessel方程的解，Bessel方程定义为：
 \begin{definition}[Bessel方程]
     形如
-    \begin{equation}
+    \begin{equation}\label{eq-1-3-50}
         x^2\frac{\dd^2 y}{\dd x^2}+x\frac{\dd y}{\dd x}+(x^2-\nu^2)y=0
     \end{equation}
     的微分方程称为\textbf{Bessel方程}，其中常数$\nu\in\mathbb{C}$称为方程的\textbf{阶数}。
@@ -421,18 +415,18 @@ Bessel函数是研究物理和工程问题时时常遇到的一种特殊函数�
     $\nu$阶Bessel微分方程的解称为$\nu$阶\textbf{Bessel函数}。当$\nu\in\mathbb{N}$时，称为\textbf{第一类Bessel函数}，记为$J_n(x)$，他是我们本小节的主要研究对象。
 \end{definition}
 
-Bessel方程无法用初等积分法求解，但可以使用幂级数法求解，即假设解可以表示为幂级数的形式，带入方程中，比较各阶系数，从而确定幂级数的系数。取定常数项
+Bessel方程无法用初等积分法求解，但可以使用幂级数法求解，即假设解可以表示为幂级数的形式，带入方程\eqref{eq-1-3-50}中，比较各阶系数，从而确定幂级数的系数。取定常数项
 \begin{equation}
     a_0=\frac{1}{2^\nu\Gamma(\nu+1)},
 \end{equation}
 则可唯一确定Bessel函数的幂级数展开式如下：
 \begin{theorem}
     Bessel函数的幂级数展开式为
-    \begin{equation}
+    \begin{equation}\label{eq-1-3-52}
         J_{\nu}(x)=\sum_{k=0}^{\infty}\frac{(-1)^k}{k!\Gamma(\nu+k+1)}\paren{\frac{x}{2}}^{\nu+2k}.
     \end{equation}
     特别地，第一类$n$阶Bessel函数为
-    \begin{equation}
+    \begin{equation}\label{eq-1-3-53}
         J_{n}(x)=\sum_{k=0}^{\infty}\frac{(-1)^k}{k!(n+k)!}\paren{\frac{x}{2}}^{n+2k}.
     \end{equation}
 \end{theorem}
@@ -471,7 +465,7 @@ Bessel方程无法用初等积分法求解，但可以使用幂级数法求解�
     \begin{equation}
         \frac{1}{\Gamma(z)}=0,\quad z\in \mathbb{Z}_-.
     \end{equation}
-    因此，当$n$为正整数时，根据Bessel函数的级数形式的定义式，可以写出$J_{-n}(x)$的幂级数展开式：
+    因此，当$n$为正整数时，根据Bessel函数的级数形式的定义式\eqref{eq-1-3-52}，可以写出$J_{-n}(x)$的幂级数展开式：
     \begin{equation}
         J_{-n}(x)=\sum_{k=0}^{\infty}\frac{(-1)^k}{k!\Gamma(-n+k+1)}\paren{\frac{x}{2}}^{-n+2k}=\sum_{k=n}^{\infty}\frac{(-1)^k}{k!(k-n)!}\paren{\frac{x}{2}}^{-n+2k}.
     \end{equation}
@@ -487,7 +481,7 @@ Bessel方程无法用初等积分法求解，但可以使用幂级数法求解�
     第一类Bessel函数在$n$为偶数时是偶函数，在$n$为奇数时是奇函数。
 \end{proposition}
 \begin{proof}
-    带入级数形式的定义式，有
+    带入级数形式的定义式\eqref{eq-1-3-53}，有
     \begin{align}
         J_n(-x)&=\sum_{k=0}^{\infty}\frac{(-1)^k}{k!(n+k)!}\paren{\frac{-x}{2}}^{n+2k}\nonumber\\
                &=(-1)^n\sum_{k=0}^{\infty}\frac{(-1)^k}{k!(n+k)!}\paren{\frac{x}{2}}^{n+2k}\nonumber\\
@@ -504,14 +498,14 @@ Bessel方程无法用初等积分法求解，但可以使用幂级数法求解�
 
 \begin{proposition}[Bessel积分公式]
     任给$x$及$n\in\mathbb{N}$，有
-    \begin{equation}
+    \begin{equation}\label{eq-1-3-69}
         J_n(x)=\frac{1}{2\pi}\int_{-\pi}^{\pi}\exp(\im x\sin\theta - \im n\theta)\,\dd\theta=\frac{1}{\pi}\int_{0}^{\pi}\cos(x\sin\theta - n\theta)\,\dd\theta.
     \end{equation}
     进一步，有
-    \begin{equation}
+    \begin{equation}\label{eq-1-3-70}
         J_n(x)=\frac{2}{\pi}\int_{0}^{\pi/2}\cos(x\sin\theta)\cos(n\theta)\,\dd\theta,\quad \text{如果}n\text{为偶数},
     \end{equation}
-    \begin{equation}
+    \begin{equation}\label{eq-1-3-71}
         J_n(x)=\frac{2}{\pi}\int_{0}^{\pi/2}\sin(x\sin\theta)\sin(n\theta)\,\dd\theta,\quad \text{如果}n\text{为奇数}.
     \end{equation}
 \end{proposition}
@@ -527,18 +521,18 @@ Bessel方程无法用初等积分法求解，但可以使用幂级数法求解�
                                                                                      &=\frac{1}{\pi}\int_{0}^{\pi}\cos(x\sin\theta - n\theta)\,\dd\theta.
     \end{align}
     再做变量代换$\theta\to \pi-\theta$，利用诱导公式，有
-    \begin{align}
+    \begin{align}\label{eq-1-3-74}
         J_n(x)&=\frac{1}{\pi}\int_{0}^{\pi}\cos(x\sin\theta - n\theta)\,\dd\theta\nonumber\\
         &=\frac{1}{\pi}\int_{0}^{\pi}\cos(x\sin(\pi-\theta) - n(\pi-\theta))\,\dd\theta\nonumber\\
         &=\frac{(-1)^n}{\pi}\int_{0}^{\pi}\cos(x\sin\theta + n\theta)\,\dd\theta.
     \end{align}
-    因此，当$n$为偶数时，将上式与原式相加，利用和差化积公式，得到
+    因此，当$n$为偶数时，将上式与原式\eqref{eq-1-3-69}相加，利用和差化积公式，得到
     \begin{equation}
         J_n(x)=\frac{1}{2\pi}\int_{0}^{\pi}\sbr{\cos(x\sin\theta - n\theta)+\cos(x\sin\theta + n\theta)}\,\dd\theta=\frac{1}{\pi}\int_{0}^{\pi}\cos(x\sin\theta)\cos(n\theta)\,\dd\theta.
     \end{equation}
-    类似地，当$n$为奇数时，将上式与原式相减，得到
+    类似地，当$n$为奇数时，将反射后的积分式\eqref{eq-1-3-74}与原式\eqref{eq-1-3-69}相减，得到
     \begin{equation}
         J_n(x)=\frac{1}{2\pi}\int_{0}^{\pi}\sbr{\cos(x\sin\theta - n\theta)-\cos(x\sin\theta + n\theta)}\,\dd\theta=\frac{1}{\pi}\int_{0}^{\pi}\sin(x\sin\theta)\sin(n\theta)\,\dd\theta.
     \end{equation}
-    再由被积函数关于$\theta=\pi/2$对称性即得出最后两个公式。
+    再由被积函数关于$\theta=\pi/2$对称性即得出最后两个公式\eqref{eq-1-3-70}和\eqref{eq-1-3-71}。
 \end{proof}

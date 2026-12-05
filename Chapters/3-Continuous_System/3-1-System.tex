@@ -236,7 +236,7 @@
 
 函数与$\delta$的卷积还是它本身，这就好比信号在进入任何一个系统前，先经过了一个与$\delta$卷积的线性时不变系统，利用这一观点即可得到\textbf{叠加定理}(superposition theorem)\cite{brad_osgood_ee261}，由于它是泛函分析中对应定理的特殊形式，有时也将它称为\textbf{Schwartz核定理}。
 \begin{theorem}[叠加定理/Schwartz核定理]\label{thm:superposition}
-    \begin{equation}
+    \begin{equation}\label{eq-3-1-18}
         r(x)=\int_{-\infty}^{\infty}k(x,y)e(y)\,\dd y,
     \end{equation}
     其中$k(x,y)$是线性系统$H$的核函数。
@@ -268,8 +268,8 @@
 \begin{equation}
     k(x,y)=H_x\sbr{\delta(x-y)}=H\sbr{\tau_y\delta(x)}=\tau_y H\sbr{\delta(x)}=h(x-y).
 \end{equation}
-带入叠加定理，即得：
-\begin{equation}
+带入叠加定理中的积分式\eqref{eq-3-1-18}，即得：
+\begin{equation}\label{eq-3-1-23}
     r(x)=\int_{-\infty}^{\infty}h(x-y)e(y)\,\dd y=(h*e)(x).
 \end{equation}
 
@@ -283,12 +283,12 @@
     “系统$H$是线性时不变系统”等价于“响应是激励与单位脉冲响应$h$的卷积”，即$r(t)=(h*e)(t)$。
 \end{proposition}
 
-线性时不变系统的单位阶跃响应是单位脉冲响应的积分，可以利用此关系式进行单位脉冲响应或单位阶跃响应的求解，下一小节中将给出一个利用此方法的例子。
+线性时不变系统的单位阶跃响应是单位脉冲响应的积分，可以利用此关系式\eqref{eq-3-1-25}进行单位脉冲响应或单位阶跃响应的求解，下一小节中将给出一个利用此方法的例子。
 
 \begin{proposition}[单位阶跃响应]
     \label{prop:step_response}
     线性时不变系统的单位阶跃响应为
-    \begin{equation}
+    \begin{equation}\label{eq-3-1-25}
         g(t)=\int_{-\infty}^{t}h(y)\,\dd y,
     \end{equation}
     其中$h(t)$为系统的单位脉冲响应。
@@ -301,7 +301,7 @@
     \end{align}
 \end{proof}
 
-最后，我们来说明系统的一个重要特性：\textbf{因果性}，并利用$r(t)=(h*e)(t)$给出线性时不变系统的因果性条件。
+最后，我们来说明系统的一个重要特性：\textbf{因果性}，并利用$r(t)=(h*e)(t)$（见式\eqref{eq-3-1-23}）给出线性时不变系统的因果性条件。
 
 \begin{definition}[因果性]
     \label{def:causuality}
@@ -323,11 +323,11 @@
     \end{equation}
 \end{proposition}
 \begin{proof}
-    只要取$e_1(t)=e(t),\ e_2(t)=0$，就从\refeqn{causality}推出\refeqn{linear_causality}；反之，如果\refeqn{linear_causality}成立，则任意$e_1,e_2$满足
+    只要取$e_1(t)=e(t),\ e_2(t)=0$，就从式\eqref{eq:causality}推出式\eqref{eq:linear_causality}；反之，如果式\eqref{eq:linear_causality}成立，则任意$e_1,e_2$满足
     \begin{equation}
         e_1(t)=e_2(t)\ \mathrm{for}\ t<t_0,\quad\text{即}\quad e_1(t)-e_2(t)=0\ \mathrm{for}\ t<t_0,
     \end{equation}
-    根据\refeqn{linear_causality}，有
+    根据式\eqref{eq:linear_causality}，有
     \begin{equation}
         r_1(t)-r_2(t)=0\ \mathrm{for}\ t<t_0,\quad\text{即}\quad r_1(t)=r_2(t)\ \mathrm{for}\ t<t_0.
     \end{equation}
@@ -345,7 +345,7 @@
     其中$h$为单位脉冲响应。
 \end{proposition}
 \begin{proof}
-    只要取$t_0=0$，就从\refeqn{linear_causality}推出\refeqn{lti_causality_io}；用时不变性，\refeqn{lti_causality_io}可以推出\refeqn{linear_causality}。
+    只要取$t_0=0$，就从式\eqref{eq:linear_causality}推出式\eqref{eq:lti_causality_io}；用时不变性，式\eqref{eq:lti_causality_io}可以推出式\eqref{eq:linear_causality}。
 
     对于单位脉冲响应，
     \begin{equation}

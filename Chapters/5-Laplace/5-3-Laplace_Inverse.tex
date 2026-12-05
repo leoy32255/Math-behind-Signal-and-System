@@ -17,11 +17,11 @@
 
 我们将在下一节给出收敛横坐标的求法与直观。
 
-单边拉普拉斯变换的收敛域为右半平面，因此总能找到一条直线$\Re(s)=b$位于$\mathcal{L}f(s)$的收敛域内，$\mathcal{L}f(s)$在这条直线上的限制就是傅里叶变换。令$\tilde{f}(t)=f(t)\e^{-\sigma t}$，从而将傅里叶反演公式推广到单边拉普拉斯反演公式：
+单边拉普拉斯变换的收敛域为右半平面，因此总能找到一条直线$\Re(s)=b$位于$\mathcal{L}f(s)$的收敛域内，$\mathcal{L}f(s)$在这条直线上的限制就是傅里叶变换。令$\tilde{f}(t)=f(t)\e^{-\sigma t}$，从而将傅里叶反演公式\eqref{eq-A-2-52}推广到单边拉普拉斯反演公式：
 \begin{theorem}[单边拉普拉斯反演公式]
     \label{thm:laplace_inversion}
     设$f\in\mathcal{E}\cap PS[0,\infty)$，则
-    \begin{equation}
+    \begin{equation}\label{eq-5-3-3}
         f(t)=\frac{1}{2\pi\im}\lim_{r\to\infty}\int_{b-\im r}^{b+\im r}\mathcal{L}f(s)\e^{st}\,\dd s,
     \end{equation}
     其中$b\in\mathbb{R}$使得直线$\Re(s)=b$位于$\mathcal{L}f(s)$的收敛域内。
@@ -40,7 +40,7 @@
     \begin{equation}
         \frac{f(t-)+f(t+)}{2}=\frac{1}{2\pi\im}\lim_{r\to\infty}\int_{b-\im r}^{b+\im r}\mathcal{L}f(s)\e^{st}\,\dd s,
     \end{equation}
-    不过，我们仍不关心不连续点处的值，并且常常将其定义为左右极限的算术平均值，因此后文中将直接使用上面的结论。要求分段光滑是为了保证傅里叶反演公式成立（\cref{thm:fourier_inversion}）。读者也可参考其他版本的傅里叶反演公式来替换对$f$和$\mathcal{L}f$的要求，从而得到不同版本的单边拉普拉斯反演公式。
+    不过，我们仍不关心不连续点处的值，并且常常将其定义为左右极限的算术平均值，因此后文中将直接使用上面的结论。要求分段光滑是为了保证傅里叶反演公式\eqref{eq-A-2-52}成立（\cref{thm:fourier_inversion}）。读者也可参考其他版本的傅里叶反演公式来替换对$f$和$\mathcal{L}f$的要求，从而得到不同版本的单边拉普拉斯反演公式。
 \end{remark}
 \begin{remark}
     这里的积分
@@ -123,7 +123,7 @@
         f(t)\e^{-bt}&=\frac{1}{2\pi}\lim_{r\to\infty}\int_{-r}^{r}F(b+\im\omega)\e^{\im\omega t}\,\dd\omega\nonumber\\
         &=\mathcal{F}^{-1}[F(b+\im\omega)](t).
     \end{align}
-    我们已经证明过$f$连续和$F(b+\im\omega)\in L^1(\mathbb{R})$，因此可以使用傅里叶反演公式（\cref{thm:fourier_inversion_1}），得到
+    我们已经证明过$f$连续和$F(b+\im\omega)\in L^1(\mathbb{R})$，因此可以使用傅里叶反演公式\eqref{eq-A-2-41}（\cref{thm:fourier_inversion_1}），得到
     \begin{align}
         F(b+\im\omega)&=\mathcal{F}[f(t)\e^{-bt}](\omega)\nonumber\\
         &=\int_{-\infty}^{\infty}f(t)\e^{-bt}\e^{-\im\omega t}\,\dd t\nonumber\\
@@ -159,16 +159,16 @@
         &\quad+\frac{A_{k1}}{s-r_k}+\frac{A_{k2}}{(s-r_k)^2}+\cdots +\frac{A_{km_k}}{(s-r_k)^{m_k}}\nonumber\\
         &\quad+\frac{B_{11}s+C_{11}}{s^2+a_1 s+b_1}+\frac{B_{12}s+C_{12}}{(s^2+a_1 s+b_1)^2}+\cdots +\frac{B_{1n_1}s+C_{1n_1}}{(s^2+a_1 s+b_1)^{n_1}}\nonumber\\
         &\quad+\cdots\nonumber\\
-        &\quad+\frac{B_{l1}s+C_{l1}}{s^2+a_l s+b_l}+\frac{B_{l2}s+C_{l2}}{(s^2+a_l s+b_l)^2}+\cdots +\frac{B_{ln_l}s+C_{ln_l}}{(s^2+a_l s+b_l)^{n_l}}.
+        &\quad+\frac{B_{l1}s+C_{l1}}{s^2+a_l s+b_l}+\frac{B_{l2}s+C_{l2}}{(s^2+a_l s+b_l)^2}+\cdots +\frac{B_{ln_l}s+C_{ln_l}}{(s^2+a_l s+b_l)^{n_l}}.\label{eq-5-3-22}
     \end{align}
 \end{theorem}
-这个命题表明，分母多项式中，一次因式的若干次幂在分解式中对应其各幂次的线性组合，而二次因式在分解式中其分子为一次多项式。
+展开式表明，分母多项式中，一次因式的若干次幂在分解式中对应其各幂次的线性组合，而二次因式在分解式中其分子为一次多项式。
 
 下面介绍两种求解部分分式展开的系数的方法。
 
 \noindent \textbf{法一：待定系数法}
 
-按照以上命题给出的展开式形式设未知数，将展开式通分，然后与原式的分子比较系数，得到一个线性方程组，解出各未知数即可。
+按照以上命题给出的展开式\eqref{eq-5-3-22}设未知数，将展开式通分，然后与原式的分子比较系数，得到一个线性方程组，解出各未知数即可。
 \begin{example}
     设
     \begin{equation}
@@ -198,7 +198,7 @@
 
 \noindent \textbf{法二：取极限法}（又称为Heaviside掩盖法）
 
-按照以上命题给出的展开式形式设待求常数为未知数，
+按照以上命题给出的展开式\eqref{eq-5-3-22}设待求常数为未知数，
 \begin{itemize}
     \item 对于一次因式最高次幂$(s-r)^m$的系数，将等式两边同时乘以$(s-r)^m$，然后令$s= r$，即可解出最高次幂的系数；
     \item 对于一次因式次高次幂的系数，将等式两边同时乘以$(s-r)^{m-1}$，然后对$s$求导，再令$s= r$，即可解出次高次幂的系数；也可以先约去已经求出的最高次幂项，再乘以$(s-r)^{m-1}$并令$s= r$，依此类推；
@@ -298,7 +298,7 @@
     \begin{equation}
         \frac{u(t)}{2\pi\im}\lim_{r\to\infty}\oint_{\Gamma_r}F(s)\e^{st}\,\dd s.
     \end{equation}
-    $F(s)$有两个简单极点$-1,-2$。根据留数定理，有
+    $F(s)$有两个简单极点$-1,-2$。根据留数定理中的式\eqref{eq-5-1-39}及简单极点的留数公式\eqref{eq-5-1-44}，有
     \begin{align}
         f(t)&=u(t)\paren{\Res\sbr{\frac{2s+5}{(s+1)(s+2)}\e^{st},-1}+\Res\sbr{\frac{2s+5}{(s+1)(s+2)}\e^{st},-2}}\nonumber\\
         &=u(t)\paren{\lim_{s\to -1}\frac{2s+5}{(s+2)}\e^{st}+\lim_{s\to -2}\frac{2s+5}{(s+1)}\e^{st}}\nonumber\\
@@ -403,7 +403,7 @@
 
 \subsection{双边拉普拉斯逆变换}\label{sub:bi_laplace_inv}
 
-在\cref{def:bi_laplace}中已经看到，双边拉普拉斯变换的收敛域应为带状区域\footnote{其严格定义见\cref{def:bi_convergence_abscissa}。}，因此可以使用与\cref{thm:laplace_inversion}相同的处理方法：只要直线$\Re(s)=b$位于$\mathcal{L}f(s)$的收敛域内，双边拉普拉斯逆变换就可化归为傅里叶逆变换：
+在\cref{def:bi_laplace}中已经看到，双边拉普拉斯变换的收敛域应为带状区域\footnote{其严格定义见\cref{def:bi_convergence_abscissa}。}，因此可以仿照\cref{thm:laplace_inversion}中反演公式\eqref{eq-5-3-3}的推导：只要直线$\Re(s)=b$位于$\mathcal{L}f(s)$的收敛域内，双边拉普拉斯逆变换就可化归为傅里叶逆变换：
 \begin{theorem}[双边拉普拉斯逆变换]\label{thm:bi_laplace_inv}
     设$f\in PS(\mathbb{R})$，则
     \begin{equation}

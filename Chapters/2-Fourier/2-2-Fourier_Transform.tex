@@ -14,7 +14,7 @@
 
 \begin{definition}[傅里叶变换]
     设$f\in L^1(\mathbb{R})$，其傅里叶变换定义为
-    \begin{lralign}
+    \begin{lralign}[eq-2-2-2]
         \mathcal{F}f(\xi)=\int_{-\infty}^{\infty}f(t)\e^{-2\pi \im\xi t}\,\dd t
     \switch
         \mathcal{F}f(\omega)=\int_{-\infty}^{\infty}f(t)\e^{-\im\omega t}\,\dd t.
@@ -57,7 +57,7 @@
 并且从形式上得到了\textbf{傅里叶反演公式}(the Fourier Inversion Theorem)：
 \begin{claim}[傅里叶反演公式]
     \label{claim:fourier_inversion}
-    \begin{equation}
+    \begin{equation}\label{eq-2-2-7}
         f=\mathcal{F}\mathcal{F}^{-1}f=\mathcal{F}^{-1}\mathcal{F}f.
     \end{equation}
 \end{claim}
@@ -65,7 +65,7 @@
     一般的傅里叶反演公式将在\refsub{fourier_inversion}中给出，而不会导致循环论证。类似傅里叶级数，我们实际上也应该要求$f\in PC$，傅里叶逆变换收敛到左右极限的平均值，但更多时候我们不关心不连续点的值。
 \end{remark}
 
-对于性质较好的函数$f(t)$，设其频域函数为$F$，则傅里叶反演公式告诉我们：
+对于性质较好的函数$f(t)$，设其频域函数为$F$，则傅里叶反演公式\eqref{eq-2-2-7}告诉我们：
 \begin{lralign}
     f(t)=\int_{-\infty}^{\infty}F(\xi)\e^{2\pi \im\xi t}\,\dd\xi
 \switch
@@ -125,7 +125,7 @@
 \begin{theorem}[对偶性]
     \label{thm:FT_dual}
     记$f$的反转函数(the reversed signal)为$f^-$，即$f^-(t)=f(-t)$，则
-    \begin{lralign}
+    \begin{lralign}[eq-2-2-13]
         (\mathcal{F}f)^-=\mathcal{F}[f^-]=\mathcal{F}^{-1}f
     \switch
         (\mathcal{F}f)^-=\mathcal{F}[f^-]=2\pi\mathcal{F}^{-1}f,
@@ -137,13 +137,13 @@
         \mathcal{F}\mathcal{F}f=2\pi f^-,
     \end{lralign}
     进一步，如果$f$是实函数，则有
-    \begin{lralign}
+    \begin{lralign}[eq-2-2-15]
         \mathcal{F}f^-=\overline{\mathcal{F}f}
     \switch
         \mathcal{F}f^-=\overline{\mathcal{F}f}.
     \end{lralign}
 \end{theorem}
-时域反转，频域也反转，因此我们可以不区分$(\mathcal{F}f)^-=\mathcal{F}[f^-]$，将它们全部写作$\mathcal{F}f^-$。
+时域反转，频域也反转，因此我们可以不区分$(\mathcal{F}f)^-=\mathcal{F}[f^-]$（见式\eqref{eq-2-2-13}），将它们全部写作$\mathcal{F}f^-$。
 \begin{proof}
     \begin{lralign}
         (\mathcal{F}f)^-(\xi)&=\int_{-\infty}^{\infty}f(t)\e^{2\pi \im \xi t}\,\dd t\\
@@ -235,7 +235,7 @@
 
 \begin{theorem}[伸缩定理]
     \label{thm:FT_stretch}
-    \begin{lralign}
+    \begin{lralign}[eq-2-2-24]
         \mathcal{F}[f(at)](\xi)=\frac{1}{|a|}\mathcal{F}f\paren{\frac{\xi}{a}}
     \switch
         \mathcal{F}[f(at)](\omega)=\frac{1}{|a|}\mathcal{F}f\paren{\frac{\omega}{a}}.
@@ -254,7 +254,7 @@
     注意变量代换时，如果$a<0$，积分上下限也会改变，这正是绝对值的来源，对此有疑惑的读者可以自行分情况验算。频域的伸缩定理仅仅是时域伸缩定理的直接推论。
 \end{proof}
 
-函数反转可看作$a=-1$的特例。可以认为两种频率下的傅里叶变换是通过伸缩得到的，即
+函数反转可看作伸缩公式\eqref{eq-2-2-24}取$a=-1$的特例。可以认为两种频率下的傅里叶变换是通过伸缩得到的，即
 \begin{equation}
     2\pi\xi=\omega,\quad \textcolor{freqcolor}{\mathcal{F}}(2\pi\xi)=\textcolor{angcolor}{\mathcal{F}}(\omega).
 \end{equation}
@@ -264,13 +264,13 @@ $a>1$，时域收缩，频域舒张、变矮；$0<a<1$，时域舒张，频域�
 \begin{theorem}[微分性质]
     \label{thm:FT_derivative}
     若$f$可导，且$f'\in L^1(\mathbb{R})$，则有
-    \begin{lralign}
+    \begin{lralign}[eq-2-2-27]
         \mathcal{F}[f'](\xi)=2\pi \im\xi\mathcal{F}f(\xi)
     \switch
         \mathcal{F}[f'](\omega)=\im\omega\mathcal{F}f(\omega).
     \end{lralign}
     若$\mathcal{F}f$可导，且$tf(t)\in L^1(\mathbb{R})$，则有
-    \begin{lralign}
+    \begin{lralign}[eq-2-2-28]
         \mathcal{F}[2\pi \im tf](\xi)=-(\mathcal{F}f)'(\xi)
     \switch
         \mathcal{F}[\im tf(t)](\omega)=-(\mathcal{F}f)'(\omega).
@@ -316,7 +316,7 @@ $\evalat{\e^{-2\pi \im\xi t}f(t)}{-\infty}{\infty},\ \evalat{\e^{-\im\omega t}f(
 \begin{theorem}[Parseval恒等式/Plancherel定理]
     \label{thm:plancherel}
     设$f,g\in L^1(\mathbb{R})\cap L^2(\mathbb{R})$，则
-    \begin{lralign}
+    \begin{lralign}[eq-2-2-32]
         \int_{-\infty}^{\infty}f(t)\overline{g(t)}\,\dd t=\int_{-\infty}^{\infty}\mathcal{F}f(\xi)\overline{\mathcal{F}g(\xi)}\,\dd\xi
     \switch
         \int_{-\infty}^{\infty}f(t)\overline{g(t)}\,\dd t=\frac{1}{2\pi}\int_{-\infty}^{\infty}\mathcal{F}f(\omega)\overline{\mathcal{F}g(\omega)}\,\dd\omega.
@@ -341,7 +341,7 @@ $\evalat{\e^{-2\pi \im\xi t}f(t)}{-\infty}{\infty},\ \evalat{\e^{-\im\omega t}f(
     注意我们并不要求$g$是实函数，$\overline{\mathcal{F}g}$不一定等于$\mathcal{F}^{-1}g$。
 \end{proof}
 
-该定理说明傅里叶变换是$L^1(\mathbb{R})\cap L^2(\mathbb{R})$上\textbf{保持$L^2(\mathbb{R})$内积的变换}：
+该定理中的等式\eqref{eq-2-2-32}说明傅里叶变换是$L^1(\mathbb{R})\cap L^2(\mathbb{R})$上\textbf{保持$L^2(\mathbb{R})$内积的变换}：
 \begin{lralign}
     (f,g)=(\mathcal{F}f,\mathcal{F}g)
 \switch
@@ -370,7 +370,7 @@ $\evalat{\e^{-2\pi \im\xi t}f(t)}{-\infty}{\infty},\ \evalat{\e^{-\im\omega t}f(
         &=ET\Sa\paren{\frac{T\omega}{2}},
     \end{lralign}
     即
-    \begin{lralign}
+    \begin{lralign}[eq-2-2-36]
         \mathcal{F}\chi_{[-T/2,T/2]}(\xi)&=T\sinc(T\xi)
     \switch
         \mathcal{F}\chi_{[-T/2,T/2]}(\omega)&=T\Sa\paren{\frac{T\omega}{2}}.
@@ -378,35 +378,35 @@ $\evalat{\e^{-2\pi \im\xi t}f(t)}{-\infty}{\infty},\ \evalat{\e^{-\im\omega t}f(
 \end{example}
 将矩形函数周期化，傅里叶系数与矩形函数的傅里叶变换在一列等间距的点上取值成正比，这一关系的解释将在\refsub{poisson_summation}中给出。
 
-由傅里叶反演公式得到：
+对式\eqref{eq-2-2-36}应用傅里叶反演公式\eqref{eq-2-2-7}得到：
 \begin{corollary}[采样函数的傅里叶变换]
-    \begin{lralign}
+    \begin{lralign}[eq-2-2-37]
         \mathcal{F}\sbr{\sinc(Tt)}(\xi)&=\frac{1}{T}\chi_{[-T/2,T/2]}\paren{\frac{\xi}{T}}
     \switch
         \mathcal{F}\sbr{\Sa(Tt)}(\omega)&=\frac{\pi}{T}\chi_{[-T,T]}(\omega).
     \end{lralign}
 \end{corollary}
 
-基于以上结果，可以证明\cref{thm:dirichlet_int}：
+基于采样函数的傅里叶变换公式，可以证明\cref{thm:dirichlet_int}：
 \begin{corollary}[Dirichlet积分]
     \begin{equation}
         \int_{-\infty}^{\infty}\frac{\sin t}{t}\,\dd t=\pi.
     \end{equation}
 \end{corollary}
 \begin{proof}
-    令$T=1$，则
+    在式\eqref{eq-2-2-37}中令$T=1$，则
     \begin{lralign}
         \mathcal{F}\sbr{\sinc(t)}(\xi)&=\chi_{[-1/2,1/2]}(\xi)
     \switch
         \mathcal{F}\sbr{\Sa(t)}(\omega)&=\pi\chi_{[-1,1]}(\omega).
     \end{lralign}
-    取$\xi=0$或$\omega=0$，根据傅里叶变换的定义，得到采样函数直流分量的大小：
+    取$\xi=0$或$\omega=0$，根据傅里叶变换的定义\eqref{eq-2-2-2}，得到采样函数直流分量的大小：
     \begin{lralign}
         \int_{-\infty}^{\infty}\sinc(t)\,\dd t&=1
     \switch
         \int_{-\infty}^{\infty}\Sa(t)\,\dd t&=\pi.
     \end{lralign}
-    以上两个结果都与Dirichlet积分等价。
+    以上两个结果都与Dirichlet积分\eqref{eq-1-3-24}等价。
 \end{proof}
 \begin{example}[Dirac函数]
     Dirac $\delta$函数（\cref{def:delta}）实际上应该作为一个分布来理解，见\refsub{general_distributions}，不过我们可以从形式上求出它的傅里叶变换。
@@ -418,7 +418,7 @@ $\evalat{\e^{-2\pi \im\xi t}f(t)}{-\infty}{\infty},\ \evalat{\e^{-\im\omega t}f(
         &=\int_{-\infty}^{\infty}\delta(t)\,\dd t=1.
     \end{lralign}
 \end{example}
-根据傅里叶变换的对偶性，我们当然希望恒为1的函数的傅里叶变换是$\delta$或$2\pi\delta$（取决于是用频率做变换还是用角频率做变换），然而，1在无限区间上必定是不可积的，在常规意义下它不能够做傅里叶变换。这个问题将在\refsub{operation_of_distribution}中讨论，那时就可以对相当大范围内的函数做傅里叶变换，还将在\refsub{fourier_of_dirac_comb}中看到周期函数的傅里叶变换与傅里叶级数的深刻关系。现在我们暂且承认公式：
+根据傅里叶变换的对偶关系\eqref{eq-2-2-13}，我们当然希望恒为1的函数的傅里叶变换是$\delta$或$2\pi\delta$（取决于是用频率做变换还是用角频率做变换），然而，1在无限区间上必定是不可积的，在常规意义下它不能够做傅里叶变换。这个问题将在\refsub{operation_of_distribution}中讨论，那时就可以对相当大范围内的函数做傅里叶变换，还将在\refsub{fourier_of_dirac_comb}中看到周期函数的傅里叶变换与傅里叶级数的深刻关系。现在我们暂且承认公式：
 \begin{claim}
     用$\mathds{1}$表示恒为1的函数。
     \begin{lralign}
@@ -474,7 +474,7 @@ $\evalat{\e^{-2\pi \im\xi t}f(t)}{-\infty}{\infty},\ \evalat{\e^{-\im\omega t}f(
 
 作为一个正则分布，可以认为$1/\pi\im\xi$在$\xi=0$处取值为0，这一方面是因为$\sgn(t)$是奇函数，没有直流分量，另一方面是因为傅里叶变换在收敛到分段连续函数时总是收敛到左右极限的平均值。
 
-由傅里叶反演公式可得：%\begin{lralign}
+由傅里叶反演公式\eqref{eq-2-2-7}可得：%\begin{lralign}
 %    \mathcal{F} \mathcal{F} \mathrm{sgn}&=2\pi \mathrm{sgn}^-=-2\pi \mathrm{sgn}\\
 %    &=\mathcal{F} \left[\frac{1}{\pi \mathrm{i}\xi}\right]
 %\switch
@@ -483,7 +483,7 @@ $\evalat{\e^{-2\pi \im\xi t}f(t)}{-\infty}{\infty},\ \evalat{\e^{-\im\omega t}f(
 %\end{lralign}
 %由此可得
 \begin{corollary}\label{cor:1/t}
-    \begin{lralign}
+    \begin{lralign}[eq-2-2-49]
         \mathcal{F}\sbr{\frac{1}{t}}(\xi)=-\pi \im \sgn(\xi)
     \switch
         \mathcal{F}\sbr{\frac{1}{t}}(\omega)=-\pi \im \sgn(\omega).

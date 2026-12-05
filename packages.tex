@@ -6,7 +6,9 @@
 \usepackage{fix-cm}
 % ctex's Windows fontset maps SimSun bold text to SimHei, but does not
 % declare the combined bold-italic shape.  Make that fallback explicit.
-\DeclareFontShape{TU}{SimSun(0)}{b}{it}{<->ssub * SimSun(0)/b/n}{}
+\ifcsname TU+SimSun(0)\endcsname
+    \DeclareFontShape{TU}{SimSun(0)}{b}{it}{<->ssub * SimSun(0)/b/n}{}
+\fi
 \usepackage{array}
 \usepackage{booktabs}
 \usepackage{float}

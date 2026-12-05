@@ -10,22 +10,22 @@
 \end{definition}
 
 对于带限函数，有以下恒等式：
-\begin{equation}
+\begin{equation}\label{eq-4-2-1}
     \mathcal{F}f=\chi_{[-\nu_m,\nu_m]}\mathcal{F}f.
 \end{equation}
-取傅里叶逆变换可得
+对上式取傅里叶逆变换可得
 \begin{theorem}[采样函数的“卷积幺元”作用]
     设带限函数$f(t)$满足
     \begin{equation}
         \supp(\mathcal{F}f)\subset [-\nu_m,\nu_m],
     \end{equation}
     则采样函数能够起到类似$\delta$的卷积幺元的作用：
-    \begin{equation}
+    \begin{equation}\label{eq-4-2-3}
         f(t)=2\nu_m\sinc(2\nu_m t)*f(t).
     \end{equation}
 \end{theorem}
 \begin{proof}
-    由恒等式$\mathcal{F}f=\chi_{[-\nu_m,\nu_m]}\mathcal{F}f$，对两边同时取傅里叶逆变换，得到
+    由恒等式\eqref{eq-4-2-1}，对两边同时取傅里叶逆变换，得到
     \begin{align}
         f(t)&=\mathcal{F}^{-1}\sbr{\chi_{[-\nu_m,\nu_m]}\mathcal{F}f}(t)\nonumber\\
         &=\paren{\mathcal{F}^{-1}\chi_{[-\nu_m,\nu_m]}}*\paren{\mathcal{F}^{-1}\mathcal{F}f}(t)\nonumber\\
@@ -44,7 +44,7 @@
 Shannon采样定理基于以下事实：
 \begin{theorem}[采样定理]
     设带限函数$f$的频谱支于$[-\nu_m,\nu_m]$，则有
-    \begin{equation}
+    \begin{equation}\label{eq-4-2-5}
         \mathcal{F}f(x)=\chi_{[-\nu_m,\nu_m]}(\mathcal{F}f*\shah_{1/T})(x),
     \end{equation}
     其中$f_s=1/T\geq 2\nu_m$为采样频率，$T$为采样间隔，临界的采样频率$f_N=2\nu_m$被称为\textbf{Nyquist频率}。
@@ -52,7 +52,7 @@ Shannon采样定理基于以下事实：
 
 采样频率、采样间隔的名称及关系，来自于\refsub{fourier_of_dirac_comb}中提出的关键观点：\textbf{在时域以$f_s=1/T$进行采样，在频域上表现为以$1/T$为周期进行周期化}。这一事实实质上就是将频谱先周期化再截取低频成分。
 
-对其做傅里叶反变换，有
+对式\eqref{eq-4-2-5}做傅里叶反变换，有
 \begin{align}
     f(t)&=\mathcal{F}^{-1}\sbr{\chi_{[-\nu_m,\nu_m]}(\mathcal{F}f*\shah_{1/T})}(t)\nonumber\\
     &=2\nu_m\sinc(2\nu_m t)*\mathcal{F}^{-1}\sbr{\mathcal{F}f*\shah_{1/T}}\nonumber\\
@@ -60,14 +60,14 @@ Shannon采样定理基于以下事实：
     &=2\nu_m T\sinc(2\nu_m t)*\paren{\sum_{k=-\infty}^{\infty}f(kT)\delta_{kT}}(t)\nonumber\\
     &=2\nu_m T\sum_{k=-\infty}^{\infty}f(kT)\sinc\paren{2\nu_m (t-kT)}.
 \end{align}
-如果令采样频率$f_s$等于Nyquist频率$f_N=2\nu_m$，就得到\textbf{Shannon采样定理}：
+如果在上式中令采样频率$f_s$等于Nyquist频率$f_N=2\nu_m$，就得到\textbf{Shannon采样定理}：
 \begin{theorem}[Shannon采样定理]
     设带限函数$f$的频谱支于$[-\nu_m,\nu_m]$，$\forall \displaystyle\frac{1}{T}\geq f_N=2\nu_m$，有
-    \begin{equation}
+    \begin{equation}\label{eq-4-2-7}
         f(t)=2\nu_m T\sum_{k=-\infty}^{\infty}f(kT)\sinc\paren{2\nu_m (t-kT)}\xlongequal{f_s=2\nu_m} \sum_{k=-\infty}^{\infty}f(kT)\sinc\paren{f_s(t-kT)}.
     \end{equation}
 \end{theorem}
-当$T$表示采样周期时，$1/T=f_s$为采样频率，于是这一定理表明：\textbf{对于采样率足够的理想采样，可以由采样函数恢复出原函数}。这种插值方式与上一节中讨论的Lagrange插值有一定的相似之处。采样函数$\sinc$在非零整数点处的值为$0$，在$0$处的值为$1$，于是可以直接利用每个数据点处的值限定所还原出信号在这一点的值，换言之，在以下这种公式所代表的插值方式下，数据点处的值是不会产生偏移的，$\Sa$函数同理。不同的是，Lagrange插值法在数据点以外的位置往往会有误差，而以上插值方法在没有产生混叠现象时是精确的。
+当$T$表示采样周期时，$1/T=f_s$为采样频率，于是这一定理表明：\textbf{对于采样率足够的理想采样，可以由采样函数恢复出原函数}。这种插值方式与上一节中讨论的Lagrange插值有一定的相似之处。采样函数$\sinc$在非零整数点处的值为$0$，在$0$处的值为$1$，于是可以直接利用每个数据点处的值限定所还原出信号在这一点的值，换言之，在公式\eqref{eq-4-2-7}所代表的插值方式下，数据点处的值是不会产生偏移的，$\Sa$函数同理。不同的是，Lagrange插值法在数据点以外的位置往往会有误差，而以上插值方法在没有产生混叠现象时是精确的。
 
 必须指出，工程上很少使用Shannon采样定理还原信号，它仅仅指出采样不丢失模拟信号信息的最低要求。在\refsub{finite_sampling}的\cref{exmp:finite_sum}中，我们将看到物理可实现的有限项模拟信号求和
 \begin{equation}
@@ -94,7 +94,7 @@ Shannon采样定理基于以下事实：
     \caption{混叠的频域分析}
 \end{figure}
 
-在建立采样定理时我们曾要求$\supp(\mathcal{F}f)\subset[-\nu_m,\nu_m]$。如果频谱在周期化时重叠，那么用先前得到的公式
+在建立采样定理时我们曾要求$\supp(\mathcal{F}f)\subset[-\nu_m,\nu_m]$。如果频谱在周期化时重叠，那么用先前得到的公式\eqref{eq-4-2-7}在临界采样率下的形式
 \begin{equation}
     f(t)=\sum_{k=-\infty}^{\infty}f(kT)\sinc\paren{\frac{1}{T}(t-kT)}
 \end{equation}
@@ -110,7 +110,7 @@ Shannon采样定理基于以下事实：
         \sinc(f_s t)*\shah_T=\frac{1}{T f_s}\frac{\sin\paren{(2N+1)\pi t/T}}{\sin(\pi t/T)}=\frac{2N+1}{T f_s}\frac{\sinc\paren{(2N+1)t/T}}{\sinc(t/T)},
     \end{equation}
     特别地，$T f_s=2N+1$时，有
-    \begin{equation}
+    \begin{equation}\label{eq-4-2-12}
         \sinc(f_s t)*\shah_T=\frac{\sinc(f_s t)}{\sinc(t/T)}.
     \end{equation}
 \end{lemma}
@@ -129,7 +129,7 @@ Shannon采样定理基于以下事实：
         &=\frac{1}{T f_s}\frac{\sin\paren{(2N+1)\pi t/T}}{\sin(\pi t/T)}\nonumber\\
         &=\frac{2N+1}{T f_s}\frac{\sinc\paren{(2N+1)t/T}}{\sinc(t/T)}.
     \end{align}
-    第二行到第三行其实就是Dirichlet核的相关公式，见\refsub{dirichlet_kernel}，可以通过等比数列求和公式得到：
+    第二行到第三行其实就是Dirichlet核的相关公式，见\refsub{dirichlet_kernel}的式\eqref{eq-A-1-1}与\eqref{eq-A-1-3}，可以通过等比数列求和公式得到：
     \begin{align}
         \sum_{k=-N}^{N}\e^{2\pi\im kt/T}&=\e^{-2\pi\im Nt/T}\frac{1-\e^{2\pi\im(2N+1)t/T}}{1-\e^{2\pi\im t/T}}\nonumber\\
         &=\frac{\e^{-\pi\im(2N+1)t/T}-\e^{\pi\im(2N+1)t/T}}{\e^{-\pi\im t/T}-\e^{\pi\im t/T}}\nonumber\\
@@ -147,14 +147,14 @@ Shannon采样定理基于以下事实：
 \end{example}
 \begin{proposition}[有限采样公式]
     设$f(t)$周期为$T$，且带限于$[-\nu_m,\nu_m]$，取$f_s$满足
-    \begin{equation}
+    \begin{equation}\label{eq-4-2-16}
         f_s=1/T_s=\frac{2N+1}{T}\geq 2\nu_m,
     \end{equation}
     则$f(t)$可以用一个周期内的有限个采样点$t_k=kT_s,\ k\in\{0,1,\cdots,2N\}$还原：
     \begin{equation}
         f(t)=\sum_{k=0}^{2N}f(t_k)\frac{\sinc\paren{f_s(t-t_k)}}{\sinc\paren{\frac{1}{T}(t-t_k)}},
     \end{equation}
-    其中，$2N+1$为采样点数，可由上面对$f_s$提出的要求算得：
+    其中，$2N+1$为采样点数，可由式\eqref{eq-4-2-16}对$f_s$提出的要求算得：
     \begin{equation}
         N\geq T\nu_m-\frac{1}{2}.
     \end{equation}
@@ -174,7 +174,7 @@ Shannon采样定理基于以下事实：
         \caption{有限采样公式示意图}
     \end{figure}
 
-    用$\shah_{T_s}$进行采样，在频域上相当于以$f_s$为周期进行周期化，由Shannon采样定理，有
+    用$\shah_{T_s}$进行采样，在频域上相当于以$f_s$为周期进行周期化，由Shannon采样定理中的公式\eqref{eq-4-2-7}，有
     \begin{equation}
         f(t)=\sum_{k=-\infty}^{\infty}f(t_k)\sinc\paren{f_s(t-t_k)},
     \end{equation}
@@ -187,7 +187,7 @@ Shannon采样定理基于以下事实：
         &\qquad +f(t_{2N})\sinc\paren{f_s (t-2N T_s)}*\shah_T\nonumber\\
         &=\sum_{m=0}^{2N}f(t_m)\sbr{\sinc\paren{f_s (t-m T_s)}*\shah_T}.
     \end{align}
-    再使用本小节前面的引理即证。
+    再使用本小节前面的引理中的式\eqref{eq-4-2-12}即证。
 \end{proof}
 
 这表明，\textbf{只要信号是带限的，在有限次采样下，一定可以在局部上无失真地还原信号}，且所得信号周期（也即\textbf{局部还原的长度}）至多为$T_{\max}=(2N+1)/2\nu_m$，采样点数越多、带宽越小，还原出的信号就越长。从另一个角度理解，这表明\textbf{带限周期信号仅仅具有$2N+1=2T\nu_m$个自由度}。

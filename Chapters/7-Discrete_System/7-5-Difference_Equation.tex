@@ -18,7 +18,7 @@
 不难看出，类似于\refsub{compare_to_high_order}中微分方程组与微分方程的关系，\textbf{差分方程组也能与同阶的（多个）差分方程相互转化}。考虑前向差分方程组，是因为方程组不涉及因果性的问题，而前向差分方程组是更简单、常见的。
 
 任给正整数$k$，可以通过迭代法求出
-\begin{align}
+\begin{align}\label{eq-7-5-2}
     \mathbf{y}[k]&=A[k-1]\mathbf{y}[k-1]+\mathbf{f}[k-1] \nonumber \\
     &=A[k-1]\paren{A[k-2]\mathbf{y}[k-2]+\mathbf{f}[k-2]}+\mathbf{f}[k-1] \nonumber \\
     &=A[k-1]A[k-2]\mathbf{y}[k-2]+A[k-1]\mathbf{f}[k-2]+\mathbf{f}[k-1] \nonumber \\
@@ -26,7 +26,7 @@
     &=A[k-1]A[k-2]\cdots A[0]\mathbf{y}[0]+\sum_{i=0}^{k-1}A[k-1]A[k-2]\cdots A[i+1]\mathbf{f}[i].
 \end{align}
 因此，给定初始值$\mathbf{y}[0]$，就可以\textbf{唯一确定}任意时刻的$\mathbf{y}[k]$。特别地，如果$A[n]$为常数矩阵，则
-\begin{equation}
+\begin{equation}\label{eq-7-5-3}
     \mathbf{y}[k]=A^k\mathbf{y}[0]+\sum_{i=0}^{k-1}A^{k-1-i}\mathbf{f}[i].
 \end{equation}
 
@@ -53,9 +53,9 @@
 
 由于高阶线性差分方程总能转化为同阶的线性差分方程组，因此高阶线性差分方程的解空间也是一个维数为$N$的线性空间，这就解释了为什么上一节中我们总是给出$N$个初始值来唯一确定一个高阶线性差分方程的解。
 
-前面说明解的存在性与唯一性时，已经给出了通解的表达式，只是在$A[n]$不为常数值矩阵时，没有什么比较好的办法能够简化解的计算，除非$A[n]$具有某些特殊的结构，例如对角矩阵、上三角矩阵等，但这个问题在常系数线性差分方程组中是易于解决的。
+前面说明解的存在性与唯一性时，已经给出了通解的表达式\eqref{eq-7-5-2}，只是在$A[n]$不为常数值矩阵时，没有什么比较好的办法能够简化解的计算，除非$A[n]$具有某些特殊的结构，例如对角矩阵、上三角矩阵等，但这个问题在常系数线性差分方程组中是易于解决的。
 
-对于常系数线性差分方程组，我们也已经给出了通解的表达式：
+对于常系数线性差分方程组，我们也已经给出了通解的表达式\eqref{eq-7-5-3}：
 \begin{equation}
     \mathbf{y}[k]=A^k\mathbf{y}[0]+\sum_{i=0}^{k-1}A^{k-1-i}\mathbf{f}[i].
 \end{equation}
@@ -169,29 +169,29 @@ Cayley-Hamilton定理（见\refsub{eigenvector}）的内容是，设矩阵$A$的
 \begin{equation}
     \mathbf{y}_{\zs}[n]=(\phi[n-1]u[n-1])*\mathbf{f}[n]=\sum_{i=0}^{n-1}\phi[n-1-i]\mathbf{f}[i]=\sum_{i=0}^{n-1}A^{n-1-i}\mathbf{f}[i].
 \end{equation}
-求和范围的改变是因为我们认为激励$\mathbf{f}[n]$是在$n=0$时刻施加于系统的。这与上一小节中用迭代法得到的通解公式一致。
+求和范围的改变是因为我们认为激励$\mathbf{f}[n]$是在$n=0$时刻施加于系统的。这与上一小节中用迭代法得到的通解公式\eqref{eq-7-5-3}一致。
 
 零输入响应是方程的齐次解。由于解矩阵的列向量是差分方程的解，零输入响应可以表示为解矩阵的列向量的线性组合：
 \begin{equation}
     \mathbf{y}_{\zi}[n]=\phi[n]\mathbf{c},\quad \mathbf{c}\in\mathbb{R}^N.\label{eq:diff_sys_zi}
 \end{equation}
 
-代入初始值$\mathbf{y}[0]=\mathbf{y}_0$，可以求出$\mathbf{c}$的表达式：
+将初始值$\mathbf{y}[0]=\mathbf{y}_0$代入上式，可以求出$\mathbf{c}$的表达式：
 \begin{equation}
     \mathbf{y}_0=\phi[0]\mathbf{c}\implies\mathbf{c}=\phi^{-1}[0]\mathbf{y}_0=\mathbf{y}_0.
 \end{equation}
-尽管$\phi[n]$不一定可逆，但在$n=0$时，$\phi[0]=I$。代入\refeqn{diff_sys_zi}，就得到零输入响应的表达式：
+尽管$\phi[n]$不一定可逆，但在$n=0$时，$\phi[0]=I$。代入式\eqref{eq:diff_sys_zi}，就得到零输入响应的表达式：
 \begin{equation}
     \mathbf{y}_{\zi}[n]=\phi[n]\mathbf{c}=\phi[n]\mathbf{y}_0.
 \end{equation}
-最终，我们得到了常系数线性差分方程组的通解公式，它与\cref{cor:differential_equation_system}非常相似，并且与上一小节中通过迭代法得到的通解公式一致：
+最终，我们得到了常系数线性差分方程组的通解公式，它与\cref{cor:differential_equation_system}给出的初值解公式\eqref{eq-3-3-67}非常相似，并且与上一小节中通过迭代法得到的通解公式\eqref{eq-7-5-3}一致：
 \begin{theorem}
     设$\phi[n]$为带有初始值的方程组
     \begin{equation}
         \mathbf{y}[n+1]=A\mathbf{y}[n]+\mathbf{f}[n],\quad \mathbf{y}_0=\mathbf{y}[0]
     \end{equation}
     的解矩阵，则方程组的通解为
-    \begin{align}
+    \begin{align}\label{eq-7-5-22}
         \mathbf{y}[n]&=\phi[n]\mathbf{y}_0+\sum_{i=0}^{n-1}\phi[n-1-i]\mathbf{f}[i] \nonumber \\
         &=A^n\mathbf{y}_0+\sum_{i=0}^{n-1}A^{n-1-i}\mathbf{f}[i].
     \end{align}
@@ -232,7 +232,7 @@ Cayley-Hamilton定理（见\refsub{eigenvector}）的内容是，设矩阵$A$的
 \begin{equation}
     \Phi(z)=(zI-A)^{-1}=z^{-1}(I-z^{-1}A)^{-1}=z^{-1}\sum_{i=0}^{\infty}A^i z^{-i}=z^{-1}\mathcal{Z}\{\phi[n]u[n]\}.
 \end{equation}
-因此$z\Phi(z)$就是解矩阵$\phi[n]$的单边z变换（注意，这与微分方程组不同）。代入\refeqn{diff_sys_z_sol}，得到
+因此$z\Phi(z)$就是解矩阵$\phi[n]$的单边z变换（注意，这与微分方程组不同）。代入式\eqref{eq:diff_sys_z_sol}，得到
 \begin{align}
     \mathbf{y}[n]&=\mathcal{Z}^{-1}\braces{\Phi(z)(\mathbf{F}(z)+z\mathbf{y}_0)} \nonumber \\
     &=\mathcal{Z}^{-1}\braces{\Phi(z)\mathbf{F}(z)}+\mathcal{Z}^{-1}\braces{z\Phi(z)\mathbf{y}_0} \nonumber \\
@@ -245,8 +245,8 @@ Cayley-Hamilton定理（见\refsub{eigenvector}）的内容是，设矩阵$A$的
     &=\sum_{i=0}^{n-1}A^{n-1-i}\mathbf{f}[i].
 \end{align}
 
-综上，我们得到了常系数线性差分方程组的通解公式，它与之前推导的公式相一致：
-\begin{equation}
+综上，我们得到了常系数线性差分方程组的通解公式，它与上一小节推导的公式\eqref{eq-7-5-22}相一致：
+\begin{equation}\label{eq-7-5-31}
     \mathbf{y}[n]=\phi[n]\mathbf{y}_0+\sum_{i=0}^{n-1}\phi[n-1-i]\mathbf{f}[i]=A^n\mathbf{y}_0+\sum_{i=0}^{n-1}A^{n-1-i}\mathbf{f}[i].
 \end{equation}
 
@@ -382,8 +382,8 @@ Cayley-Hamilton定理（见\refsub{eigenvector}）的内容是，设矩阵$A$的
 \end{equation}
 其中矩阵$A$、$B$、$C$、$D$为常数矩阵，分别称它们为系统的\textbf{状态矩阵}(state matrix)、\textbf{输入矩阵}(input matrix)、\textbf{输出矩阵}(output matrix)和\textbf{直接传递矩阵}(direct transmission matrix)。
 
-根据前面几个小节的内容可知，已知状态变量的初始值$\mathbf{q}[0]$，关于状态变量的差分方程组的解为
-\begin{equation}
+根据前面得到的通解公式\eqref{eq-7-5-31}可知，已知状态变量的初始值$\mathbf{q}[0]$，关于状态变量的差分方程组的解为
+\begin{equation}\label{eq-7-5-41}
     \mathbf{q}[n]=A^n\mathbf{q}[0]+\sum_{i=0}^{n-1}A^{n-1-i}B\mathbf{e}[i],
 \end{equation}
 因此又将方程的解矩阵$\phi[n]=A^n$称为\textbf{状态转移矩阵}(state transition matrix)，它与激励共同决定了状态矢量在状态空间中的移动情况。
@@ -483,7 +483,7 @@ Cayley-Hamilton定理（见\refsub{eigenvector}）的内容是，设矩阵$A$的
     是行满秩的，即$\rank\mathcal{C}=N$。
 \end{theorem}
 \begin{proof}
-    不妨设$\mathbf{q}[0]=0$。根据状态变量的解的公式，$\forall n\in\mathbb{N}^*$，
+    不妨设$\mathbf{q}[0]=0$。根据状态变量的解的公式\eqref{eq-7-5-41}，$\forall n\in\mathbb{N}^*$，
     \begin{equation}
         \mathbf{q}[n]=\sum_{i=0}^{n-1}A^{n-1-i}B\mathbf{e}[i]=\begin{bmatrix}
             B & AB & A^2B & \cdots & A^{n-1}B
@@ -540,17 +540,17 @@ Cayley-Hamilton定理（见\refsub{eigenvector}）的内容是，设矩阵$A$的
     \end{aligned}
 \end{equation}
 两边同时乘以$u[n]$并做单边z变换，有
-\begin{equation}
+\begin{equation}\label{eq-7-5-55}
     \begin{aligned}
         z\mathbf{Q}(z)-z\mathbf{q}_0&=A\mathbf{Q}(z)+B\mathbf{E}(z), \\
         \mathbf{R}(z)&=C\mathbf{Q}(z)+D\mathbf{E}(z).
     \end{aligned}
 \end{equation}
-由前一方程，
+由上述方程组中的第一式，
 \begin{equation}
     \mathbf{Q}(z)=z(zI-A)^{-1}\mathbf{q}_0+(zI-A)^{-1}B\mathbf{E}(z)=z\Phi(z)\mathbf{q}_0+\Phi(z)B\mathbf{E}(z),
 \end{equation}
-代入后一方程，得到
+将上式代入式\eqref{eq-7-5-55}中的第二式，得到
 \begin{align}
     \mathbf{R}(z)&=C\sbr{z\Phi(z)\mathbf{q}_0+\Phi(z)B\mathbf{E}(z)}+D\mathbf{E}(z) \nonumber \\
     &=zC\Phi(z)\mathbf{q}_0+[C\Phi(z)B+D]\mathbf{E}(z).

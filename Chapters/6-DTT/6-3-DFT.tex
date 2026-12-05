@@ -7,17 +7,17 @@
 \begin{equation}
     E_{\Omega}[n]=\e^{\im\Omega n},\quad E_{\Omega}[n+N]=E_{\Omega}[n],\quad \forall n\in\mathbb{Z}.
 \end{equation}
-\refsub{digital_freq}中已经指出，复指数序列的数字角频率必须取值于有限的集合：
+\refsub{digital_freq}中已经指出，复指数序列的数字角频率必须取值于有限的集合\eqref{eq-6-2-13}：
 \begin{equation}
     \braces{\Omega_k=\frac{2\pi k}{N}\;\middle|\;k=0,1,\dots,N-1}.
 \end{equation}
 这个集合恰有$N$个元素。简便起见，这里数字角频率的范围取为$[0,2\pi)$。换言之，我们希望找到一个与$x[n]$具有相同周期的序列$X[k]$，使得
-\begin{equation}
+\begin{equation}\label{eq-6-3-3}
     x[n]=\frac{1}{N}\sum_{k=0}^{N-1}X[k]E_{\Omega_k}[n]=\frac{1}{N}\sum_{k=0}^{N-1}X[k]\e^{\im\frac{2\pi}{N}kn}
 \end{equation}
 （我们马上会看到系数$1/N$的作用）。
 
-为了验证这个想法的可行性，将以上公式写为矩阵形式：
+为了验证这个想法的可行性，将公式\eqref{eq-6-3-3}写为矩阵形式：
 \begin{equation}
     \begin{bmatrix}
         x[0]   \\
@@ -90,7 +90,7 @@
 
 \begin{definition}[离散傅里叶变换]\label{def:DFT}
     设$x[n]$是长为$N$的序列，则$x[n]$的DFT定义为
-    \begin{equation}
+    \begin{equation}\label{eq-6-3-11}
         X[k]=\sum_{n=0}^{N-1}x[n]W_N^{kn},\quad k=0,1,\dots,N-1,
     \end{equation}
     记$x[n]\xleftrightarrow{\mathrm{DFT}}X[k]$，$X[k]=\DFT(x[n])$。
@@ -98,7 +98,7 @@
 
 \begin{theorem}[离散傅里叶反演公式]\label{thm:DFT_inv}
     设$x[n]$是长为$N$的序列，其离散傅里叶变换为$X[k]$，则$x[n]$可以由$X[k]$通过离散傅里叶逆变换(IDFT)还原：
-    \begin{equation}
+    \begin{equation}\label{eq-6-3-12}
         x[n]=\DFT^{-1}(X[k])=\frac{1}{N}\sum_{k=0}^{N-1}X[k]W_N^{-kn},\quad n=0,1,\dots,N-1.
     \end{equation}
 \end{theorem}
@@ -193,9 +193,9 @@
     \end{itemize}
 \end{proposition}
 
-以上性质全都可以直接带入定义验证，这里不再赘述。
+以上性质全都可以直接代入定义式\eqref{eq-6-3-11}验证，这里不再赘述。
 
-我们曾定义过序列的卷积和。类似\cref{def:period_conv}，对于周期序列，卷积和的定义也必须修改，只是此时一般不会添加$1/N$的系数：
+我们曾定义过序列的卷积和。类似\cref{def:period_conv}中的式\eqref{eq-4-6-2}，对于周期序列，卷积和的定义也必须修改，只是此时一般不会添加$1/N$的系数：
 \begin{definition}[周期序列的卷积和]
     设$x[n],y[n]$是周期为$N$的序列，则它们的卷积和定义为
     \begin{equation}
@@ -220,14 +220,14 @@
         &=\DFT(x*y)[k].
     \end{align}
 
-    可以仿照\refsub{convolution}，使用时域卷积定理给出频域卷积定理的证明；也可以直接带入定义验证：
+    可以仿照\refsub{convolution}，使用时域卷积定理给出频域卷积定理的证明；也可以直接代入定义式\eqref{eq-6-3-11}验证：
     \begin{align}
         \frac{1}{N}(X * Y)[k]&=\frac{1}{N}\sum_{l=0}^{N-1}X[l]Y[k-l] \nonumber \\
         &=\frac{1}{N}\sum_{l=0}^{N-1}\paren{\sum_{n=0}^{N-1}x[n]W_N^{ln}}\paren{\sum_{m=0}^{N-1}y[m]W_N^{k m}W_N^{-lm}} \nonumber \\
         &=\frac{1}{N}\sum_{n=0}^{N-1}\sum_{m=0}^{N-1}x[n]y[m]W_N^{k m}\paren{\sum_{l=0}^{N-1}W_N^{l(n-m)}} \nonumber \\
         &=\sum_{n=0}^{N-1}x[n]y[n]W_N^{k n}.
     \end{align}
-    最后一个等号用到了\refsub{z_operation}中引入的离散选择函数：
+    最后一个等号用到了\refsub{z_operation}中引入的离散选择函数\eqref{eq-6-1-15}：
     \begin{equation}
         \shah_N[m-n]=\frac{1}{N}\sum_{l=0}^{N-1}W_N^{l(n-m)}=\begin{dcases}
             1, & \text{if } m-n\equiv 0 \mod N, \\
@@ -284,7 +284,7 @@
     \end{equation}
 \end{proposition}
 \begin{proof}
-    带入定义即可验证：
+    代入定义式\eqref{eq-6-3-11}与反演公式\eqref{eq-6-3-12}即可验证：
     \begin{align}
         \DFT(x^-)[k]&=\sum_{n=0}^{N-1}x^-[n]W_N^{kn} \nonumber \\
         &=\sum_{n=0}^{N-1}x[-n]W_N^{kn} \nonumber \\
@@ -351,7 +351,7 @@
     &=\sum_{k=0}^{N-1}\paren{\sum_{m=-\infty}^{\infty}c_{k+mN}}W_N^{-kn}.
 \end{align}
 
-将上式与离散傅里叶反演公式进行比较，得到
+将上式与离散傅里叶反演公式\eqref{eq-6-3-12}进行比较，得到
 \begin{equation}
     X[k]=N\sum_{m=-\infty}^{\infty}c_{k+mN}.
 \end{equation}
@@ -360,7 +360,7 @@
 
 \subsubsection{离散傅里叶变换可以看作离散时间傅里叶变换在时域上周期化、在频域上采样的结果}
 
-设$x[n]$仅在$0\leq n\leq N-1$的范围内非零，它的DTFT为
+设$x[n]$仅在$0\leq n\leq N-1$的范围内非零，由DTFT定义式\eqref{eq-6-2-25}可得
 \begin{equation}
     X(\e^{\im\Omega})=\sum_{n=0}^{N-1}x[n]\e^{-\im\Omega n}.
 \end{equation}
@@ -371,7 +371,7 @@
     &=\sum_{m=-\infty}^{\infty}\sum_{n=0}^{N-1}x[n]\e^{-\im\Omega (n+mN)} \nonumber \\
     &=\paren{\sum_{m=-\infty}^{\infty}\e^{-\im\Omega mN}}\paren{\sum_{n=0}^{N-1}x[n]\e^{-\im\Omega n}}.
 \end{align}
-左侧括号内是Dirac梳状分布的傅里叶级数形式（类似\cref{def:shah_fourier_series}），通过（角频率形式的）傅里叶变换可以推导出它的等价形式。由分布的傅里叶变换的连续性（\cref{thm:distribution_fourier_continuous}），有：
+上式右端第一个括号内是Dirac梳状分布的傅里叶级数形式（类似\cref{def:shah_fourier_series}中的式\eqref{eq-4-1-22}），通过（角频率形式的）傅里叶变换可以推导出它的等价形式。由分布的傅里叶变换的连续性（\cref{thm:distribution_fourier_continuous}），有：
 \begin{align}
     \mathcal{F}\sbr{\sum_{m=-\infty}^{\infty}\e^{-\im\Omega mN}}&=\sum_{m=-\infty}^{\infty}\mathcal{F}\sbr{\e^{-\im\Omega mN}} \nonumber \\
     &=2\pi\sum_{m=-\infty}^{\infty}\delta_{-mN} \nonumber \\
@@ -392,7 +392,7 @@
 \end{equation}
 这正是周期序列$\tilde{x}[n]$的DFT的值$X[k]$。
 
-结合离散傅里叶反演公式可知：对于长为$N$的序列，只要给定了DTFT在$N$个等间隔点处的取值（这相当于对DTFT进行理想采样），就可以完全还原出原序列。
+结合离散傅里叶反演公式\eqref{eq-6-3-12}可知：对于长为$N$的序列，只要给定了DTFT在$N$个等间隔点处的取值（这相当于对DTFT进行理想采样），就可以完全还原出原序列。
 
 这正是“\textbf{时域周期化，频域采样}”的观点在DTFT上的体现。
 
@@ -403,7 +403,7 @@
         0,    & N \leq n \leq 2N-1,
     \end{dcases}
 \end{equation}
-则$x[n]$与$y[n]$的DTFT是相同的。带入DFT的定义，容易验证：
+则$x[n]$与$y[n]$的DTFT是相同的。代入DFT的定义式\eqref{eq-6-3-11}，容易验证：
 \begin{equation}
     Y[2k]=X[k],\quad \forall k\in\{0,1,\dots,N-1\}.
 \end{equation}
@@ -481,7 +481,7 @@ $x[n]$的奇数项和偶数项都是长度为$N/2$的序列，他们的离散傅
     X_1[k]&=\sum_{n=0}^{N/2-1}x[2n]W_{N/2}^{kn}, \\
     X_2[k]&=\sum_{n=0}^{N/2-1}x[2n+1]W_{N/2}^{kn}.
 \end{align}
-代回\refeqn{dit_fft_decomp}，并利用$W_N^{N/2}=-1$，得到
+代回式\eqref{eq:dit_fft_decomp}，并利用$W_N^{N/2}=-1$，得到
 \begin{align}
     X[k]&=X_1[k]+W_N^{k}X_2[k], \\
     X[k+N/2]&=X_1[k]-W_N^{k}X_2[k].
@@ -498,7 +498,7 @@ $x[n]$的奇数项和偶数项都是长度为$N/2$的序列，他们的离散傅
     &=\sum_{n=0}^{N/2-1}x[n]W_N^{kn}+(-1)^k\sum_{n=0}^{N/2-1}x[n+N/2]W_N^{kn}.\label{eq:dif_fft_decomp}
 \end{align}
 
-分别考虑$k$为偶数和奇数的情况，与\refeqn{dif_fft_decomp}对比，有
+在上式中分别取偶数和奇数下标，得到
 \begin{align}
     X[2k]&=\sum_{n=0}^{N/2-1}x[n]W_N^{2kn}+(-1)^{2k}\sum_{n=0}^{N/2-1}x[n+N/2]W_N^{2kn} \nonumber \\
     &=\sum_{n=0}^{N/2-1}\paren{ x[n]+x[n+N/2]}W_{N/2}^{kn},\\

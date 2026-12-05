@@ -10,7 +10,7 @@
 \subsubsection{三角级数}
 
 我们首先回顾数学分析中学过的几个计算傅里叶级数的公式。将周期为$T$的函数$f$展开为三角函数形式的傅里叶级数：
-\begin{align}
+\begin{align}\label{eq-2-1-1}
     f(t) & =\frac{a_0}{2}+\sum_{k = 1}^{\infty}\paren{a_k \cos(k\omega t)+b_k\sin(k\omega t)} \nonumber\\
          & =\frac{c_0}{2}+\sum_{k = 1}^{\infty} c_k\cos(k\omega t+\varphi _k),
 \end{align}
@@ -22,12 +22,12 @@
         c_k&=\sqrt{a_k^2+b_k^2}.
     \end{align}
 \end{theorem}
-下面用完备标准正交函数系的观点来得到以上公式。在学习数学分析时，我们已经看到三角函数系$1,\sin(\omega t),\cos(\omega t),\sin(2\omega t),\cos(2\omega t),\dots$（$\displaystyle \omega =\frac{2\pi}{T}$）是正交的（读者可以自行验证），但不是单位正交的，因为
+下面用完备标准正交函数系的观点来得到上述三个公式。在学习数学分析时，我们已经看到三角函数系$1,\sin(\omega t),\cos(\omega t),\sin(2\omega t),\cos(2\omega t),\dots$（$\displaystyle \omega =\frac{2\pi}{T}$）是正交的（读者可以自行验证），但不是单位正交的，因为
 \begin{align}
     (\sin(k\omega t),\sin(k\omega t))&=\int_{T}\sin^2(k\omega t)\,\dd t=\int_{T}\frac{1-\cos(2k\omega t)}{2}\,\dd t=\frac{T}{2},\\
     (\cos(k\omega t),\cos(k\omega t))&=\int_{T}\cos^2(k\omega t)\,\dd t=\int_{T}\frac{1+\cos(2k\omega t)}{2}\,\dd t=\frac{T}{2}.
 \end{align}
-可以将它们单位化，也可以直接采用正交基分解的公式（\cref{thm:vector_decomposition}）：
+可以将它们单位化，也可以直接采用正交基分解的公式\eqref{eq-1-4-94}（\cref{thm:vector_decomposition}）：
 \begin{align}
     a_k&=\frac{(f(t),\cos(k\omega t))}{(\cos(k\omega t),\cos(k\omega t))}=\frac{\int_{T}f(t)\overline{\cos(k\omega t)}\,\dd t}{\int_{T}|\cos(k\omega t)|^2\,\dd t}
         =\frac{2}{T}\int_{T}f(t)\cos(k\omega t)\,\dd t,\\
@@ -101,7 +101,7 @@
 
 \subsubsection{复指数级数}
 
-类似\refsub{chebychev_polynomial}中对于三角多项式的处理，对于三角级数，我们同样可以代入：
+类似于\refsub{chebychev_polynomial}中用式\eqref{eq-1-3-32}处理三角多项式的做法，对于三角级数，我们同样可以代入：
 \begin{equation}
     \cos(k\omega t)=\frac{\e^{\im k\omega t}+\e^{-\im k\omega t}}{2},\quad \sin(k\omega t)=\frac{\e^{\im k\omega t}-\e^{-\im k\omega t}}{2\im},
 \end{equation}
@@ -113,7 +113,7 @@
     \end{equation}
     特别地，$c_0=\overline{c_0}\implies c_0\in\mathbb{R}$。
 \end{definition}
-我们又一次使用了符号$c_k$，请注意它与本小节开头给出的三角级数中的符号$c_k$的区别。本书的后续内容中，$c_k$总是表示复指数级数的系数。
+我们又一次使用了符号$c_k$，请注意它与本小节开头给出的三角级数\eqref{eq-2-1-1}中的符号$c_k$的区别。本书的后续内容中，$c_k$总是表示复指数级数的系数。
 
 容易验证$\{\e^{\im k\omega t}\}_{k=0}^{\infty}$是正交函数系：
 \begin{align}
@@ -127,7 +127,7 @@
     &=\int_{T}\,\dd t\nonumber\\
     &=T,\quad k\in \mathbb{Z}.
 \end{align}
-和三角函数系的情况一样，可以由\cref{thm:vector_decomposition}得到$c_k$的计算公式：
+和三角函数系的情况一样，可以由\cref{thm:vector_decomposition}证明中的系数公式\eqref{eq-1-4-94}得到$c_k$的计算公式：
 \begin{align}
     c_k & =\frac{(f(t),\e^{\im k\omega t})}{(\e^{\im k\omega t},\e^{\im k\omega t})}\nonumber \\
         & =\frac{1}{T}\int_{T}f(t)\overline{\e^{\im k\omega t}}\,\dd t\nonumber                 \\
@@ -210,8 +210,8 @@
     \begin{equation}
         \paren{f-\sum_{k=-N}^{N}c_k \e^{\im k\omega t},\e^{\im k\omega t}}=0,\quad k=-N,\cdots,N.
     \end{equation}
-    将下式与自己做内积：
-    \begin{equation}
+    将等式\eqref{eq-2-1-35}与自己做内积：
+    \begin{equation}\label{eq-2-1-35}
         f(t)-\sum_{k=-N}^{N}\alpha_k \e^{\im k\omega t}=\paren{f(t)-\sum_{k=-N}^{N}c_k \e^{\im k\omega t}}+\sum_{k=-N}^{N}(c_k-\alpha_k) \e^{\im k\omega t}.
     \end{equation}
     由正交性可知交叉项等于0，而范数具有非负性，于是：
@@ -337,15 +337,15 @@ $\varlimsup_{N \to \infty}S_N^R(t)>1$并不意味着Dirichlet定理失效，因�
     \end{equation}
     其中$P$为平均功率。
 \end{theorem}
-至此，我们提出了傅里叶系数的公式和Parseval定理，但用到的毕达哥拉斯定理（\cref{thm:gougu}）是基于有限维线性空间的，现在就来填补这个逻辑漏洞，对此不感兴趣的读者可以忽略这部分内容。设$\{\phi_n\}_{n=1}^{\infty}$是内积空间$L^2((a,b))$的标准正交基，$f\in L^2((a,b))$（注意这里已经不局限于讨论傅里叶级数）。
+至此，我们提出了傅里叶系数的公式和Parseval定理，但用到的毕达哥拉斯定理（\cref{thm:gougu}中的等式\eqref{eq-1-4-95}）是基于有限维线性空间的，现在就来填补这个逻辑漏洞，对此不感兴趣的读者可以忽略这部分内容。设$\{\phi_n\}_{n=1}^{\infty}$是内积空间$L^2((a,b))$的标准正交基，$f\in L^2((a,b))$（注意这里已经不局限于讨论傅里叶级数）。
 
 \begin{lemma}[*Bessel不等式]
-    \begin{equation}
+    \begin{equation}\label{eq-2-1-46}
         \sum_{n=1}^{\infty}|(f,\phi_n)|^2\leq\|f\|_2^2.
     \end{equation}
 \end{lemma}
 \begin{proof}
-    由勾股定理，
+    由勾股定理中的等式\eqref{eq-1-4-96}，
     \begin{equation}
         \norm{\sum_{n=1}^{N}(f,\phi_n)\phi_n}_2^2= \sum_{n=1}^{N}\paren{f,(f,\phi_n)\phi_n}=\sum_{n=1}^{N}\overline{(f,\phi_n)}(f,\phi_n)=\sum_{n=1}^{N}|(f,\phi_n)|^2.
     \end{equation}
@@ -358,13 +358,13 @@ $\varlimsup_{N \to \infty}S_N^R(t)>1$并不意味着Dirichlet定理失效，因�
     \end{align}
     令$N\to\infty$即证。从第一行到第二行用到了恒等式$\|\mathbf{a}+\mathbf{b}\|^2=\|\mathbf{a}\|^2+2\Re\paren{\langle\mathbf{a},\mathbf{b}\rangle}+\|\mathbf{b}\|^2$，这个结论十分简单，留予读者自证。
 \end{proof}
-在最终的结论Parseval定理中这个不等号将变成等号，但它是不可或缺的，并且我们还将在\cref{lemma:bessel_inequality}中见到它。
+在最终的结论Parseval定理中，式\eqref{eq-2-1-46}中的不等号将变成等号，但它是不可或缺的，并且我们还将在\cref{lemma:bessel_inequality}中见到它。
 
 \begin{lemma}*
     级数$\sum_{n=1}^{N}(f,\phi_n)\phi_n$依范数收敛，并且$\norm{\sum_{n=1}^{\infty}(f,\phi_n)\phi_n}_2\leq\|f\|_2$。
 \end{lemma}
 \begin{proof}
-    由Bessel不等式，
+    由Bessel不等式\eqref{eq-2-1-46}，
     \begin{equation}
         \sum_{n=1}^{\infty}|(f,\phi_n)|^2\leq\|f\|_2^2<\infty,
     \end{equation}

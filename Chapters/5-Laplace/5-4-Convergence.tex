@@ -23,7 +23,7 @@
 不存在，但很明显$\mathcal{L}f(s)$在$\Re(s)>1$上收敛。对照这个反例改进这一方法，得到：
 \begin{theorem}
     设$f\in\mathcal{E}$，则收敛横坐标可由以下公式得到：
-    \begin{equation}
+    \begin{equation}\label{eq-5-4-4}
         \sigma_c=\varlimsup_{t\to\infty}\frac{\ln\abs{f(t)}}{t}.
     \end{equation}
 \end{theorem}
@@ -139,7 +139,7 @@
     \begin{equation}
         f(t)=\frac{\sin(\e^t)}{\e^t}u(t),
     \end{equation}
-    带入前文中的公式可得$\sigma_c=-1$。但是它的拉普拉斯变换为
+    带入公式\eqref{eq-5-4-4}可得$\sigma_c=-1$。但是它的拉普拉斯变换为
     \begin{align}
         F(s)&=\int_{0}^{\infty}\frac{\sin(\e^t)}{\e^t}\e^{-st}\,\dd t\nonumber\\
         &=\int_{1}^{\infty}\frac{\sin u}{u^{s+1}}\,\dd u&(u=\e^t)\nonumber\\
@@ -172,7 +172,7 @@
     对于$F(s)$是真分式函数的情况，两者是等价的，因为$sF(s)$在$\infty$处有可去奇点（无穷远点的奇点类型见\cref{def:singular_point_infty}），沿各个方向趋于无穷所得的极限是相同的，但在其他情况下，$\lim_{s\to\infty}sF(s)$可能不存在，同时$\lim_{\Re(s)\to\infty}sF(s)$仍然存在。
 \end{remark}
 \begin{proof}
-    由拉普拉斯变换的时域微分性质，有
+    由拉普拉斯变换的时域微分性质\eqref{eq-5-2-15}，有
     \begin{equation}
         sF(s)=s\mathcal{L}f(s)=\mathcal{L}f'(s)+f(0).
     \end{equation}
@@ -193,7 +193,7 @@
 \begin{theorem}[终值定理]
     \label{thm:final_value}
     设$f\in\mathcal{E}$，$F(s)=\mathcal{L}f(s)$在$s=0$处有简单极点，且其余奇点均位于左半平面$\Re(s)<0$上，则
-    \begin{equation}
+    \begin{equation}\label{eq-5-4-29}
         \lim_{t\to\infty}f(t)=\lim_{s\to 0}sF(s).
     \end{equation}
 \end{theorem}
@@ -219,7 +219,7 @@
 
 \subsection{在双边拉普拉斯变换中的应用}\label{sub:bilateral_laplace}
 
-在\cref{def:bi_laplace}中，为了确定$a,b$的取值范围，我们可以拆分双边拉普拉斯积分，并仿照单边拉普拉斯变换的收敛域分析方法，分别讨论$t\to\infty$和$t\to-\infty$时$f(t)$的增长速率：
+在\cref{def:bi_laplace}中，为了确定$a,b$的取值范围，我们可以拆分双边拉普拉斯积分\eqref{eq-5-2-2}，并仿照单边拉普拉斯变换的收敛域分析方法，分别讨论$t\to\infty$和$t\to-\infty$时$f(t)$的增长速率：
 \begin{equation}
     \mathcal{L}f(s)=\int_{-\infty}^{0}f(t)\e^{-st}\,\dd t+\int_{0}^{\infty}f(t)\e^{-st}\,\dd t.
 \end{equation}

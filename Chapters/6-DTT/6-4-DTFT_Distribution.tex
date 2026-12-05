@@ -3,7 +3,7 @@
 
 如何分析$l^1$以外的序列，例如$x[n]=\cos(\Omega_0 n)$的频率成分？
 
-当$\Omega_0/\pi$是无理数时，$x[n]$不是周期序列，不能对其做DFT。一种直接的想法是利用z变换。然而，\refsub{dtft}中指出，序列频谱在z变换的收敛域包含单位圆的情况下就是z变换在单位圆上的取值，当单位圆不在z变换的收敛域中时，这一方法就失效了——对于$l^1$以外的序列，z变换仅仅是一种变换域分析的手段，无法展示序列的频率成分。例如，对于$x[n]=\cos(\Omega_0 n)$，根据\cref{def:ROC}，$r=R=1$，$x[n]$的z变换没有收敛域。
+当$\Omega_0/\pi$是无理数时，$x[n]$不是周期序列，不能对其做DFT。一种直接的想法是利用z变换。然而，\refsub{dtft}中指出，序列频谱在z变换的收敛域包含单位圆的情况下就是z变换在单位圆上的取值，如式\eqref{eq-6-2-24}所示。当单位圆不在z变换的收敛域中时，这一方法就失效了——对于$l^1$以外的序列，z变换仅仅是一种变换域分析的手段，无法展示序列的频率成分。例如，对于$x[n]=\cos(\Omega_0 n)$，根据\cref{def:ROC}中的式\eqref{eq-6-1-8}，$r=R=1$，$x[n]$的z变换没有收敛域。
 
 可见，目前为止，我们还没有一种合适的工具来分析此类序列，包括最基本的复指数序列和正余弦序列。直观上，我们需要引入冲激项$\delta$来描述这些序列的频谱，需要做的工作与\refsec{Distributions}是类似的。
 
@@ -66,7 +66,7 @@ $\mathcal{C}(\mathbb{T})$的对偶空间是分布空间$\mathcal{D}(\mathbb{T})$
 \begin{equation}
     \IDTFT(\Phi(\Omega))[n]=\frac{1}{2\pi}\int_{-\pi}^{\pi}\Phi(\Omega)\e^{\im\Omega n}\,\dd\Omega=\phi[-n].
 \end{equation}
-在\cref{thm:DTFT_plancherel}中取$y[n]=\overline{\phi[n]}$，则$Y(\e^{\im\Omega})=\overline{\Phi(\Omega)}$，得到：
+在\cref{thm:DTFT_plancherel}的式\eqref{eq-6-2-39}中取$y[n]=\overline{\phi[n]}$，则$Y(\e^{\im\Omega})=\overline{\Phi(\Omega)}$，得到：
 \begin{equation}
     \sum_{n=-\infty}^{\infty}x[n]\phi[n]=\frac{1}{2\pi}\int_{-\pi}^{\pi}X(\e^{\im\Omega})\Phi(\Omega)\,\dd\Omega.
 \end{equation}
@@ -106,7 +106,7 @@ $\mathcal{C}(\mathbb{T})$的对偶空间是分布空间$\mathcal{D}(\mathbb{T})$
         \Phi(\Omega)=\sum_{n=-\infty}^{\infty}\phi[n]\e^{\im\Omega n}.
     \end{equation}
     可见：（注意数字角频域配对中的系数$2\pi$）
-    \begin{equation}
+    \begin{equation}\label{eq-6-4-15}
         \langle X,\Phi\rangle=\sum_{n=-\infty}^{\infty}\e^{\im\Omega_0 n}\phi[n]=\Phi(\e^{\im\Omega_0})=\langle 2\pi\delta_{\Omega_0},\Phi\rangle.
     \end{equation}
     数字角频域总是以$2\pi$为周期的，根据以往的经验，$x[n]$的DTFT应该是以下周期分布：
@@ -160,13 +160,13 @@ $\mathcal{C}(\mathbb{T})$的对偶空间是分布空间$\mathcal{D}(\mathbb{T})$
 
 \begin{definition}[分布的卷积]
     设$X,Y\in\mathcal{D}(\mathbb{T}),\ \Phi\in\mathcal{C}(\mathbb{T})$，则$X,Y$的周期卷积为
-    \begin{equation}
+    \begin{equation}\label{eq-6-4-23}
         \langle X*Y,\Phi\rangle=\langle X(u),\langle Y(v),\Phi(u+v)\rangle\rangle.
     \end{equation}
 \end{definition}
 与\cref{def:conv_distr_distr}不同，由于是有限区间上的积分，分布的卷积总是有定义的。%与\cref{exmp:associative_loss}的比较？
 
-请读者自行验证上述定义对于正则分布成立。周期函数的卷积见\cref{def:period_conv}。
+请读者自行验证定义式\eqref{eq-6-4-23}对于正则分布成立。周期函数的卷积见\cref{def:period_conv}中的式\eqref{eq-4-6-2}。
 
 容易验证，对于时域的配对而言，同样有：
 \begin{equation}
@@ -265,7 +265,7 @@ $\mathcal{C}(\mathbb{T})$的对偶空间是分布空间$\mathcal{D}(\mathbb{T})$
 \end{proof}
 
 \begin{proposition}[频域微分性质]\label{prop:DTFT_derivative}
-    \begin{equation}
+    \begin{equation}\label{eq-6-4-41}
         \DTFT(nx[n])=\im X'.
     \end{equation}
 \end{proposition}
@@ -306,7 +306,7 @@ $\mathcal{C}(\mathbb{T})$的对偶空间是分布空间$\mathcal{D}(\mathbb{T})$
 \end{proof}
 
 \begin{theorem}[频域卷积定理]
-    \begin{equation}
+    \begin{equation}\label{eq-6-4-48}
         \DTFT(x[n]y[n])=X*Y.
     \end{equation}
 \end{theorem}
@@ -336,7 +336,7 @@ $\mathcal{C}(\mathbb{T})$的对偶空间是分布空间$\mathcal{D}(\mathbb{T})$
 
 \begin{example}[正弦、余弦序列的离散时间傅里叶变换]\label{exmp:cos_DTFT}
     根据欧拉公式及DTFT的线性性可得：
-    \begin{equation}
+    \begin{equation}\label{eq-6-4-52}
         \DTFT(\cos(\Omega_0 n))=\pi(\delta_{\Omega_0}+\delta_{-\Omega_0}),\quad \DTFT(\sin(\Omega_0 n))=-\pi\im(\delta_{\Omega_0}-\delta_{-\Omega_0}).
     \end{equation}
     当$\Omega_0/\pi$是无理数时，$\cos(\Omega_0 n)$和$\sin(\Omega_0 n)$不具有周期性，但是总存在有理数与$\Omega_0/\pi$充分靠近，并且频谱为线谱，因此可以说这种序列是\textbf{几乎周期}(almost periodic)的。我们在\refsub{power_signal}中讨论过类似的概念。
@@ -377,7 +377,7 @@ $\mathcal{C}(\mathbb{T})$的对偶空间是分布空间$\mathcal{D}(\mathbb{T})$
     \begin{equation}
         U=\pv\frac{1}{1-\e^{-\im\Omega}}+a\delta,
     \end{equation}
-    代入\refeqn{distribution_equation}得到$a=\pi$，因此：
+    代入式\eqref{eq:distribution_equation}得到$a=\pi$，因此：
     \begin{equation}
         U=\pv\frac{1}{1-\e^{-\im\Omega}}+\pi\delta.
     \end{equation}
@@ -388,18 +388,18 @@ $\mathcal{C}(\mathbb{T})$的对偶空间是分布空间$\mathcal{D}(\mathbb{T})$
     \begin{equation}
         \langle \delta',\Phi\rangle=-\langle\delta,\Phi'\rangle=-\Phi'(0).
     \end{equation}
-    与\cref{exmp:delta'}类似，$\delta'$的作用是取$0$处的导数的相反数。根据\cref{prop:DTFT_derivative}，有：
+    与\cref{exmp:delta'}类似，$\delta'$的作用是取$0$处的导数的相反数。根据\cref{prop:DTFT_derivative}中的式\eqref{eq-6-4-41}，有：
     \begin{equation}
         \DTFT(n)=\im\delta',
     \end{equation}
     这表明$\delta'$是$x[n]=-\im n$的DTFT。
 \end{example}
 
-利用分布的卷积的定义，容易得到
+利用分布卷积的定义式\eqref{eq-6-4-23}，容易得到
 \begin{equation}
     \delta_a*\delta_b=\frac{1}{2\pi}\delta_{a+b},\quad \delta_a*X=\frac{1}{2\pi}\tau_a X.
 \end{equation}
-基于此，利用频域卷积定理可得：（注意周期函数的卷积带有系数$1/2\pi$）
+结合上式与频域卷积定理中的式\eqref{eq-6-4-48}可得：（注意周期函数的卷积带有系数$1/2\pi$）
 
 \begin{example}[单边正弦、余弦序列的离散时间傅里叶变换]
     \begin{align}
@@ -410,7 +410,7 @@ $\mathcal{C}(\mathbb{T})$的对偶空间是分布空间$\mathcal{D}(\mathbb{T})$
         &=-\frac{\im}{2}\pv\paren{\frac{1}{1-\e^{-\im(\Omega-\Omega_0)}}-\frac{1}{1-\e^{-\im(\Omega+\Omega_0)}}}-\frac{\pi\im}{2}(\delta_{\Omega_0}-\delta_{-\Omega_0}) \nonumber \\
         &=\pv\frac{\e^{-\im\Omega}\sin\Omega_0}{1-2\e^{-\im\Omega}\cos\Omega_0+\e^{-2\im\Omega}}-\frac{\pi\im}{2}(\delta_{\Omega_0}-\delta_{-\Omega_0}).
     \end{align}
-    与\cref{exmp:causual_cos_z}和\cref{exmp:casual_sin_z}对比，可以发现这两个序列的DTFT仍是z变换在单位圆上的取值，尽管单位圆并不在它们的z变换的收敛域内。
+    与\cref{exmp:causual_cos_z}的式\eqref{eq-6-1-5}和\cref{exmp:casual_sin_z}的式\eqref{eq-6-1-6}对比，可以发现这两个序列的DTFT仍是z变换在单位圆上的取值，尽管单位圆并不在它们的z变换的收敛域内。
 \end{example}
 
 \subsection{分布的离散时间傅里叶变换的连续性}\label{sub:DTFT_continuous}
@@ -508,7 +508,7 @@ $\mathcal{C}(\mathbb{T})$的对偶空间是分布空间$\mathcal{D}(\mathbb{T})$
 \end{definition}
 
 上述级数绝对收敛，因为
-\begin{equation}
+\begin{equation}\label{eq-6-4-80}
     \sum_{n=-\infty}^{\infty}|x[n+l]\overline{y[n]}|\leq\paren{\sum_{n=-\infty}^{\infty}|x[n+l]|^2}^{1/2}\paren{\sum_{n=-\infty}^{\infty}|y[n]|^2}^{1/2}=\|x\|_2\|y\|_2.
 \end{equation}
 特别地，定义两个信号的互能量为
@@ -526,11 +526,11 @@ $\mathcal{C}(\mathbb{T})$的对偶空间是分布空间$\mathcal{D}(\mathbb{T})$
     \end{enumerate}
     若$x$为实序列，则$r_x$也是实序列，且为偶序列。
 \end{proposition}
-这些性质可由求和换元和上面的Cauchy-Schwarz估计直接得到。
+这些性质可由求和换元和Cauchy-Schwarz估计\eqref{eq-6-4-80}直接得到。
 
 \begin{theorem}[离散能量信号的Wiener-Khinchin定理]\label{thm:discrete_energy_wiener_khinchin}
     设$x,y\in l^1\cap l^2$，其DTFT分别为$X$和$Y$，则
-    \begin{equation}
+    \begin{equation}\label{eq-6-4-82}
         \DTFT(r_{xy})(\e^{\im\Omega})=X(\e^{\im\Omega})\overline{Y(\e^{\im\Omega})}.
     \end{equation}
 \end{theorem}
@@ -548,7 +548,7 @@ $\mathcal{C}(\mathbb{T})$的对偶空间是分布空间$\mathcal{D}(\mathbb{T})$
     \end{align}
 \end{proof}
 
-由DTFT的Parseval定理（\cref{thm:DTFT_plancherel}），
+由DTFT的Parseval定理（\cref{thm:DTFT_plancherel}中的式\eqref{eq-6-2-39}），
 \begin{equation}
     E_x=\frac{1}{2\pi}\int_{-\pi}^{\pi}|X(\e^{\im\Omega})|^2\,\dd\Omega,
     \quad
@@ -614,7 +614,7 @@ $\mathcal{C}(\mathbb{T})$的对偶空间是分布空间$\mathcal{D}(\mathbb{T})$
 \end{equation}
 因此，讨论频率表示时，约定先将频率按模$2\pi$归并，再合并同频率项。区间的两个端点$-\pi$和$\pi$代表同一个频率，不能重复计算。
 
-由离散傅里叶反演公式（\cref{thm:DFT_inv}），任何周期为$N$的序列都能精确地表示为$N$个复指数序列之和，因而属于$\mathcal{P}_{\mathrm d}$。它的平均功率为
+由离散傅里叶反演公式\eqref{eq-6-3-12}（\cref{thm:DFT_inv}），任何周期为$N$的序列都能精确地表示为$N$个复指数序列之和，因而属于$\mathcal{P}_{\mathrm d}$。它的平均功率为
 \begin{equation}
     P_x=\frac{1}{N}\sum_{n=0}^{N-1}|x[n]|^2.
 \end{equation}
@@ -642,11 +642,11 @@ $\mathcal{C}(\mathbb{T})$的对偶空间是分布空间$\mathcal{D}(\mathbb{T})$
     x[n]=\sum_{\Omega\in\Lambda}a_\Omega\e^{\im\Omega n},\quad y[n]=\sum_{\Omega\in\Lambda}b_\Omega\e^{\im\Omega n}.
 \end{equation}
 未出现的频率对应的系数取零。由于求和有限，由平均正交性可得
-\begin{equation}
+\begin{equation}\label{eq-6-4-98}
     \lim_{M\to\infty}\frac{1}{2M+1}\sum_{n=-M}^{M}x[n]\overline{y[n]}=\sum_{\Omega\in\Lambda}a_\Omega\overline{b_\Omega}.
 \end{equation}
-将这个极限定义为\textbf{互功率}$P_{xy}$，并令
-\begin{equation}
+将上式中的极限定义为\textbf{互功率}$P_{xy}$，并令
+\begin{equation}\label{eq-6-4-99}
     (x,y)_{\pwr}=P_{xy}=\sum_{\Omega\in\Lambda}a_\Omega\overline{b_\Omega}.
 \end{equation}
 这是$\mathcal{P}_{\mathrm d}$上的内积：它对第一变元线性、对第二变元共轭线性，并且
@@ -661,7 +661,7 @@ $\mathcal{C}(\mathbb{T})$的对偶空间是分布空间$\mathcal{D}(\mathbb{T})$
 
 \subsubsection{功率信号的相关与功率谱}
 
-功率信号的相关采用时间平均。在$\mathcal{P}_{\mathrm d}$中，相关序列的存在性可直接由刚才的平均内积公式保证。
+功率信号的相关采用时间平均。在$\mathcal{P}_{\mathrm d}$中，相关序列的存在性可直接由刚才的平均内积公式\eqref{eq-6-4-98}保证。
 
 \begin{definition}[离散功率信号的相关]\label{def:discrete_correlation_power}
     设$x,y\in\mathcal{P}_{\mathrm d}$，它们的互相关定义为
@@ -671,8 +671,8 @@ $\mathcal{C}(\mathbb{T})$的对偶空间是分布空间$\mathcal{D}(\mathbb{T})$
     当$x=y$时，称为自相关，记为$r_x[l]$。
 \end{definition}
 
-对每个固定的$l$，平移后的序列仍属于$\mathcal{P}_{\mathrm d}$，其频率$\Omega$处的系数为$a_\Omega\e^{\im\Omega l}$。由平均内积公式，
-\begin{equation}
+对每个固定的$l$，平移后的序列仍属于$\mathcal{P}_{\mathrm d}$，其频率$\Omega$处的系数为$a_\Omega\e^{\im\Omega l}$。由平均内积公式\eqref{eq-6-4-99}，
+\begin{equation}\label{eq-6-4-103}
     r_{xy}[l]=\sum_{\Omega\in\Lambda}a_\Omega\overline{b_\Omega}\e^{\im\Omega l},\quad
     r_x[l]=\sum_{\Omega\in\Lambda}|a_\Omega|^2\e^{\im\Omega l}.
 \end{equation}
@@ -717,7 +717,7 @@ $\mathcal{C}(\mathbb{T})$的对偶空间是分布空间$\mathcal{D}(\mathbb{T})$
     式中的$\delta_\Omega$沿用\cref{exmp:exp_DTFT}的周期分布记法。
 \end{theorem}
 \begin{proof}
-    对相关序列的有限频率表达式逐项做DTFT，利用$\DTFT(\e^{\im\Omega l})=2\pi\delta_\Omega$，得到
+    对相关序列的有限频率表达式\eqref{eq-6-4-103}逐项做DTFT。式\eqref{eq-6-4-15}给出$\DTFT(\e^{\im\Omega l})=2\pi\delta_\Omega$，代入可得
     \begin{equation}
         \DTFT(r_{xy})=2\pi\sum_{\Omega\in\Lambda}a_\Omega\overline{b_\Omega}\delta_\Omega.
     \end{equation}
@@ -780,7 +780,7 @@ $\mathcal{C}(\mathbb{T})$的对偶空间是分布空间$\mathcal{D}(\mathbb{T})$
     \end{equation}
     由DTFT的配对定义，这正是上述周期分布收敛。
 
-    最后，对有限支集序列$x_M,y_M$应用\cref{thm:discrete_energy_wiener_khinchin}，得到
+    最后，对有限支集序列$x_M,y_M$应用\cref{thm:discrete_energy_wiener_khinchin}中的式\eqref{eq-6-4-82}，得到
     \begin{equation}
         \DTFT(q_M)=\frac{X_M\overline{Y_M}}{2M+1}\longrightarrow\DTFT(r_{xy})=2\pi S_{xy}.
     \end{equation}

@@ -5,7 +5,7 @@
 
 \subsection{频率响应特性的引出}\label{sub:freq_response}
 在上一节中我们得到了$r(t)=(h*e)(t)$。在$r(t),e(t),h(t)\in L^1(\mathbb{R})$的条件下，利用傅里叶变换的卷积定理，有：
-\begin{equation}
+\begin{equation}\label{eq-3-4-1}
     R(\omega)=H(\omega)E(\omega).
 \end{equation}
 \begin{definition}[频率响应]
@@ -17,12 +17,12 @@
     $\abs{H(\omega)}-\omega$称为系统的\textbf{幅频特性}，$\varphi(\omega)-\omega$称为系统的\textbf{相频特性}，这里$\varphi(\omega)$通常取主值，即$(-\pi,\pi]$内的值。
 \end{definition}
 
-以下命题得自傅里叶变换的对偶性：
+以下命题得自傅里叶变换的对偶关系\eqref{eq-2-2-15}：
 \begin{proposition}
     单位脉冲响应为实函数的线性时不变系统的频率响应满足$H(-\omega)=\overline{H(\omega)}$，这表明幅频特性$\abs{H(\omega)}$是偶函数，相频特性$\varphi(\omega)$是奇函数。
 \end{proposition}
 
-一个物理可实现的线性时不变系统必须是因果的，即$h(t)=0,\quad t<0$。此外，系统的频率响应$H(\omega)$还必须满足\textbf{Paley-Wiener准则}\cite{signal_systems}：
+一个物理可实现的线性时不变系统必须是因果的，即$h(t)=0,\quad t<0$（见式\eqref{eq:lti_causality_h}）。此外，系统的频率响应$H(\omega)$还必须满足\textbf{Paley-Wiener准则}\cite{signal_systems}：
 \begin{definition}[Paley-Wiener准则]\label{def:paley_winner}
     可实现的因果系统，其频率响应$H(\omega)$必然满足：
     \begin{equation}
@@ -36,7 +36,7 @@
     \end{equation}
     即$H(\omega)\in L^2(\mathbb{R})$，就称该系统是\textbf{能量有限}的。
 \end{definition}
-通常来说，我们希望系统是能量有限的，因为在输入冲激$\delta$时，输出为$h(t)$，根据Parseval定理（\cref{thm:plancherel}），$h(t)$与$H(\omega)$的能量仅相差一个常系数$2\pi$，所以上述条件实际上是要求单位脉冲响应$h(t)$能量有限。
+通常来说，我们希望系统是能量有限的，因为在输入冲激$\delta$时，输出为$h(t)$，根据Parseval恒等式\eqref{eq-2-2-32}（\cref{thm:plancherel}），$h(t)$与$H(\omega)$的能量仅相差一个常系数$2\pi$，所以上述条件实际上是要求单位脉冲响应$h(t)$能量有限。
 \begin{claim}
     对于因果系统，如果$h(t)\in L^1(\mathbb{R})$，则能量有限是满足Paley-Wiener准则的充分不必要条件：
     \begin{equation}
@@ -61,13 +61,13 @@ Paley-Wiener准则表明系统的对数幅度响应$\abs{\ln|H(\omega)|}$不能�
     高斯滤波器不满足Paley-Wiener准则，且不是因果系统，因此不是可实现的。
 \end{example}
 
-Paley-Wiener准则表明$\abs{H(\omega)}$是能量有限的，并且衰减速度不能过快，特别地，$\abs{H(\omega)}$不能紧支，于是下一小节中提到的理想滤波器（\cref{def:ideal_filter}）都是不可能实现的。要求能量有限，是因为有限能量输入对应有限能量输出。激励$e(t)=\delta(t)$时，输入能量是有限的，$h(t)$的能量也是有限的，根据Parseval定理，$H(\omega)$的能量也是有限的；另一方面，$H\in L^2(\mathbb{R})$是得到Paley-Wiener准则的第二条所必需的。
+Paley-Wiener准则表明$\abs{H(\omega)}$是能量有限的，并且衰减速度不能过快，特别地，$\abs{H(\omega)}$不能紧支，于是下一小节中提到的理想滤波器（\cref{def:ideal_filter}）都是不可能实现的。要求能量有限，是因为有限能量输入对应有限能量输出。激励$e(t)=\delta(t)$时，输入能量是有限的，$h(t)$的能量也是有限的，根据Parseval恒等式\eqref{eq-2-2-32}，$H(\omega)$的能量也是有限的；另一方面，$H\in L^2(\mathbb{R})$是得到Paley-Wiener准则的第二条所必需的。
 
 Paley-Wiener准则是因果性能量有限系统的必要特性，它没有对系统引入额外的要求。但是，得到这一条件需要比较复杂的数学知识，本书不作讨论。
 
 在分析电路时曾见过频率响应的另一种引入方式\cite{electronic_circuits}：
 \begin{definition}[频率响应]
-    \begin{equation}
+    \begin{equation}\label{eq-3-4-8}
         H(\omega)=Y(\omega)/X(\omega),
     \end{equation}
     其中$X(\omega)$是输入端口信号的频域形式（也就是激励），$Y(\omega)$是输出端口信号的频域形式（也就是响应）。
@@ -130,13 +130,13 @@ Paley-Wiener准则是因果性能量有限系统的必要特性，它没有对�
         H(\omega)=\frac{V_{\text{out}}(\omega)}{V_{\text{in}}(\omega)}=\frac{1}{1+\im\omega RC}.
     \end{equation}
 \end{example}
-可见相量法可以省去列写微分方程和求傅里叶变换的过程，直接得到频率响应，这也是前文中强调定义式$H(\omega)=Y(\omega)/X(\omega)$的原因。
+可见相量法可以省去列写微分方程和求傅里叶变换的过程，直接得到频率响应，这也是前文中强调定义式\eqref{eq-3-4-8}（$H(\omega)=Y(\omega)/X(\omega)$）的原因。
 
-值得一提的是，限制$h(t)\in L^1(\mathbb{R})$有时是不必要的。根据分布与函数的卷积定理（\cref{thm:distribution_func_conv}），在
+值得一提的是，限制$h(t)\in L^1(\mathbb{R})$有时是不必要的。根据分布与函数的卷积定理中的公式\eqref{eq-2-4-99}（\cref{thm:distribution_func_conv}），在
 \begin{equation}
     e(t)\in\mathcal{S}(\mathbb{R}),\ h(t)\in\mathcal{T}(\mathbb{R}),\quad\text{或}\quad e(t)\in\mathcal{T}(\mathbb{R}),\ h(t)\in\mathcal{S}(\mathbb{R})
 \end{equation}
-的情况下，同样有$Y(\omega)=H(\omega)X(\omega)$，例如，$h(t)=\delta+\delta_{1}\in\mathcal{T}(\mathbb{R})$就是一个将信号与它时延$1\,\mathrm{s}$所得信号相加的系统。
+的情况下，同样有$Y(\omega)=H(\omega)X(\omega)$（见式\eqref{eq-3-4-1}），例如，$h(t)=\delta+\delta_{1}\in\mathcal{T}(\mathbb{R})$就是一个将信号与它时延$1\,\mathrm{s}$所得信号相加的系统。
 
 \subsection{滤波器}\label{sub:filter}
 我们曾在\refsub{convolution}中提到，滤波就是把信号中的某些成分剔除或大幅减少，相当于在频域乘以一个函数，在时域上的表现则是与这个函数的傅里叶逆变换进行卷积。从频率响应的视角来看，滤波器就是一个系统，理想滤波器的幅频特性在某些频率处接近于$0$，而在另一些频率处接近于$1$。
@@ -208,7 +208,7 @@ Paley-Wiener准则是因果性能量有限系统的必要特性，它没有对�
     &=2\pi H(\omega_0)\delta_{\omega_0},
 \end{align}
 因此
-\begin{equation}
+\begin{equation}\label{eq-3-4-29}
     r(t)=H\sbr{\e^{\im\omega_0 t}}=H(\omega_0)\e^{\im\omega_0 t}=H(\omega_0)e(t).
 \end{equation}
 可见，将线性时不变系统视作一个线性算子，其特征向量为形如$\e^{\im\omega t}$的函数，由此定义：
@@ -241,22 +241,22 @@ Paley-Wiener准则是因果性能量有限系统的必要特性，它没有对�
 对于一般的线性时不变系统，可以将时延$t_0=-\varphi(\omega)/\omega$由常数推广为$\omega$的函数$\tau_p(\omega)$。此外，$\varphi(\omega)/\omega$是$\varphi(\omega)-\omega$图像的割线斜率，而$\dd\varphi(\omega)/\dd\omega$是该图像在$\omega$处的切线斜率，仿照电路分析中对于动态电阻和静态电阻的处理，我们定义相时延和群时延\cite{signal_systems}：
 \begin{definition}[相时延和群时延]
     \label{def:delay}
-    \begin{equation}
+    \begin{equation}\label{eq-3-4-32}
         \tau_p(\omega)=-\frac{\varphi(\omega)}{\omega}
     \end{equation}
     描述了系统对不同频率成分造成时延的情况，称之为\textbf{相时延}(phase delay)；将
-    \begin{equation}
+    \begin{equation}\label{eq-3-4-33}
         \tau_g(\omega)=-\frac{\dd\varphi(\omega)}{\dd\omega}
     \end{equation}
     称为\textbf{群时延}(group delay)或\textbf{包络延时}(envelope delay)。
 \end{definition}
 
-对于无失真传输系统，$\tau_p(\omega)=\tau_g(\omega)=t_0$。根据电路分析的经验，看到$\tau_p(\omega)=-\varphi(\omega)/\omega$而定义$\tau_g(\omega)=-\dd\varphi(\omega)/\dd\omega$是自然的，在处理非线性电阻的伏安特性曲线时也曾类似地定义动态电阻和静态电阻，但其物理意义并不十分明显，我们通过两个例子来理解它们的意义。
+对于无失真传输系统，$\tau_p(\omega)=\tau_g(\omega)=t_0$。根据电路分析的经验，从相时延公式\eqref{eq-3-4-32}出发定义群时延$\tau_g(\omega)=-\dd\varphi(\omega)/\dd\omega$（式\eqref{eq-3-4-33}）是自然的，在处理非线性电阻的伏安特性曲线时也曾类似地定义动态电阻和静态电阻，但其物理意义并不十分明显，我们通过两个例子来理解它们的意义。
 
 \begin{example}[相时延]\label{exmp:phase_delay}
     设输入信号为单频复指数函数$\e^{\im\omega_0 t}$，求频率响应为$H(\omega)$的线性时不变系统的输出信号$r(t)$。
 
-    解：我们已经在前面得到：
+    解：由前面得到的响应公式\eqref{eq-3-4-29}可知：
     \begin{equation}
         r(t)=H\sbr{\e^{\im\omega_0 t}}=H(\omega_0)\e^{\im\omega_0 t}=\abs{H(\omega_0)}\e^{\im(\omega_0 t+\varphi(\omega_0))}.
     \end{equation}
@@ -307,7 +307,7 @@ Paley-Wiener准则是因果性能量有限系统的必要特性，它没有对�
 
 \begin{lemma}\label{lemma:cos_filter}
     设系统的单位脉冲响应$h(t)$是实函数，则当单频余弦函数$e(t)=\cos(\omega_0 t+\theta)$通过系统时，响应为
-    \begin{equation}
+    \begin{equation}\label{eq-3-4-40}
         r(t)=\abs{H(\omega_0)}\cos(\omega_0 t+\theta+\varphi(\omega_0)).
     \end{equation}
 \end{lemma}
@@ -339,7 +339,7 @@ Paley-Wiener准则是因果性能量有限系统的必要特性，它没有对�
 \begin{example}[群时延]
     \label{exmp:group_delay}
     设输入信号为调幅信号（关于调幅信号，见\refsub{modulation}）：
-    \begin{equation}
+    \begin{equation}\label{eq-3-4-46}
         e(t)=\cos(\omega_m t)\cos(\omega_c t),
     \end{equation}
     其中$\omega_c$为载波角频率，$\omega_m$为被调制信号的角频率，且$\omega_c\gg \omega_m$。系统$H$的单位脉冲响应$h(t)$为实函数，频率响应为$H(\omega)$。求$e(t)$进入系统所得的输出信号$r(t)$。
@@ -354,8 +354,8 @@ Paley-Wiener准则是因果性能量有限系统的必要特性，它没有对�
     \begin{equation}
         e(t)=\frac{1}{2}\sbr{\cos((\omega_c+\omega_m)t)+\cos((\omega_c-\omega_m)t)}.
     \end{equation}
-    利用\cref{lemma:cos_filter}，有：
-    \begin{align}
+    利用\cref{lemma:cos_filter}中的响应公式\eqref{eq-3-4-40}，有：
+    \begin{align}\label{eq-3-4-48}
         r(t)&=\frac{1}{2}\abs{H(\omega_c+\omega_m)}\cos\paren{(\omega_c+\omega_m)t+\varphi(\omega_c+\omega_m)}\nonumber\\
         &\quad+\frac{1}{2}\abs{H(\omega_c-\omega_m)}\cos\paren{(\omega_c-\omega_m)t+\varphi(\omega_c-\omega_m)}.
     \end{align}
@@ -363,7 +363,7 @@ Paley-Wiener准则是因果性能量有限系统的必要特性，它没有对�
     \begin{equation}
         \varphi(\omega_c+\omega)\approx \varphi(\omega_c)+\left.\frac{\dd\varphi(\omega)}{\dd\omega}\right|_{\omega=\omega_c}\omega.
     \end{equation}
-    将其带入$r(t)$中，得到
+    将近似式代入响应式\eqref{eq-3-4-48}，得到
     \begin{align}
         r(t)&\approx\frac{1}{2}\abs{H(\omega_c)}\left[\cos\paren{(\omega_c+\omega_m)t+\varphi(\omega_c)+\left.\frac{\dd\varphi(\omega)}{\dd\omega}\right|_{\omega=\omega_c}\omega_m}\right.\nonumber\\
         &\qquad\qquad\left.{}+\cos\paren{(\omega_c-\omega_m)t+\varphi(\omega_c)-\left.\frac{\dd\varphi(\omega)}{\dd\omega}\right|_{\omega=\omega_c}\omega_m}\right]\nonumber\\
@@ -429,7 +429,7 @@ Paley-Wiener准则是因果性能量有限系统的必要特性，它没有对�
 \begin{equation}
     H(\omega)=\e^{-\im\omega \frac{L}{u}}=\e^{-\im kL},\quad k=\frac{\omega}{u}.
 \end{equation}
-我们用到了波速$u$的定义\refeqn{phase_velocity}。可以看出，$k$实际上是关于$\omega$的函数$k(\omega)=\omega/u$，但在研究单频正弦波时看不出这一点。
+我们用到了波速$u$的定义式\eqref{eq:phase_velocity}。可以看出，$k$实际上是关于$\omega$的函数$k(\omega)=\omega/u$，但在研究单频正弦波时看不出这一点。
 \begin{definition}[色散关系]
     介质中波数$k$与角频率$\omega$之间的函数关系$k(\omega)$称为\textbf{色散关系}(dispersion relation)。
 \end{definition}
@@ -450,7 +450,7 @@ Paley-Wiener准则是因果性能量有限系统的必要特性，它没有对�
     \end{equation}
     $v_p>v_g$时称为\textbf{正常色散}(normal dispersion)，前面介绍的波形展宽现象就是正常色散下的情况，而$v_p<v_g$时称为\textbf{反常色散}(anomalous dispersion)。
 \end{definition}
-另一方面，介质作为一个系统，其相时延和群时延分别为
+另一方面，介质作为一个系统，由相时延的定义式\eqref{eq-3-4-32}和群时延的定义式\eqref{eq-3-4-33}得
 \begin{align}
     \tau_p(\omega)&=-\frac{\varphi(\omega)}{\omega}=\frac{k(\omega)L}{\omega}=\frac{L}{v_p(\omega)},\\
     \tau_g(\omega)&=-\frac{\dd\varphi(\omega)}{\dd\omega}=\frac{\dd k(\omega)}{\dd\omega}L=\frac{L}{v_g(\omega)},
@@ -468,14 +468,14 @@ Paley-Wiener准则是因果性能量有限系统的必要特性，它没有对�
 \end{proposition}
 \begin{proof}
     设窄带光脉冲的中心频率为$\omega_0$，即其振幅谱$\hat{A}(\omega)$集中在$\omega_0$附近，做傅里叶反变换，得到的时域信号为$x=0$处经过的波形$A(t)$。对各频率成分引入相位因子$\e^{-\im k(\omega)x}$来表征波的传输，得到$x$处的波形为
-    \begin{equation}
+    \begin{equation}\label{eq-3-4-64}
         \psi(x,t)=\frac{1}{2\pi}\int_{-\infty}^{\infty}\hat{A}(\omega)\e^{\im(\omega t-k(\omega)x)}\,\dd\omega.
     \end{equation}
     对$k(\omega)$在$\omega_0$处做Taylor展开：
     \begin{equation}
         k(\omega)\approx k(\omega_0)+k'(\omega_0)(\omega-\omega_0).
     \end{equation}
-    将其代入$\psi(x,t)$中，得到
+    将近似式代入波形积分式\eqref{eq-3-4-64}，得到
     \begin{align}
         \psi(x,t)&=\frac{1}{2\pi}\int_{-\infty}^{\infty}\hat{A}(\omega)\e^{\im(\omega t-k(\omega_0)x-k'(\omega_0)(\omega-\omega_0)x)}\,\dd\omega\nonumber\\
         &=\frac{1}{2\pi}\e^{\im(\omega_0 t-k(\omega_0)x)}\int_{-\infty}^{\infty}\hat{A}(\omega)\e^{\im(\omega - \omega_0)(t - k'(\omega_0)x)}\,\dd\omega\nonumber\\
@@ -526,7 +526,7 @@ Paley-Wiener准则是因果性能量有限系统的必要特性，它没有对�
 \begin{equation}
     1+k_{\text{AM}}m(t).
 \end{equation}
-我们曾在\cref{exmp:group_delay}中使用这种调制方式来解释群时延的概念，事实上，当时所使用的是\textbf{双边带调幅}(DSB)，一般而言不能略去$1$倍的载波信号这一项，即
+我们曾在\cref{exmp:group_delay}中用调幅信号\eqref{eq-3-4-46}来解释群时延的概念，事实上，当时所使用的是\textbf{双边带调幅}(DSB)，一般而言不能略去$1$倍的载波信号这一项，即
 \begin{equation}
     v_{\text{AM}}(t)\neq k_{\text{AM}} m(t)A_c \cos(\omega_c t+\varphi_c)=v_{\text{DSB}}(t).
 \end{equation}

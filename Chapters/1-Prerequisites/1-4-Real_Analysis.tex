@@ -540,7 +540,7 @@ Fatou引理给出了积分与下极限之间的基本不等式，也是证明其
     d(f,g)=\int_{E}|f-g|^p\,\dd m,\quad d(\{x_n\},\{y_n\})=\sum_{n=0}^{\infty}|x_n-y_n|^p.
 \end{equation}
 
-不过，$0<p<1$的情况不是我们的主要目标，因为它们不构成范数空间。下面，我们给出以上几种空间在$1\leq p \leq \infty$时的范数定义；由Minkowski不等式可知，这些范数满足三角不等式，因而相应的空间是线性赋范空间。
+不过，$0<p<1$的情况不是我们的主要目标，因为它们不构成范数空间。下面，我们给出以上几种空间在$1\leq p \leq \infty$时的范数定义；由Minkowski不等式\eqref{eq-1-4-74}可知，这些范数满足三角不等式，因而相应的空间是线性赋范空间。
 
 \begin{definition}[$L^p$空间的范数]
     设$E$是可测集，如果$1\leq p<\infty$，定义
@@ -575,7 +575,7 @@ Fatou引理给出了积分与下极限之间的基本不等式，也是证明其
 
 \begin{theorem}[Hölder不等式]\label{thm:holder}
     设$f\in L^p(E),\ g\in L^q(E)$，有$f\cdot g\in L^1(E)$，并且
-    \begin{equation}
+    \begin{equation}\label{eq-1-4-73}
         \int_{E}|fg|\,\dd m\leq \|f\|_p\cdot \|g\|_q.
     \end{equation}
     当$1<p,q<\infty$且$f,g$不几乎处处为零时，等号成立当且仅当存在$\lambda>0$使得$|f|^p=\lambda |g|^q,\ \aee$。
@@ -583,17 +583,17 @@ Fatou引理给出了积分与下极限之间的基本不等式，也是证明其
 
 \begin{theorem}[Minkowski不等式]\label{thm:minkowski}
     $\forall f,g\in L^p(E)$，有$f+g\in L^p(E)$，并且
-    \begin{equation}
+    \begin{equation}\label{eq-1-4-74}
         \|f+g\|_p\leq \|f\|_p+\|g\|_p.
     \end{equation}
     当$1<p<\infty$且$f,g$不几乎处处为零时，等号成立当且仅当存在$\lambda>0$使得$f=\lambda g,\ \aee$。
 \end{theorem}
 
-Minkowski不等式表明，$L^p(E)$空间的范数满足三角不等式，因此是线性赋范空间。
+Minkowski不等式\eqref{eq-1-4-74}表明，$L^p(E)$空间的范数满足三角不等式，因此是线性赋范空间。
 
-利用积分的连续性，只要令$\mathbb{R}$上的函数在区间$[n,n+1)\ (n\in\mathbb{Z})$上取常值，即可得到上述不等式的离散形式，从而证明$l^p$空间也是线性赋范空间。
+利用积分的连续性，只要令$\mathbb{R}$上的函数在区间$[n,n+1)\ (n\in\mathbb{Z})$上取常值，即可得到上述不等式\eqref{eq-1-4-74}的离散形式，从而证明$l^p$空间也是线性赋范空间。
 
-另外，Hölder不等式还能够推出有限测度集上$L^p$空间的包含关系：
+另外，Hölder不等式\eqref{eq-1-4-73}还能够推出有限测度集上$L^p$空间的包含关系：
 \begin{corollary}
     设$m(E)<\infty$，则$\forall 1\leq p_1<p_2\leq \infty$，有$L^{p_2}(E)\subset L^{p_1}(E)$，并且
     \begin{equation}
@@ -768,11 +768,11 @@ Lebesgue可测函数及其Lebesgue积分的定义全都与\refsub{integral}中�
 \begin{theorem}\label{thm:vector_decomposition}
     设内积空间$V$有完备正交基$\{\mathbf{v}_1,\mathbf{v}_2,\dots ,\mathbf{v}_n\}$，则此空间中任意向量均有分解式
     \begin{equation}
-        \mathbf{w}=\sum_{i=1}^{n}\frac{\langle \mathbf{w},\mathbf{v}_j \rangle}{\langle \mathbf{v}_j,\mathbf{v}_j \rangle}\mathbf{v}_i,
+        \mathbf{w}=\sum_{i=1}^{n}\frac{\langle \mathbf{w},\mathbf{v}_i \rangle}{\langle \mathbf{v}_i,\mathbf{v}_i \rangle}\mathbf{v}_i,
     \end{equation}
     特别地，如果$\{\mathbf{v}_1,\mathbf{v}_2,\dots ,\mathbf{v}_n\}$是标准完备正交基，则
     \begin{equation}
-        \mathbf{w}=\sum_{i=1}^{n}\langle \mathbf{w},\mathbf{v}_j \rangle\mathbf{v}_i.
+        \mathbf{w}=\sum_{i=1}^{n}\langle \mathbf{w},\mathbf{v}_i \rangle\mathbf{v}_i.
     \end{equation}
 \end{theorem}
 \begin{proof}
@@ -781,7 +781,7 @@ Lebesgue可测函数及其Lebesgue积分的定义全都与\refsub{integral}中�
         \langle \mathbf{w},\mathbf{v}_j \rangle=\braket{\sum_{i = 1}^{n} c_i \mathbf{v}_i,\mathbf{v}_j} =c_j\langle \mathbf{v}_j,\mathbf{v}_j \rangle.
     \end{equation}
     因此
-    \begin{equation}
+    \begin{equation}\label{eq-1-4-94}
         c_j=\frac{\langle \mathbf{w},\mathbf{v}_j \rangle}{\langle \mathbf{v}_j,\mathbf{v}_j \rangle},\quad \mathbf{w}=\sum_{j = 1}^{n} \frac{\langle \mathbf{w},\mathbf{v}_j \rangle}{\langle \mathbf{v}_j,\mathbf{v}_j \rangle} \mathbf{v}_j.
     \end{equation}
     对于标准正交基，有$\langle \mathbf{v}_j,\mathbf{v}_j \rangle=1$。
@@ -790,16 +790,16 @@ Lebesgue可测函数及其Lebesgue积分的定义全都与\refsub{integral}中�
 以下定理是勾股定理的高维推广：
 \begin{theorem}[毕达哥拉斯定理]\label{thm:gougu}
     设内积空间$V$有完备正交基$\{\mathbf{v}_1,\mathbf{v}_2,\dots ,\mathbf{v}_n\}$，则
-    \begin{equation}
+    \begin{equation}\label{eq-1-4-95}
         |\mathbf{w}|^2=\sum_{i=1}^{n}|\langle\mathbf{w},\mathbf{v}_i\rangle|^2|\mathbf{v}_i|^2.
     \end{equation}
     特别地，如果$\{\mathbf{v}_1,\mathbf{v}_2,\dots ,\mathbf{v}_n\}$是标准完备正交基，则
-    \begin{equation}
+    \begin{equation}\label{eq-1-4-96}
         |\mathbf{w}|^2=\sum_{i=1}^{n}|\langle\mathbf{w},\mathbf{v}_i\rangle|^2.
     \end{equation}
 \end{theorem}
 \begin{proof}
-    直接将$\mathbf{w}$与自己做内积并带入\cref{thm:vector_decomposition}，得到
+    直接将$\mathbf{w}$与自己做内积并带入\cref{thm:vector_decomposition}证明中得到的分解式\eqref{eq-1-4-94}，得到
     \begin{align}
         |\mathbf{w}|^2 & =\braket{\sum_{i=1}^{n}\langle \mathbf{w},\mathbf{v}_i\rangle \mathbf{v}_i,\sum_{i=1}^{n}\langle \mathbf{w},\mathbf{v}_i\rangle \mathbf{v}_i}\nonumber \\
                        & =\sum_{i=1}^{n}|\langle\mathbf{w},\mathbf{v}_i\rangle|^2\langle\mathbf{v}_i,\mathbf{v}_i\rangle+\sum_{1\leq i<j\leq n}\langle \mathbf{w},\mathbf{v}_i\rangle\langle \mathbf{w},\mathbf{v}_j\rangle\langle \mathbf{v}_i,\mathbf{v}_j\rangle\nonumber \\
@@ -834,7 +834,7 @@ Lebesgue可测函数及其Lebesgue积分的定义全都与\refsub{integral}中�
     对于一个正交函数系$\{f_i(t)\}_{i=1}^{\infty}$，如果不存在非零的函数$g(t)\notin\{f_i(t)\}_{i=1}^{\infty}$使得$g(t)$与$\{f_i(t)\}_{i=1}^{\infty}$中的所有函数正交，就称$\{f_i(t)\}_{i=1}^{\infty}$为\textbf{完备正交函数系}。
 \end{definition}
 
-完备性意味着$L^2([0,T])$空间中的任一函数$f(t)$均可分解为这个函数系的级数$\sum_{i = 1}^{\infty} a_i f_i(t)$，我们沿用\cref{thm:vector_decomposition}计算这些系数：
+完备性意味着$L^2([0,T])$空间中的任一函数$f(t)$均可分解为这个函数系的级数$\sum_{i = 1}^{\infty} a_i f_i(t)$，我们沿用\cref{thm:vector_decomposition}证明中的系数公式\eqref{eq-1-4-94}计算这些系数：
 \begin{equation}
     a_i=\frac{(g,f_i)}{(f_i,f_i)}=\frac{\int_{T}g(t)f_i^*(t)\,\dd t}{\int_{T}|f_i(t)|^2\,\dd t}.
 \end{equation}
