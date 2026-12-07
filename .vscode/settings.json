@@ -7,6 +7,9 @@
     "python-envs.defaultPackageManager": "ms-python.python:conda",
     "latex-workshop.formatting.latex": "latexindent",
     "latex-workshop.latex.autoBuild.run": "never",
+    "latex-workshop.synctex.afterBuild.enabled": false,
+    "latex-workshop.view.pdf.reload.transition": "none",
+    "latex-workshop.latex.watch.pdf.delay": 1500,
     "latex-workshop.latex.recipe.default": "LaTeXmk (XeLaTeX, Chinese)",
     "latex-workshop.latex.recipes": [
         {

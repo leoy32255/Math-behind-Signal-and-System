@@ -3,7 +3,7 @@
 
 \subsection{相时延与群时延}\label{sub:phase_group_delay}
 
-对于连续系统，我们通过相时延和群时延的概念（\cref{def:delay}），建立了系统的相频特性与系统对激励信号造成的相时延和群时延之间的关系，自然要问：对于离散系统，相频特性是否也有类似的物理意义？答案是肯定的，本节就来讨论这个问题，并给出离散情况下的最小相位系统的概念。
+对于连续系统，我们通过\hyperref[def:delay]{相时延和群时延的定义}，建立了系统的相频特性与系统对激励信号造成的相时延和群时延之间的关系，自然要问：对于离散系统，相频特性是否也有类似的物理意义？答案是肯定的，本节就来讨论这个问题，并给出离散情况下的最小相位系统的概念。
 
 \begin{definition}[相时延与群时延]
     对于一个因果、稳定的线性时不变系统，设其相频特性为$\varphi(\Omega)$，则系统的\textbf{相时延}定义为
@@ -38,7 +38,7 @@
 
 特别地，如果系统的相频特性$\varphi(\Omega)$是$\Omega$的线性函数，即$\varphi(\Omega)=-k\Omega$，则系统的相时延为常数$k$，即系统对所有频率的序列的相时延都是$k$，因此称其为\textbf{线性相位系统}。
 
-类似\cref{def:eigenfunction}，$\e^{\im\Omega_0 n}\ (-\pi<\Omega_0\leq\pi)$为离散系统$H$的\textbf{特征函数}。
+按照\hyperref[def:eigenfunction]{系统特征函数的定义}，$\e^{\im\Omega_0 n}\ (-\pi<\Omega_0\leq\pi)$为离散系统$H$的\textbf{特征函数}。
 
 \begin{example}[群时延]
     设输入序列为调幅序列
@@ -51,7 +51,7 @@
     \begin{equation}
         e[n]=\frac{1}{2}\sbr{\cos((\Omega_c+\Omega_m)n)+\cos((\Omega_c-\Omega_m)n)}.
     \end{equation}
-    利用\cref{lemma:digital_cos_filter}中的响应公式\eqref{eq-7-2-7}，有：
+    利用单频余弦序列的响应引理（\cref{lemma:digital_cos_filter}），有：
     \begin{align}
         r[n]&=\frac{1}{2}\abs{H(\e^{\im(\Omega_c+\Omega_m)})}\cos((\Omega_c+\Omega_m)n+\varphi(\Omega_c+\Omega_m)) \nonumber \\
         &\quad+\frac{1}{2}\abs{H(\e^{\im(\Omega_c-\Omega_m)})}\cos((\Omega_c-\Omega_m)n+\varphi(\Omega_c-\Omega_m)).\label{eq-7-3-8}
@@ -100,7 +100,7 @@
     \end{equation}
     为了求出$R(z)$的逆z变换，我们考虑使用留数定理的方法。由于系统函数$H(z)$的收敛域包含$|z|\geq 1$，只要选取一个半径$R>1$的圆$C_R:t\mapsto R\e^{\im t},\ t\in[0,2\pi)$作为围道，就能够保证$R(z)$在$C_R$上解析，从而留数定理的方法适用。
 
-    设$H(z)$没有本性奇点，记它的极点集合为$\{p_k\}$，它们都在围道$C_R$的内部。由逆z变换的留数定理公式\eqref{eq-6-1-55}，有：
+    设$H(z)$没有本性奇点，记它的极点集合为$\{p_k\}$，它们都在围道$C_R$的内部。由\hyperref[thm:z_inverse]{逆z变换的留数公式}，有：
     \begin{align}
         r[n]&=\frac{1}{2\pi\im}\oint_{C_R}R(z)z^{n-1}\,\dd z \nonumber \\
         &=\sum_{k}\Res\paren{R(z)z^{n-1},p_k}+\Res\paren{R(z)z^{n-1},\e^{\im\Omega}} \nonumber \\
@@ -199,7 +199,7 @@
 \begin{proof}
     $H(z)$的零点、极点分别为$\braces{\overline{1/z_k}}$和$\{z_k\}$，由于$|z_k|<1$，$\overline{1/z_k}$位于单位圆外，而$z_k$位于单位圆内，因此系统是稳定的。
 
-    我们来验证，乘积式\eqref{eq-7-3-27}中的每一项都是全通系统，从而它们的级联也是全通系统。记
+    我们来验证，上述乘积中的每一项都是全通系统，从而它们的级联也是全通系统。记
     \begin{equation}
         H_k(z)=\frac{1-\overline{z_k}z}{z-z_k},
     \end{equation}

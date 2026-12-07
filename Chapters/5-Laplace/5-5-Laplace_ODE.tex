@@ -17,19 +17,19 @@
 用同样的方法，我们还可以得到$\delta$的平移和导数的拉普拉斯变换：
 \begin{align}
     \braket{\mathcal{L}\delta_a,\varphi}&=\braket{\mathcal{F}[\e^{-\sigma t}\delta_a],\varphi}\nonumber\\
-    &=\braket{\delta_a,\mathcal{F}[\e^{-\sigma t}\varphi]}\nonumber\\
+    &=\braket{\delta_a,\e^{-\sigma t}\mathcal{F}\varphi}\nonumber\\
     &=\e^{-\sigma a}\mathcal{F}\varphi(a)\nonumber\\
-    &=\int_{-\infty}^{\infty}\varphi(t)\e^{-sa}\,\dd t\nonumber\\
+    &=\int_{-\infty}^{\infty}\varphi(\omega)\e^{-(\sigma+\im\omega)a}\,\dd\omega\nonumber\\
     &=\braket{\e^{-sa},\varphi},
 \end{align}
 \begin{align}
     \braket{\mathcal{L}[\delta'],\varphi}&=\braket{\mathcal{F}[\e^{-\sigma t}\delta'],\varphi}\nonumber\\
-    &=\braket{\delta',\mathcal{F}[\e^{-\sigma t}\varphi]}\nonumber\\
+    &=\braket{\delta',\e^{-\sigma t}\mathcal{F}\varphi}\nonumber\\
     &=-\braket{\delta,\paren{\e^{-\sigma t}\mathcal{F}\varphi}'}\nonumber\\
     &=-\braket{\delta,-\sigma\e^{-\sigma t}\mathcal{F}\varphi+\e^{-\sigma t}(\mathcal{F}\varphi)'}\nonumber\\
-    &=\braket{\delta,\sigma\e^{-\sigma t}\mathcal{F}\varphi+\im\omega\e^{-\sigma t}\mathcal{F}\varphi}\nonumber\\
-    &=(\sigma+\im\omega)\mathcal{F}\varphi(0)\nonumber\\
-    &=\int_{-\infty}^{\infty}\varphi(t)s\,\dd t\nonumber\\
+    &=\braket{\delta,\sigma\e^{-\sigma t}\mathcal{F}\varphi+\e^{-\sigma t}\mathcal{F}[\im\omega\varphi]}\nonumber\\
+    &=\sigma(\mathcal{F}\varphi)(0)+\mathcal{F}[\im\omega\varphi](0)\nonumber\\
+    &=\int_{-\infty}^{\infty}(\sigma+\im\omega)\varphi(\omega)\,\dd\omega\nonumber\\
     &=\braket{s,\varphi}.
 \end{align}
 因此我们得到：
@@ -71,7 +71,7 @@
         &=\evalat{f(t)\e^{-st}}{0-}{\infty}+\int_{0-}^{\infty}f(t)s\e^{-st}\,\dd t\nonumber\\
         &=s\mathcal{L}f(s)-f(0-).
     \end{align}
-    对于初值定理，只要在\cref{thm:initial_value}的证明中使用时域微分公式\eqref{eq-5-5-7}即可。
+    在\hyperref[thm:initial_value]{初值定理}的证明中改用时域微分公式\eqref{eq-5-5-7}即可。
 \end{proof}
 
 形式上，$u(0-)=\delta(0-)=0$，自然得到
@@ -86,7 +86,7 @@ $\delta$的各阶导数同理，可见这样的定义方式帮助我们避开了
 \begin{equation}
     \mathcal{L}\sbr{f^{(n)}(t)}(s)=s^n\mathcal{L}f(s)-s^{n-1}f(0-)-s^{n-2}f'(0-)-\cdots-f^{(n-1)}(0-)
 \end{equation}
-可以将常系数线性微分方程转化为代数方程，还能够一并处理起始状态（\cref{def:initial_state}）\footnote{数学上，我们使用经典的单边拉普拉斯变换以处理带初始条件的初值问题（\cref{def:initial_value_prob}）。}。我们先提出一个一般的解法，再通过一个具体的例子来展示拉普拉斯变换的威力。
+可以将常系数线性微分方程转化为代数方程，还能够一并处理\hyperref[def:initial_state]{起始状态}\footnote{数学上，我们使用经典的单边拉普拉斯变换以处理带初始条件的\hyperref[def:initial_value_prob]{初值问题}。}。我们先提出一个一般的解法，再通过一个具体的例子来展示拉普拉斯变换的威力。
 
 考虑常系数线性微分方程
 \begin{equation}
@@ -349,7 +349,7 @@ $\delta$的各阶导数同理，可见这样的定义方式帮助我们避开了
 \begin{equation}
     \mathbf{y}(t)=\mathcal{L}^{-1}\sbr{(sI-A)^{-1}\mathbf{y}_0}(t)+\mathcal{L}^{-1}\sbr{(sI-A)^{-1}\mathbf{F}(s)}(t).
 \end{equation}
-根据拉普拉斯变换的卷积定理中的式\eqref{eq-5-2-28}，令$\mathcal{L}^{-1}\sbr{(sI-A)^{-1}}(t)=\phi(t)u(t)$，则解为
+根据\hyperref[thm:laplace_convolution]{拉普拉斯变换的卷积定理}，令$\mathcal{L}^{-1}\sbr{(sI-A)^{-1}}(t)=\phi(t)u(t)$，则解为
 \begin{align}
     \mathbf{y}(t)&=\phi(t)u(t)\mathbf{y}_0+(\phi(t)u(t))*\mathbf{f}(t)\nonumber\\
     &=\phi(t)u(t)\mathbf{y}_0+\int_0^{t}\phi(t-\tau)\mathbf{f}(\tau)\,\dd\tau,\quad t>0.
@@ -450,15 +450,15 @@ $\delta$的各阶导数同理，可见这样的定义方式帮助我们避开了
 
 要求其系统函数，使用输出与输入的复频域形式之比的定义较为方便。对状态变量方程两边进行拉普拉斯变换，有
 \begin{align}
-    s\mathbf{Q}(s)-\mathbf{q}(0-)&=A\mathbf{Q}(s)+B\mathbf{E}(s),\\
+    s\mathbf{Q}(s)-\mathbf{q}(0-)&=A\mathbf{Q}(s)+B\mathbf{E}(s),\label{eq:laplace_state_in_domain}\\
     \mathbf{R}(s)&=C\mathbf{Q}(s)+D\mathbf{E}(s).\label{eq-5-5-66}
 \end{align}
-由前一个方程，
+从状态方程\eqref{eq:laplace_state_in_domain}解出$\mathbf{Q}(s)$，
 \begin{align}
     \mathbf{Q}(s)&=(sI-A)^{-1}\mathbf{q}(0-)+(sI-A)^{-1}B\mathbf{E}(s)\nonumber\\
     &=\Phi(s)\mathbf{q}(0-)+\Phi(s)B\mathbf{E}(s).
 \end{align}
-代入方程\eqref{eq-5-5-66}，得到
+将上式代入输出方程\eqref{eq-5-5-66}，得到
 \begin{align}
     \mathbf{R}(s)&=C\sbr{\Phi(s)\mathbf{q}(0-)+\Phi(s)B\mathbf{E}(s)}+D\mathbf{E}(s)\nonumber\\
     &=C\Phi(s)\mathbf{q}(0-)+\sbr{C\Phi(s)B+D}\mathbf{E}(s),

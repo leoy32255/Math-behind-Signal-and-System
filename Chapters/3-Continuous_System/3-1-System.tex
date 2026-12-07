@@ -268,7 +268,7 @@
 \begin{equation}
     k(x,y)=H_x\sbr{\delta(x-y)}=H\sbr{\tau_y\delta(x)}=\tau_y H\sbr{\delta(x)}=h(x-y).
 \end{equation}
-带入叠加定理中的积分式\eqref{eq-3-1-18}，即得：
+将这个核代入叠加定理的积分表示，即得
 \begin{equation}\label{eq-3-1-23}
     r(x)=\int_{-\infty}^{\infty}h(x-y)e(y)\,\dd y=(h*e)(x).
 \end{equation}
@@ -283,7 +283,7 @@
     “系统$H$是线性时不变系统”等价于“响应是激励与单位脉冲响应$h$的卷积”，即$r(t)=(h*e)(t)$。
 \end{proposition}
 
-线性时不变系统的单位阶跃响应是单位脉冲响应的积分，可以利用此关系式\eqref{eq-3-1-25}进行单位脉冲响应或单位阶跃响应的求解，下一小节中将给出一个利用此方法的例子。
+线性时不变系统的单位阶跃响应是单位脉冲响应的积分，知道其中一个响应，就可以据此求出另一个，下一小节中将给出一个利用此方法的例子。
 
 \begin{proposition}[单位阶跃响应]
     \label{prop:step_response}
@@ -301,7 +301,7 @@
     \end{align}
 \end{proof}
 
-最后，我们来说明系统的一个重要特性：\textbf{因果性}，并利用$r(t)=(h*e)(t)$（见式\eqref{eq-3-1-23}）给出线性时不变系统的因果性条件。
+最后，我们来说明系统的一个重要特性：\textbf{因果性}，并利用卷积关系\eqref{eq-3-1-23}给出线性时不变系统的因果性条件。
 
 \begin{definition}[因果性]
     \label{def:causuality}
@@ -323,11 +323,11 @@
     \end{equation}
 \end{proposition}
 \begin{proof}
-    只要取$e_1(t)=e(t),\ e_2(t)=0$，就从式\eqref{eq:causality}推出式\eqref{eq:linear_causality}；反之，如果式\eqref{eq:linear_causality}成立，则任意$e_1,e_2$满足
+    在式\eqref{eq:causality}中取$e_1=e,\ e_2=0$，由线性性即得式\eqref{eq:linear_causality}。反过来，假设式\eqref{eq:linear_causality}成立。若两个激励在$t_0$之前相同，则有
     \begin{equation}
         e_1(t)=e_2(t)\ \mathrm{for}\ t<t_0,\quad\text{即}\quad e_1(t)-e_2(t)=0\ \mathrm{for}\ t<t_0,
     \end{equation}
-    根据式\eqref{eq:linear_causality}，有
+    将式\eqref{eq:linear_causality}用于差值激励$e_1-e_2$，由线性性可得式\eqref{eq:causality}所要求的响应关系：
     \begin{equation}
         r_1(t)-r_2(t)=0\ \mathrm{for}\ t<t_0,\quad\text{即}\quad r_1(t)=r_2(t)\ \mathrm{for}\ t<t_0.
     \end{equation}
@@ -345,11 +345,11 @@
     其中$h$为单位脉冲响应。
 \end{proposition}
 \begin{proof}
-    只要取$t_0=0$，就从式\eqref{eq:linear_causality}推出式\eqref{eq:lti_causality_io}；用时不变性，式\eqref{eq:lti_causality_io}可以推出式\eqref{eq:linear_causality}。
+    在式\eqref{eq:linear_causality}中取$t_0=0$，便得到式\eqref{eq:lti_causality_io}。反过来，由时不变性，可将式\eqref{eq:lti_causality_io}中的时间原点移至任意$t_0$，从而得到式\eqref{eq:linear_causality}。
 
     对于单位脉冲响应，
     \begin{equation}
         \delta=0\ \mathrm{for}\ t<0\implies h(t)=0\ \mathrm{for}\ t<0.
     \end{equation}
-    反过来，如果$h(t)=0,\ e(t)=0\ \mathrm{for}\ t<0$，则根据\cref{prop:conv_supp}，有$r(t)=(h*e)(t)=0\ \mathrm{for}\ t<0$。
+    反过来，如果$h(t)=0,\ e(t)=0\ \mathrm{for}\ t<0$，则由卷积的支集性质（\cref{prop:conv_supp}），有$r(t)=(h*e)(t)=0\ \mathrm{for}\ t<0$。
 \end{proof}

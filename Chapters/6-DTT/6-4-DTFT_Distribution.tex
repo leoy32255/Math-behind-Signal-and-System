@@ -3,7 +3,7 @@
 
 如何分析$l^1$以外的序列，例如$x[n]=\cos(\Omega_0 n)$的频率成分？
 
-当$\Omega_0/\pi$是无理数时，$x[n]$不是周期序列，不能对其做DFT。一种直接的想法是利用z变换。然而，\refsub{dtft}中指出，序列频谱在z变换的收敛域包含单位圆的情况下就是z变换在单位圆上的取值，如式\eqref{eq-6-2-24}所示。当单位圆不在z变换的收敛域中时，这一方法就失效了——对于$l^1$以外的序列，z变换仅仅是一种变换域分析的手段，无法展示序列的频率成分。例如，对于$x[n]=\cos(\Omega_0 n)$，根据\cref{def:ROC}中的式\eqref{eq-6-1-8}，$r=R=1$，$x[n]$的z变换没有收敛域。
+当$\Omega_0/\pi$是无理数时，$x[n]$不是周期序列，不能对其做DFT。一种直接的想法是利用z变换。然而，\refsub{dtft}中指出，序列频谱在z变换的收敛域包含单位圆的情况下就是z变换在单位圆上的取值，如式\eqref{eq-6-2-24}所示。当单位圆不在z变换的收敛域中时，这一方法就失效了——对于$l^1$以外的序列，z变换仅仅是一种变换域分析的手段，无法展示序列的频率成分。例如，对于$x[n]=\cos(\Omega_0 n)$，根据收敛域内外半径的计算公式\eqref{eq-6-1-8}，$r=R=1$，$x[n]$的z变换没有收敛域。
 
 可见，目前为止，我们还没有一种合适的工具来分析此类序列，包括最基本的复指数序列和正余弦序列。直观上，我们需要引入冲激项$\delta$来描述这些序列的频谱，需要做的工作与\refsec{Distributions}是类似的。
 
@@ -47,7 +47,7 @@
     \end{equation}
     可以归纳地重复上述过程，最终得到$\Phi(\Omega)\in\mathcal{C}(\mathbb{T})$。
 
-    另一方面，根据\cref{thm:converge_speed}，$\Phi(\Omega)\in\mathcal{C}(\mathbb{T})\implies\phi[n]\in\mathcal{S}(\mathbb{Z})$。
+    另一方面，根据傅里叶系数随光滑阶数衰减的定理（\cref{thm:converge_speed}），$\Phi(\Omega)\in\mathcal{C}(\mathbb{T})\implies\phi[n]\in\mathcal{S}(\mathbb{Z})$。
 \end{proof}
 
 \begin{definition}[缓增序列]
@@ -66,7 +66,7 @@ $\mathcal{C}(\mathbb{T})$的对偶空间是分布空间$\mathcal{D}(\mathbb{T})$
 \begin{equation}
     \IDTFT(\Phi(\Omega))[n]=\frac{1}{2\pi}\int_{-\pi}^{\pi}\Phi(\Omega)\e^{\im\Omega n}\,\dd\Omega=\phi[-n].
 \end{equation}
-在\cref{thm:DTFT_plancherel}的式\eqref{eq-6-2-39}中取$y[n]=\overline{\phi[n]}$，则$Y(\e^{\im\Omega})=\overline{\Phi(\Omega)}$，得到：
+在DTFT的Parseval内积恒等式\eqref{eq-6-2-39}中取$y[n]=\overline{\phi[n]}$，则$Y(\e^{\im\Omega})=\overline{\Phi(\Omega)}$，得到：
 \begin{equation}
     \sum_{n=-\infty}^{\infty}x[n]\phi[n]=\frac{1}{2\pi}\int_{-\pi}^{\pi}X(\e^{\im\Omega})\Phi(\Omega)\,\dd\Omega.
 \end{equation}
@@ -113,7 +113,7 @@ $\mathcal{C}(\mathbb{T})$的对偶空间是分布空间$\mathcal{D}(\mathbb{T})$
     \begin{equation}
         X=2\pi\sum_{k=-\infty}^{\infty}\delta_{\Omega_0+2\pi k}=2\pi\tau_{\Omega_0}\shah_{2\pi},
     \end{equation}
-    其中，平移算子$\tau$的定义可以参考\cref{def:distribution_delay}，$\shah_{2\pi}$是\cref{def:shah}给出的以$2\pi$为周期的Dirac梳状分布。
+    其中，$\tau$是\hyperref[def:distribution_delay]{分布的平移算子}，$\shah_{2\pi}$是以$2\pi$为周期的\hyperref[def:shah]{Dirac梳状分布}。
 
     但是，事实上，我们不需要采用像$2\pi\tau_{\Omega_0}\shah_{2\pi}$这么复杂的符号，这一方面是因为$2\pi\delta_{\Omega_0}$已经足以描述$X$的行为，并且其意义是不言自明的；另一方面，从本节中对于配对的定义可以看出，$\mathcal{C}(\mathbb{T}),\mathcal{D}(\mathbb{T})$是否进行周期化并不影响分布的运算，换言之，$2\pi\delta_{\Omega_0}$和$2\pi\tau_{\Omega_0}\shah_{2\pi}$在$\mathcal{D}(\mathbb{T})$中\textbf{完全是同一个分布}。因此，$X=2\pi\delta_{\Omega_0}$。
 \end{example}
@@ -158,15 +158,15 @@ $\mathcal{C}(\mathbb{T})$的对偶空间是分布空间$\mathcal{D}(\mathbb{T})$
     \end{equation}
 \end{definition}
 
-\begin{definition}[分布的卷积]
+\begin{definition}[分布的卷积]\label{def:periodic_distribution_convolution}
     设$X,Y\in\mathcal{D}(\mathbb{T}),\ \Phi\in\mathcal{C}(\mathbb{T})$，则$X,Y$的周期卷积为
     \begin{equation}\label{eq-6-4-23}
         \langle X*Y,\Phi\rangle=\langle X(u),\langle Y(v),\Phi(u+v)\rangle\rangle.
     \end{equation}
 \end{definition}
-与\cref{def:conv_distr_distr}不同，由于是有限区间上的积分，分布的卷积总是有定义的。%与\cref{exmp:associative_loss}的比较？
+与\hyperref[def:conv_distr_distr]{实轴上的分布卷积}不同，由于是有限区间上的积分，分布的卷积总是有定义的。%与\cref{exmp:associative_loss}的比较？
 
-请读者自行验证定义式\eqref{eq-6-4-23}对于正则分布成立。周期函数的卷积见\cref{def:period_conv}中的式\eqref{eq-4-6-2}。
+请读者验证，对于正则分布，上述定义给出了\hyperref[def:period_conv]{周期函数的卷积}。
 
 容易验证，对于时域的配对而言，同样有：
 \begin{equation}
@@ -270,15 +270,15 @@ $\mathcal{C}(\mathbb{T})$的对偶空间是分布空间$\mathcal{D}(\mathbb{T})$
     \end{equation}
 \end{proposition}
 \begin{proof}
-    $\im \Phi'$的傅里叶系数为
+    $-\im \Phi'$的傅里叶系数为
     \begin{align}
-        \frac{1}{2\pi}\int_{-\pi}^{\pi}\im \Phi'(\Omega)\e^{-\im \Omega n}\,\dd\Omega&=\frac{\im}{2\pi}\paren{\evalat{\Phi(\Omega)\e^{-\im \Omega n}}{-\pi}{\pi}-\int_{-\pi}^{\pi}\Phi(\Omega)(\e^{-\im \Omega n})'\,\dd\Omega} \nonumber \\
+        \frac{1}{2\pi}\int_{-\pi}^{\pi}\bigl(-\im \Phi'(\Omega)\bigr)\e^{-\im \Omega n}\,\dd\Omega&=-\frac{\im}{2\pi}\paren{\evalat{\Phi(\Omega)\e^{-\im \Omega n}}{-\pi}{\pi}-\int_{-\pi}^{\pi}\Phi(\Omega)(\e^{-\im \Omega n})'\,\dd\Omega} \nonumber \\
         &=\frac{n}{2\pi}\int_{-\pi}^{\pi}\Phi(\Omega)\e^{-\im\Omega n}\,\dd\Omega \nonumber \\
         &=n\phi[n].
     \end{align}
     因此
     \begin{equation}
-        \langle nx,\phi\rangle=\langle x,n\phi\rangle=\langle X,\im\Phi'\rangle=\langle \im X',\Phi\rangle.
+        \langle nx,\phi\rangle=\langle x,n\phi\rangle=\langle X,-\im\Phi'\rangle=\langle \im X',\Phi\rangle.
     \end{equation}
 \end{proof}
 
@@ -305,7 +305,7 @@ $\mathcal{C}(\mathbb{T})$的对偶空间是分布空间$\mathcal{D}(\mathbb{T})$
     \end{equation}
 \end{proof}
 
-\begin{theorem}[频域卷积定理]
+\begin{theorem}[频域卷积定理]\label{thm:periodic_distribution_frequency_convolution}
     \begin{equation}\label{eq-6-4-48}
         \DTFT(x[n]y[n])=X*Y.
     \end{equation}
@@ -386,20 +386,20 @@ $\mathcal{C}(\mathbb{T})$的对偶空间是分布空间$\mathcal{D}(\mathbb{T})$
 \begin{example}
     本例探究$\delta'$的性质。
     \begin{equation}
-        \langle \delta',\Phi\rangle=-\langle\delta,\Phi'\rangle=-\Phi'(0).
+        \langle \delta',\Phi\rangle=-\langle\delta,\Phi'\rangle=-\frac{\Phi'(0)}{2\pi}.
     \end{equation}
-    与\cref{exmp:delta'}类似，$\delta'$的作用是取$0$处的导数的相反数。根据\cref{prop:DTFT_derivative}中的式\eqref{eq-6-4-41}，有：
+    这里的周期分布配对带有$1/(2\pi)$因子。由常数序列的变换$\DTFT(1)=2\pi\delta$和\hyperref[prop:DTFT_derivative]{频域微分性质}，得到
     \begin{equation}
-        \DTFT(n)=\im\delta',
+        \DTFT(n)=2\pi\im\delta',
     \end{equation}
-    这表明$\delta'$是$x[n]=-\im n$的DTFT。
+    这表明$\delta'$是$x[n]=-\im n/(2\pi)$的DTFT。
 \end{example}
 
-利用分布卷积的定义式\eqref{eq-6-4-23}，容易得到
+利用\hyperref[def:periodic_distribution_convolution]{周期分布卷积的定义}，容易得到
 \begin{equation}
     \delta_a*\delta_b=\frac{1}{2\pi}\delta_{a+b},\quad \delta_a*X=\frac{1}{2\pi}\tau_a X.
 \end{equation}
-结合上式与频域卷积定理中的式\eqref{eq-6-4-48}可得：（注意周期函数的卷积带有系数$1/2\pi$）
+结合上式与\hyperref[thm:periodic_distribution_frequency_convolution]{频域卷积定理}，并计入周期卷积的系数$1/(2\pi)$，可得
 
 \begin{example}[单边正弦、余弦序列的离散时间傅里叶变换]
     \begin{align}
@@ -415,7 +415,7 @@ $\mathcal{C}(\mathbb{T})$的对偶空间是分布空间$\mathcal{D}(\mathbb{T})$
 
 \subsection{分布的离散时间傅里叶变换的连续性}\label{sub:DTFT_continuous}
 
-类似于\cref{thm:distribution_fourier_continuous}，我们有：
+类似于实轴上分布的傅里叶变换的连续性（\cref{thm:distribution_fourier_continuous}），我们有：
 \begin{theorem}\label{thm:DTFT_continuous_1}
     设$\{X_k\}_{k=1}^\infty\subset\mathcal{D}(\mathbb{T}),\ X\in\mathcal{D}(\mathbb{T})$，如果$X_k\to X$，则$x_k[n]\to x[n],\ \forall n\in\mathbb{Z}$。
 \end{theorem}
@@ -462,7 +462,7 @@ $\mathcal{C}(\mathbb{T})$的对偶空间是分布空间$\mathcal{D}(\mathbb{T})$
     \begin{equation}
         \sum_{n=-\infty}^{\infty}g[n]=g[0]+\sum_{n\neq 0}g[n]\leq C|\phi[0]|+2M'\sum_{n=1}^{\infty}\frac{1}{n^2}<\infty.
     \end{equation}
-    由离散控制收敛定理（\cref{cor:discrete_DCT}），可得
+    由\hyperref[cor:discrete_DCT]{离散控制收敛定理}，可得
     \begin{equation}
         \langle x,\phi\rangle=\sum_{n=-\infty}^{\infty}x[n]\phi[n]=\lim_{k\to\infty}\sum_{n=-\infty}^{\infty}x_k[n]\phi[n]=\lim_{k\to\infty}\langle x_k,\phi\rangle,
     \end{equation}
@@ -548,7 +548,7 @@ $\mathcal{C}(\mathbb{T})$的对偶空间是分布空间$\mathcal{D}(\mathbb{T})$
     \end{align}
 \end{proof}
 
-由DTFT的Parseval定理（\cref{thm:DTFT_plancherel}中的式\eqref{eq-6-2-39}），
+由DTFT的Parseval内积恒等式\eqref{eq-6-2-39}，
 \begin{equation}
     E_x=\frac{1}{2\pi}\int_{-\pi}^{\pi}|X(\e^{\im\Omega})|^2\,\dd\Omega,
     \quad
@@ -614,7 +614,7 @@ $\mathcal{C}(\mathbb{T})$的对偶空间是分布空间$\mathcal{D}(\mathbb{T})$
 \end{equation}
 因此，讨论频率表示时，约定先将频率按模$2\pi$归并，再合并同频率项。区间的两个端点$-\pi$和$\pi$代表同一个频率，不能重复计算。
 
-由离散傅里叶反演公式\eqref{eq-6-3-12}（\cref{thm:DFT_inv}），任何周期为$N$的序列都能精确地表示为$N$个复指数序列之和，因而属于$\mathcal{P}_{\mathrm d}$。它的平均功率为
+由\hyperref[thm:DFT_inv]{离散傅里叶反演公式}，任何周期为$N$的序列都能精确地表示为$N$个复指数序列之和，因而属于$\mathcal{P}_{\mathrm d}$。它的平均功率为
 \begin{equation}
     P_x=\frac{1}{N}\sum_{n=0}^{N-1}|x[n]|^2.
 \end{equation}
@@ -772,7 +772,7 @@ $\mathcal{C}(\mathbb{T})$的对偶空间是分布空间$\mathcal{D}(\mathbb{T})$
     \begin{equation}
         |q_M[l]|\leq\|x\|_\infty\|y\|_\infty.
     \end{equation}
-    这给出了\cref{thm:DTFT_continuous_2}所需的一致缓增性，因而$\DTFT(q_M)\to\DTFT(r_{xy})$。
+    这验证了弱收敛定理（\cref{thm:DTFT_continuous_2}）所要求的一致缓增性，因而$\DTFT(q_M)\to\DTFT(r_{xy})$。
 
     也可以直接核对分布收敛。任取$\Phi\in\mathcal{C}(\mathbb{T})$，其傅里叶系数$\phi[l]$速降，故$\sum_l|\phi[l]|<\infty$。利用与$M$无关的可求和控制项$\|x\|_\infty\|y\|_\infty|\phi[l]|$，可将极限与求和交换：
     \begin{equation}
@@ -780,7 +780,7 @@ $\mathcal{C}(\mathbb{T})$的对偶空间是分布空间$\mathcal{D}(\mathbb{T})$
     \end{equation}
     由DTFT的配对定义，这正是上述周期分布收敛。
 
-    最后，对有限支集序列$x_M,y_M$应用\cref{thm:discrete_energy_wiener_khinchin}中的式\eqref{eq-6-4-82}，得到
+    最后，对有限支集序列$x_M,y_M$应用\hyperref[thm:discrete_energy_wiener_khinchin]{离散能量信号的Wiener-Khinchin定理}，得到
     \begin{equation}
         \DTFT(q_M)=\frac{X_M\overline{Y_M}}{2M+1}\longrightarrow\DTFT(r_{xy})=2\pi S_{xy}.
     \end{equation}

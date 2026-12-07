@@ -93,16 +93,30 @@
             \infty, & x=0
         \end{dcases}
     \end{equation}
-    满足：\\
-    \ding{172} 采样性质：$f(x)\delta(x)=f(0)\delta(x)$；\\
-    \ding{173} 积分性质：$\int_{-\infty}^{\infty}\delta(x)\,\dd x=1$，从而$\int_{-\infty}^{\infty}f(x)\delta(x)\,\dd x=f(0)$；\\
-    \ding{174} $\delta(x)$函数是偶函数：$\delta(-x)=\delta(x)$。
+    \ding{172} 采样性质
+    \begin{equation}\label{eq:dirac_sampling}
+        f(x)\delta(x)=f(0)\delta(x).
+    \end{equation}
+    \ding{173} 积分性质
+    \begin{equation}\label{eq:dirac_integral}
+        \int_{-\infty}^{\infty}\delta(x)\,\dd x=1,\qquad \int_{-\infty}^{\infty}f(x)\delta(x)\,\dd x=f(0).
+    \end{equation}
+    \ding{174} 偶性
+    \begin{equation}\label{eq:dirac_even}
+        \delta(-x)=\delta(x).
+    \end{equation}
 \end{definition}
 这个函数可视为一些性质较好的函数如高斯函数、采样函数集中到$x=0$附近时的极限情况，从而具备很多优美的性质，见\refsub{approach}。实际上，它应该作为一个分布（而不是函数）来理解，并且是无限阶可导的，我们将在\refsub{general_distributions}中详细讨论这一点。目前，我们仅能从形式和直观上定义这样一个函数。
 
-根据以上定义中列举的性质，可以得到$\delta$函数的伸缩变换性质：$\displaystyle \delta(ax)=\frac{1}{|a|}\delta(x)$，这是因为我们需要保证：
+由积分性质还可以得到$\delta$函数的伸缩公式
+\begin{equation}\label{eq:dirac_scaling}
+    \delta(ax)=\frac{1}{|a|}\delta(x),\qquad a\ne 0.
+\end{equation}
+对任意测试函数$\varphi$，令$y=ax$并按$a$的符号整理积分上下限，可得
 \begin{equation}
-    \int_{-\infty}^{\infty}\delta(ax)\,\dd(ax)=a\int_{-\infty}^{\infty}\delta(y)\,\dd y=a.
+    \int_{-\infty}^{\infty}\delta(ax)\varphi(x)\,\dd x
+    =\frac{1}{|a|}\int_{-\infty}^{\infty}\delta(y)\varphi(y/a)\,\dd y
+    =\frac{\varphi(0)}{|a|}.
 \end{equation}
 我们规定，$\delta_a(x)=\delta(x-a)$，即在$x=a$处采样的Dirac函数。
 
@@ -173,11 +187,11 @@
 将它进行时移，可得
 \begin{equation}
     \delta_k[n]=\delta[n-k]=\begin{dcases}
-        1, & \text{if }n=0,     \\
-        0, & \text{if }n\neq 0.
+        1, & \text{if }n=k,     \\
+        0, & \text{if }n\neq k.
     \end{dcases}
 \end{equation}
-它与Dirac $\delta$函数一样，都具有采样性质：$x[n]\delta_k[n]=x[k]\delta_k[n],\ \forall n$。
+与连续情形的采样公式\eqref{eq:dirac_sampling}类似，平移后的单位脉冲序列满足$x[n]\delta_k[n]=x[k]\delta_k[n],\ \forall n$。
 \begin{definition}[单位阶跃序列]
     \begin{equation}
         u[n]=\begin{dcases}

@@ -30,7 +30,7 @@
     \mathbf{y}[k]=A^k\mathbf{y}[0]+\sum_{i=0}^{k-1}A^{k-1-i}\mathbf{f}[i].
 \end{equation}
 
-利用解的存在性与唯一性，可以仿照\cref{thm:n_order_ODE}的方法进一步说明：
+利用解的存在性与唯一性，可以仿照连续时间齐次方程组解空间维数的证明（\cref{thm:n_order_ODE}）进一步说明：
 \begin{theorem}
     $N$阶线性差分方程组的解空间$S$构成$N$维实线性空间。
 \end{theorem}
@@ -184,7 +184,7 @@ Cayley-Hamilton定理（见\refsub{eigenvector}）的内容是，设矩阵$A$的
 \begin{equation}
     \mathbf{y}_{\zi}[n]=\phi[n]\mathbf{c}=\phi[n]\mathbf{y}_0.
 \end{equation}
-最终，我们得到了常系数线性差分方程组的通解公式，它与\cref{cor:differential_equation_system}给出的初值解公式\eqref{eq-3-3-67}非常相似，并且与上一小节中通过迭代法得到的通解公式\eqref{eq-7-5-3}一致：
+最终，我们得到了常系数线性差分方程组的通解公式，它与连续时间线性方程组的初值解公式（\cref{cor:differential_equation_system}）非常相似，并且与上一小节中通过迭代法得到的通解公式\eqref{eq-7-5-3}一致：
 \begin{theorem}
     设$\phi[n]$为带有初始值的方程组
     \begin{equation}

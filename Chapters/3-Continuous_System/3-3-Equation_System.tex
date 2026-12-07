@@ -72,7 +72,7 @@
 \end{definition}
 
 称
-\begin{equation}
+\begin{equation}\label{eq-3-3-7}
     \frac{\dd\mathbf{y}}{\dd t}=A(t)\mathbf{y}+\mathbf{f}(t)
 \end{equation}
 是线性微分方程，是因为函数$A(t)\mathbf{y}$对$\mathbf{y}$的每个分量都是线性的。以$\mathbf{f}(t)$为系统的激励，以初始条件为零向量时的解作为这个系统的零状态响应，则容易看出系统是线性的，但由于系数矩阵$A(t)$随时间变化，系统不具备时不变性。
@@ -88,7 +88,7 @@
     y_1=y,\quad y_2=y',\quad \cdots,\quad y_n=y^{(n-1)}
 \end{equation}
 得到
-\begin{equation}
+\begin{equation}\label{eq-3-3-10}
     \begin{aligned}
         \frac{\dd y_1}{\dd t}&=y_2,\\
         \frac{\dd y_2}{\dd t}&=y_3,\\
@@ -98,7 +98,7 @@
     \end{aligned}
 \end{equation}
 写成矩阵的形式，即
-\begin{equation}
+\begin{equation}\label{eq-3-3-11}
     \frac{\dd\mathbf{y}}{\dd t}=\begin{bmatrix}
     0 & 1 & 0 & \cdots & 0\\
     0 & 0 & 1 & \cdots & 0\\
@@ -116,11 +116,7 @@
 
 熟悉多项式理论的读者不难发现，上面的矩阵恰为原方程的特征多项式的友矩阵，它的行列式即为特征多项式。
 
-将线性微分方程组转化为线性微分方程也总是可行的。对于方程组
-\begin{equation}
-    \frac{\dd\mathbf{y}}{\dd t}=A(t)\mathbf{y}+\mathbf{f}(t),
-\end{equation}
-令$A=PJP^{-1}$，其中$J$为$A$的Jordan标准型，做换元$\mathbf{z}=P^{-1}\mathbf{y}$，则以上方程化为
+将线性微分方程组\eqref{eq-3-3-7}转化为线性微分方程也总是可行的，但其计算较为繁琐，且不失我们主要关注的对象，下面只给出$A$是常数矩阵，即线性方程组的特例。令$A=PJP^{-1}$，其中$J$为$A$的Jordan标准型，做换元$\mathbf{z}=P^{-1}\mathbf{y}$，则以上方程化为
 \begin{equation}
     \frac{\dd\mathbf{z}}{\dd t}=J\mathbf{z}+P^{-1}\mathbf{f}(t).
 \end{equation}
@@ -283,19 +279,19 @@ Picard定理适用范围很广，但我们仅仅关注线性微分方程组，�
     \end{equation}
 \end{definition}
 
-\begin{theorem}[Liouville公式]
+\begin{theorem}[Liouville公式]\label{thm:liouville_wronskian}
     设$\mathbf{y}_1(t),\mathbf{y}_2(t),\cdots,\mathbf{y}_n(t)$为方程$\displaystyle\frac{\dd\mathbf{y}}{\dd t}=A(t)\mathbf{y}$的解，$W(t)$为它们的Wronsky行列式，则$\forall t_0\in (a,b)$，有
     \begin{equation}
-        W(t)=W(t_0)\e^{-\int_{t_0}^t \mathrm{tr}A(s)\,\dd s},\quad \forall t\in(a,b).
+        W(t)=W(t_0)\e^{\int_{t_0}^t \mathrm{tr}A(s)\,\dd s},\quad \forall t\in(a,b).
     \end{equation}
 \end{theorem}
 
 这个定理的证明比较繁琐，可以在\cite{ode}等常微分方程的教材中找到，此处略去证明。它表明，$W(t)$要么在整个区间$(a,b)$上恒为零，要么在整个区间$(a,b)$上恒不为零。因此，
 \begin{align}
     &\{\mathbf{y}_k(t)\}_{k=1}^n\text{线性无关}\nonumber\\
-    &\iff \forall t\in(a,b),\ W(t)\neq 0\nonumber\\
-    &\iff \exists t_0\in(a,b),\ W(t_0)\neq 0\nonumber\\
-    &\iff \exists t_0\in(a,b),\ \{\mathbf{y}_k(t_0)\}_{k=1}^n\text{线性无关}.
+    \iff& \forall t\in(a,b),\ W(t)\neq 0\nonumber\\
+    \iff& \exists t_0\in(a,b),\ W(t_0)\neq 0\nonumber\\
+    \iff & \exists t_0\in(a,b),\ \{\mathbf{y}_k(t_0)\}_{k=1}^n\text{线性无关}.
 \end{align}
 
 以上的定义和定理实际上适用于更一般的齐次微分方程组
@@ -304,7 +300,7 @@ Picard定理适用范围很广，但我们仅仅关注线性微分方程组，�
 \end{equation}
 而不仅仅是线性的情况。
 
-考虑由齐次线性微分方程转化而来的齐次线性微分方程组，则我们实际上只需要向量值函数$\mathbf{y}_1(t),\mathbf{y}_2(t),\cdots,\mathbf{y}_n(t)$的第一个分量，而后续的分量是前一分量的导数，第一个分量线性相关，则后续分量线性相关。这启发我们对数量值函数定义：
+考虑由齐次线性微分方程转化而来的齐次线性微分方程组\eqref{eq-3-3-10}，则我们实际上只需要向量值函数$\mathbf{y}_1(t),\mathbf{y}_2(t),\cdots,\mathbf{y}_n(t)$的第一个分量，而后续的分量是前一分量的导数，第一个分量线性相关，则后续分量线性相关。这启发我们对数量值函数定义：
 \begin{definition}[数量值函数的线性相关性]
     函数$y_1(t),y_2(t),\cdots,y_n(t)$在区间$(a,b)$上是\textbf{线性相关}的，如果存在不全为零的常数$c_1,c_2,\cdots,c_n$，使得
     \begin{equation}
@@ -332,7 +328,7 @@ Picard定理适用范围很广，但我们仅仅关注线性微分方程组，�
     \end{equation}
 \end{definition}
 
-我们知道，这种方程组的矩阵具有特殊的形式，它的迹恰为原方程的$-a_1(t)$，代入Liouville公式得到
+我们知道，这种方程组的系数矩阵形如\eqref{eq-3-3-11}，它的迹恰为原方程的$-a_1(t)$，代入\hyperref[thm:liouville_wronskian]{Liouville公式}得到
 \begin{equation}
     W(t)=W(t_0)\e^{-\int_{t_0}^t a_1(s)\,\dd s},\quad \forall t\in(a,b).
 \end{equation}
@@ -607,7 +603,7 @@ Picard定理适用范围很广，但我们仅仅关注线性微分方程组，�
 
 特别地，向量值函数和数量值函数也可视作特殊的矩阵值函数，只要矩阵的形状能够进行矩阵乘法即可。由于矩阵的乘法通常不具有交换律，\textbf{矩阵值函数的卷积也不具有交换律}。
 
-解的公式\eqref{eq-3-3-67}同样可以用线性时不变系统的视角来解释：如果以$\mathbf{f}(t)$作为系统的激励，$\mathbf{y}(t)$作为系统的响应，则以上公式中前半部分为零输入响应，\textbf{后半部分为零状态响应，它是基本解矩阵与激励的“卷积”}。
+上述初值问题的解同样可以用线性时不变系统的视角来解释：如果以$\mathbf{f}(t)$作为系统的激励，$\mathbf{y}(t)$作为系统的响应，则以上公式中前半部分为零输入响应，\textbf{后半部分为零状态响应，它是基本解矩阵与激励的“卷积”}。
 
 类似于\refsub{fundamental_solution}中用基本解得到的方程的解的公式\eqref{eq-3-2-45}，
 \begin{equation}
@@ -680,7 +676,7 @@ Picard定理适用范围很广，但我们仅仅关注线性微分方程组，�
     就描述了这个系统中的状态变量与激励的关系，状态变量满足一个常系数线性微分方程组，而激励为方程组的非齐次项；响应直接取自两个状态变量。
 \end{example}
 
-上一节中，我们已经给出了关于状态变量的方程组的求解方法，所用的解的公式见式\eqref{eq-3-3-67}。已知初始条件$\mathbf{q}(0)$，则状态变量的解为
+将常系数非齐次方程组的初值解（\cref{cor:differential_equation_system}）用于状态方程。已知初始条件$\mathbf{q}(0)$，则状态变量的解为
 \begin{equation}\label{eq-3-3-75}
     \mathbf{q}(t)=\e^{At}\mathbf{q}(0)+\int_{0}^t \e^{A(t-s)}B\mathbf{e}(s)\,\dd s,
 \end{equation}
@@ -767,41 +763,44 @@ Picard定理适用范围很广，但我们仅仅关注线性微分方程组，�
 
     不妨设两个状态变量的起始状态均为$0$，要使系统在$t=T$时刻达到状态$z_1(T)=z_{1f},\ z_2(T)=z_{2f}$。下面来设计这个激励信号。
 
-    首先，解关于$z_1(t)$的一阶微分方程，得到
-    \begin{equation}
+    首先，解关于$z_1(t)$的一阶微分方程$\dot{z_1} = \lambda z_1+z_2$，得到
+    \begin{equation}\label{eq-3-3-85}
         z_1(t)=\e^{\lambda t}\int_0^t \e^{-\lambda s}z_2(s)\,\dd s.
     \end{equation}
 
-    令$z_1(T)=z_{1f}$，则
+    解关于$z_2(t)$的微分方程$\dot{z}_2 = \lambda z_2 + e(t)$，并考虑起始状态$z_2(0)=0$，得到
     \begin{equation}
-        z_{1f}=\e^{\lambda T}\int_0^T \e^{-\lambda s}z_2(s)\,\dd s.
-    \end{equation}
-    这是一个关于$z_2(t)$的积分方程。考虑到$z_2(t)$满足
-    \begin{equation}\label{eq-3-3-87}
-        z_2(0)=0,\quad z_2(T)=z_{2f},\quad \int_{0}^T \e^{-\lambda s}z_2(s)\,\dd s=z_{1f}\e^{-\lambda T}
-    \end{equation}
-    这三个约束条件，我们不妨尝试给$z_2(t)$分配三个待定系数，并考虑最简单的情况，即$z_2(t)$为二阶多项式：
-    \begin{equation}
-        z_2(t)=at^2+bt+c.
+        z_2(t) = \mathrm{e}^{\lambda t}\int_0^t \mathrm{e}^{-\lambda \tau} e(\tau)\,\mathrm{d}\tau.
     \end{equation}
 
-    代入约束条件\eqref{eq-3-3-87}，得到
+    将$z_2(t)$代入式\eqref{eq-3-3-85}中，得到
     \begin{equation}
-        c=0,\quad 2aT+b=z_{2f},
+        z_{1}(t) = \e^{\lambda t}\int_0^t \e^{-\lambda s} \left( \mathrm{e}^{\lambda s}\int_0^s \mathrm{e}^{-\lambda \tau} e(\tau)\,\mathrm{d}\tau \right) \,\mathrm{d}s = \e^{\lambda t}\int_0^t \left( \int_0^s \mathrm{e}^{-\lambda \tau} e(\tau)\,\mathrm{d}\tau \right) \,\mathrm{d}s.
     \end{equation}
-    \begin{align}
-        z_{1f}\e^{-\lambda T}&=\int_0^T \e^{-\lambda s}(as^2+bs)\,\dd s\nonumber\\
-        &=\paren{-\frac{a}{\lambda}T^2-\frac{b}{\lambda}T+\frac{2a}{\lambda^2}T+\frac{b}{\lambda^2}}\e^{-\lambda T}-\frac{2a}{\lambda^2}-\frac{b}{\lambda^2}.
-    \end{align}
-    解得
-    \begin{align}
-        a&=\frac{\lambda^2 z_{1f}\e^{-\lambda T}-\lambda z_{2f}\e^{-\lambda T}}{T^2},\nonumber\\
-        b&=\frac{2\lambda z_{2f}\e^{-\lambda T}-2\lambda^2 z_{1f}\e^{-\lambda T}}{T},\quad c=0.
-    \end{align}
-
-    于是，我们设计出了一个激励，使得两个状态变量同时达到目标状态：
+    积分区域为 $0 \le \tau \le s \le t$，交换积分顺序得到
     \begin{equation}
-        e(t)=\frac{\dd z_2}{\dd t}-\lambda z_2(t)=2at+b-\lambda (at^2+bt).
+        z_{1}(t) =\e^{\lambda t}\int_0^t \e^{-\lambda \tau}e(\tau)\,\dd\tau\int_\tau^t ds =\e^{\lambda t}\int_0^t (t - \tau) \mathrm{e}^{-\lambda \tau} e(\tau)\,\mathrm{d}\tau.
+    \end{equation}
+    代入终态条件 $z_1(T)=z_{1f},\; z_2(T)=z_{2f}$，得到关于 $e(t)$ 的两个积分方程约束：
+    \begin{align}
+        z_2(T) &= \mathrm{e}^{\lambda T}\int_0^T \mathrm{e}^{-\lambda \tau} e(\tau)\,\mathrm{d}\tau = z_{2f},\\
+        z_1(T) &= \e^{\lambda T}\int_0^T (T - \tau) \mathrm{e}^{-\lambda \tau} e(\tau)\,\mathrm{d}\tau = z_{1f}.
+    \end{align}
+    因此，不妨给$e(t)$分配两个待定系数，例如
+    \begin{equation}
+        e(t)=\e^{\lambda t}(\alpha+ \beta t),
+    \end{equation}
+    代入上述两个积分方程，指数因子完全消去，只需做简单多项式积分：\begin{align} 
+        \displaystyle&\int_0^T (T-\tau)(\alpha \tau + \beta)\,\mathrm{d}\tau = \frac{1}{6}\alpha T^3 + \frac{1}{2}\beta T^2 = z_{1f}\mathrm{e}^{-\lambda T}, \\
+        \displaystyle&\int_0^T (\alpha \tau + \beta)\,\mathrm{d}\tau = \frac{1}{2}\alpha T^2 + \beta T = z_{2f}\mathrm{e}^{-\lambda T}. 
+    \end{align}
+    解此二元线性方程组，得
+    \begin{equation}
+        \alpha = \frac{6Tz_{2f} - 12z_{1f}}{T^3}\mathrm{e}^{-\lambda T}, \qquad \beta = \frac{6z_{1f} - 2Tz_{2f}}{T^2}\mathrm{e}^{-\lambda T}.
+    \end{equation}
+    因此所设计的激励信号为
+    \begin{equation}
+        e(t) = \mathrm{e}^{\lambda(t-T)}\left(\frac{6Tz_{2f} - 12z_{1f}}{T^3}t + \frac{6z_{1f} - 2Tz_{2f}}{T^2}\right).
     \end{equation}
 \end{example}
 
@@ -937,7 +936,7 @@ Picard定理适用范围很广，但我们仅仅关注线性微分方程组，�
     是列满秩的，即$\rank\mathcal{O}=n$。
 \end{theorem}
 \begin{proof}
-    设系统的状态矩阵、输入矩阵和输出矩阵分别为$A,B,C$，则其对偶系统的状态矩阵、输入矩阵和输出矩阵分别为$A^T,C^T,B^T$。根据可控性的满秩判别法与可控矩阵的公式\eqref{eq-3-3-100}，对偶系统是可控的当且仅当\textbf{可控矩阵}
+    设系统的状态矩阵、输入矩阵和输出矩阵分别为$A,B,C$，则其对偶系统的状态矩阵、输入矩阵和输出矩阵分别为$A^T,C^T,B^T$。根据可控性的满秩判别法，对偶系统是可控的当且仅当\textbf{可控矩阵}
     \begin{equation}
         \begin{bmatrix}
         C^T & A^TC^T & (A^T)^2C^T & \cdots & (A^T)^{n-1}C^T

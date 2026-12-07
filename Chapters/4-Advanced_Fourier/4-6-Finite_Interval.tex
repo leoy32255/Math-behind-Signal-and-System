@@ -25,7 +25,7 @@
         f*g&=g*f.
     \end{align}
 \end{proposition}
-它的证明与\cref{prop:conv_prop}类似，不再赘述。
+证明与实线上卷积的线性性、结合律和交换律（\cref{prop:conv_prop}）相同。
 
 \begin{proposition}[函数反转]
     设$f,g$为以$T$为周期的周期函数，则有：
@@ -58,14 +58,14 @@
     \end{align}
 \end{proof}
 
-不过，周期函数的卷积也与经典的卷积有一些差别。例如，在函数的平移和伸缩变换下，卷积不再具有类似\cref{prop:conv_signal_shift}中的性质，因为这两个性质的证明都依赖于无穷的积分区间。
+不过，周期函数的卷积也与经典的卷积有一些差别。例如，在函数的平移和伸缩变换下，不能直接沿用实线上卷积的平移和伸缩性质（\cref{prop:conv_signal_shift}），因为这两个性质的证明都依赖于无穷的积分区间。
 
-在\refsub{poisson_summation}中，我们指出，周期函数可以视作Schwartz函数的周期延拓，并且周期函数的傅里叶级数的系数正比于紧支函数的傅里叶变换在离散点处的取值（周期为$1$时见式\eqref{eq-4-1-14}）。因此，我们希望周期函数的卷积的傅里叶系数也具有类似卷积定理的性质。事实也确实如此。我们先引入以下结论：
+在\refsub{poisson_summation}中，我们指出，周期函数可以视作Schwartz函数的周期延拓，并且周期函数的傅里叶级数的系数正比于紧支函数的傅里叶变换在离散点处的取值，式\eqref{eq-4-1-14}给出了周期为$1$的情形。因此，我们希望周期函数的卷积的傅里叶系数也具有类似卷积定理的性质。事实也确实如此。我们先引入以下结论：
 \begin{claim}
     设$1\le p<\infty$，$1/p+1/q=1$，$f\in L^p(\mathbb{R})$，$g\in L^q(\mathbb{R})$，则$f*g$在$\mathbb{R}$上有界且一致连续。
 \end{claim}
 
-将$L^2([0,T])$空间中的周期函数$f,g$视作$L^2(\mathbb{R})$空间中紧支函数的周期延拓。由周期卷积的定义式\eqref{eq-4-6-2}，有
+将$L^2([0,T])$空间中的周期函数$f,g$视作$L^2(\mathbb{R})$空间中紧支函数的周期延拓。由周期卷积的定义，有
 \begin{align}
     \abs{f*g(x)}&=\frac{1}{T}\abs{\int_0^{T}f(y)g(x-y)\,\dd y}\nonumber\\
     &\leq \frac{1}{T}\paren{\int_0^{T}\abs{f(y)}^2\,\dd y}^{1/2}\paren{\int_0^{T}\abs{g(x-y)}^2\,\dd y}^{1/2}\nonumber\\
@@ -118,7 +118,7 @@
 
 对信号进行加窗再进行傅里叶变换，即为短时傅里叶变换：
 
-\begin{definition}[短时傅里叶变换]
+\begin{definition}[短时傅里叶变换]\label{def:stft}
     设$f\in L^2(\mathbb{R})$，$w:\mathbb{R}\to\mathbb{C}$为窗函数，则$f$的\textbf{短时傅里叶变换}(short-time Fourier transform, STFT)定义为：
     \begin{lralign}[eq-4-6-13]
         \mathrm{STFT}_{f,w}(\tau,\xi)&=\mathcal{F}\sbr{f(t)w(t-\tau)}(\xi)\\
@@ -177,10 +177,10 @@
         &=2\pi f(t)\norm{w}_2^2=2\pi f(t).
     \end{lralign}
 
-    以上过程对$f(t)w(t-\tau)$使用了傅里叶反演公式\eqref{eq-2-2-7}并忽略了在不连续点的取值问题。式\eqref{eq-4-6-14}已经验证$f(t)w(t-\tau)\in L^1(\mathbb{R})$，但是\refsub{fourier_inversion}中傅里叶反演公式所需的其他条件需要对$f,w$做出更严格的假设，这里不再赘述。
+    以上过程对$f(t)w(t-\tau)$使用了\hyperref[claim:fourier_inversion]{傅里叶反演公式}并忽略了在不连续点的取值问题。式\eqref{eq-4-6-14}已经验证$f(t)w(t-\tau)\in L^1(\mathbb{R})$，但是\refsub{fourier_inversion}中傅里叶反演公式所需的其他条件需要对$f$和不同的窗函数$w$做出更严格的假设，这里不再赘述。
 \end{proof}
 
-即使不要求窗函数归一化，我们也能得到与式\eqref{eq-4-6-16}类似的公式，但会引入额外的系数，这解释了为什么我们以$L^2$范数归一化窗函数。
+即使不要求窗函数归一化，我们也能得到类似的短时傅里叶反演公式，但会引入额外的系数，这解释了为什么我们以$L^2$范数归一化窗函数。
 
 在适当的伸缩变换下，可以保证窗函数满足能量归一化的条件，而不改变时域截取的特性。那么，应该如何选取窗函数的宽度呢？为了回答这个问题，我们首先需要研究窗在宽度变化时，短时傅里叶变换的行为特性。
 
@@ -225,7 +225,7 @@
     &=\mathcal{F}f(\omega)*\mathcal{F}\sbr{w(t-\tau)}(\omega)\\
     &=\mathcal{F}f(\omega)*\paren{\e^{-\im\omega\tau}\mathcal{F}w(\omega)}.
 \end{lralign}
-考虑窗函数的伸缩变换$\displaystyle w_a(t)=\frac{1}{\sqrt{a}}w\paren{\frac{t}{a}}\ (a>0)$，容易验证这个变换保持$L^2$范数为$1$不变，此外，根据傅里叶变换的伸缩公式\eqref{eq-2-2-24}，有：
+考虑窗函数的伸缩变换$\displaystyle w_a(t)=\frac{1}{\sqrt{a}}w\paren{\frac{t}{a}}\ (a>0)$，容易验证这个变换保持$L^2$范数为$1$不变，此外，根据\hyperref[thm:FT_stretch]{傅里叶变换的伸缩定理}，有：
 \begin{equation}
     \mathcal{F}w_a(\xi)=\sqrt{a}\mathcal{F}w(a\xi).
 \end{equation}
@@ -268,7 +268,7 @@
     这样，伸缩参数$a$可以延拓至整个实轴。
 \end{definition}
 
-小波变换的定义式\eqref{eq-4-6-25}有些奇怪：我们不仅使得窗函数可以任意伸缩，还去掉了短时傅里叶变换定义式\eqref{eq-4-6-13}中的振荡因子$\e^{-2\pi\im\xi t}$。这是因为，小波变换不仅仅是为了\textbf{多分辨率分析}(multi-resolution analysis, MRA)而对短时傅里叶变换的推广，它还要求小波母函数$\psi$本身就具有振荡特性，从而能够提取信号的频率成分信息。
+小波变换的定义式\eqref{eq-4-6-25}有些奇怪：我们不仅使得窗函数可以任意伸缩，还去掉了\hyperref[def:stft]{短时傅里叶变换定义}中的振荡因子$\e^{-2\pi\im\xi t}$。这是因为，小波变换不仅仅是为了\textbf{多分辨率分析}(multi-resolution analysis, MRA)而对短时傅里叶变换的推广，它还要求小波母函数$\psi$本身就具有振荡特性，从而能够提取信号的频率成分信息。
 
 为了保证小波母函数的振荡特性，通常要求小波母函数的直流分量为$0$\cite{mathematics_in_signal_processing}：
 \begin{equation}
@@ -285,7 +285,7 @@
 
 使用频率形式的傅里叶变换，仅仅是因为需要借助傅里叶变换的工具来分析小波变换，使用角频率也不会产生本质区别。
 
-我们很快会看到，式\eqref{eq-4-6-28}给出的条件保证了小波变换可逆，并使得小波变换的Plancherel公式成立。
+我们很快会看到，这一容许性条件保证了小波变换可逆，并使得小波变换的Plancherel公式成立。
 
 容许性条件蕴含了小波母函数的直流分量为$0$：
 
@@ -308,18 +308,18 @@
     矛盾。
 \end{proof}
 
-\begin{theorem}[小波变换的Plancherel公式]
+\begin{theorem}[小波变换的Plancherel公式]\label{thm:wavelet_plancherel}
     设$f,g\in L^2(\mathbb{R})$，$\psi$为满足容许性条件的小波母函数，则
     \begin{equation}\label{eq-4-6-32}
         (f,g)=\frac{1}{C_{\psi}}\int_{-\infty}^{\infty}a^{-2}\,\dd a\int_{-\infty}^{\infty}\mathrm{WT}_{f,\psi}(a,b)\overline{\mathrm{WT}_{g,\psi}(a,b)}\,\dd b.
     \end{equation}
 \end{theorem}
 \begin{proof}
-    根据\refsub{fourier_operation_properties}中的Plancherel定理，式\eqref{eq-2-2-32}表明：
+    根据\hyperref[thm:plancherel]{Plancherel定理}可得：
     \begin{equation}
         (f,g)=(\hat{f},\hat{g})=\int_{-\infty}^{\infty}\hat{f}(\xi)\overline{\hat{g}(\xi)}\,\dd\xi,
     \end{equation}
-    其中$\hat{f},\hat{g}$分别为$f,g$的傅里叶变换。另一方面，考察式\eqref{eq-4-6-32}右侧内层的积分：
+    其中$\hat{f},\hat{g}$分别为$f,g$的傅里叶变换。另一方面，考察式\eqref{eq-4-6-32}右侧关于$b$的内层积分：
     \begin{equation}
         \int_{-\infty}^{\infty}\mathrm{WT}_{f,\psi}(a,b)\overline{\mathrm{WT}_{g,\psi}(a,b)}\,\dd b=\paren{\mathrm{WT}_{f,\psi}(a,\cdot),\mathrm{WT}_{g,\psi}(a,\cdot)}.
     \end{equation}
@@ -334,7 +334,7 @@
         &=\abs{a}^{-1/2}\hat{f}(\xi)\cdot\abs{a}\overline{\hat{\psi}(a\xi)}\nonumber\\
         &=\abs{a}^{1/2}\hat{f}(\xi)\overline{\hat{\psi}(a\xi)}.
     \end{align}
-    于是，式\eqref{eq-4-6-32}右侧内层的积分化为
+    将变换式\eqref{eq-4-6-36}分别用于$f$和$g$，式\eqref{eq-4-6-32}右侧的内层积分就化为
     \begin{align}
         &\phantom{=}\int_{-\infty}^{\infty}\mathrm{WT}_{f,\psi}(a,b)\overline{\mathrm{WT}_{g,\psi}(a,b)}\,\dd b\nonumber\\
         &=\int_{-\infty}^{\infty}\mathcal{F}_b\sbr{\mathrm{WT}_{f,\psi}(a,b)}(\xi)\overline{\mathcal{F}_b\sbr{\mathrm{WT}_{g,\psi}(a,b)}(\xi)}\,\dd\xi\nonumber\\
@@ -352,35 +352,41 @@
     \end{align}
 \end{proof}
 
-\begin{theorem}[小波变换反演公式]
+\begin{theorem}[小波变换反演公式]\label{thm:wavelet_inversion}
     设$f\in L^2(\mathbb{R})$，$\psi$为满足容许性条件的小波母函数，则
     \begin{equation}\label{eq-4-6-39}
-        f(t)=\frac{1}{C_{\psi}}\int_{-\infty}^{\infty}\abs{a}^{-5/2}\,\dd a\int_{-\infty}^{\infty}\mathrm{WT}_{f,\psi}(a,b)\overline{\psi_{a,b}(t)}\,\dd b.
+        f(t)=\frac{1}{C_{\psi}}\int_{-\infty}^{\infty}\abs{a}^{-2}\,\dd a\int_{-\infty}^{\infty}\mathrm{WT}_{f,\psi}(a,b)\psi_{a,b}(t)\,\dd b.
     \end{equation}
 \end{theorem}
 \begin{proof}
-    仍先用Plancherel定理处理内层积分。根据上一定理证明过程中得到的式\eqref{eq-4-6-36}，有：
+    把内层积分写成关于$b$的内积。内积中第一个函数的傅里叶变换由式\eqref{eq-4-6-36}给出：
     \begin{align}
-        \mathcal{F}_b\sbr{\mathrm{WT}_{f,\psi}(a,b)}(\xi)&=\abs{a}^{1/2}\hat{f}(\xi)\overline{\hat{\psi}(a\xi)},\\
-        \mathcal{F}_b\sbr{\overline{\psi_{a,b}(t)}}(\xi)&=\abs{a}\e^{-2\pi\im\xi b}\hat{\psi}(a\xi).
+        &\mathcal{F}_b\sbr{\mathrm{WT}_{f,\psi}(a,b)}(\xi)=\abs{a}^{1/2}\hat{f}(\xi)\overline{\hat{\psi}(a\xi)},\label{eq:wavelet_coef_b_transform}
     \end{align}
-    因此
+    另一方面，将 $\overline{\psi_{a,b}(t)}$ 视为关于 $b$ 的函数，利用平移算子 $\tau_t$ 与伸缩算子 $\sigma_{-1/a}$ 可写为：
+    \begin{equation}
+        \overline{\psi_{a,b}(t)} = \vert{}a\vert{}^{-1/2}\overline{\psi\left(\frac{t-b}{a}\right)} = \vert{}a\vert{}^{-1/2}\tau_t\left(\overline{\sigma_{-1/a}\psi}\right)(b).
+    \end{equation}
+    对上式依次应用时移公式\eqref{eq:fourier_time_translation}和傅里叶变换的\hyperref[thm:FT_stretch]{伸缩定理}，得到
     \begin{align}
-        &\phantom{=}\int_{-\infty}^{\infty}\mathrm{WT}_{f,\psi}(a,b)\overline{\psi_{a,b}(t)}\,\dd b\nonumber\\
+        \mathcal{F}_b\left[\overline{\psi_{a,b}(t)}\right](\xi) = \vert{}a\vert{}^{-1/2}\mathrm{e}^{-2\pi\mathrm{i}\xi t} \cdot \vert{}a\vert{}\overline{\hat{\psi}(a\xi)} = \vert{}a\vert{}^{1/2}\mathrm{e}^{-2\pi\mathrm{i}\xi t}\overline{\hat{\psi}(a\xi)}.\label{eq:wavelet_synthesis_b_transform}
+    \end{align}
+    其中$\mathcal F_b$表示关于$b$的傅里叶变换。将式\eqref{eq:wavelet_coef_b_transform}和\eqref{eq:wavelet_synthesis_b_transform}代入\hyperref[thm:plancherel]{Plancherel定理}的内积等式，得到：
+    \begin{align}
+        &\phantom{=}\int_{-\infty}^{\infty}\mathrm{WT}_{f,\psi}(a,b)\psi_{a,b}(t)\,\dd b\nonumber\\
         &=\paren{\mathrm{WT}_{f,\psi}(a,\cdot),\overline{\psi_{a,\cdot}(t)}}\nonumber\\
         &=\paren{\mathcal{F}_b\sbr{\mathrm{WT}_{f,\psi}(a,b)}(\xi),\mathcal{F}_b\sbr{\overline{\psi_{a,b}(t)}}(\xi)}\nonumber\\
-        &=\int_{-\infty}^{\infty}\abs{a}^{1/2}\hat{f}(\xi)\overline{\hat{\psi}(a\xi)}\cdot\abs{a}\hat{\psi}(a\xi)\e^{2\pi\im\xi t}\,\dd\xi\nonumber\\
-        &=\abs{a}^{3/2}\int_{-\infty}^{\infty}\hat{f}(\xi)\abs{\hat{\psi}(a\xi)}^2\e^{2\pi\im\xi t}\,\dd\xi.
+        &=\int_{-\infty}^{\infty}\abs{a}^{1/2}\hat{f}(\xi)\overline{\hat{\psi}(a\xi)}\cdot\abs{a}^{1/2}\hat{\psi}(a\xi)\e^{2\pi\im\xi t}\,\dd\xi\nonumber\\
+        &=\abs{a}\int_{-\infty}^{\infty}\hat{f}(\xi)\abs{\hat{\psi}(a\xi)}^2\e^{2\pi\im\xi t}\,\dd\xi.
     \end{align}
-    将上式代入式\eqref{eq-4-6-39}的右侧，即得：
+    将上式代入反演式\eqref{eq-4-6-39}的右侧，对尺度变量换元，再由容许性常数的定义式\eqref{eq-4-6-28}消去$C_\psi$，即得：
     \begin{align}
-        &\phantom{=}\frac{1}{C_{\psi}}\int_{-\infty}^{\infty}\abs{a}^{-5/2}\,\dd a\int_{-\infty}^{\infty}\mathrm{WT}_{f,\psi}(a,b)\overline{\psi_{a,b}(t)}\,\dd b\nonumber\\
-        &=\frac{1}{C_{\psi}}\int_{-\infty}^{\infty}\abs{a}^{-5/2}\,\dd a\int_{-\infty}^{\infty}\mathrm{WT}_{f,\psi}(a,b)\overline{\psi_{a,b}(t)}\,\dd b\nonumber\\
-        &=\frac{1}{C_{\psi}}\int_{-\infty}^{\infty}\abs{a}^{-1}\,\dd a\int_{-\infty}^{\infty}\hat{f}(\xi)\abs{\hat{\psi}(a\xi)}^2\e^{2\pi\im\xi t}\,\dd\xi\nonumber\\
-        &=\frac{1}{C_{\psi}}\int_{-\infty}^{\infty}\hat{f}(\xi)\e^{2\pi\im\xi t}\,\dd\xi\int_{-\infty}^{\infty}\frac{\abs{\hat{\psi}(a\xi)}^2}{\abs{a}}\,\dd a\nonumber\\
-        &=\frac{1}{C_{\psi}}\int_{-\infty}^{\infty}\hat{f}(\xi)\e^{2\pi\im\xi t}\,\dd\xi\int_{-\infty}^{\infty}\frac{\abs{\hat{\psi}(x)}^2}{\abs{x}}\,\dd x&(x=a\xi)\nonumber\\
-        &=\int_{-\infty}^{\infty}\hat{f}(\xi)\e^{2\pi\im\xi t}\,\dd\xi\nonumber\\
-        &=f(t).
+        &\frac{1}{C_{\psi}}\int_{-\infty}^{\infty}\abs{a}^{-2}\,\dd a\int_{-\infty}^{\infty}\mathrm{WT}_{f,\psi}(a,b)\psi_{a,b}(t)\,\dd b\nonumber\\
+        =&\frac{1}{C_{\psi}}\int_{-\infty}^{\infty}\abs{a}^{-1}\,\dd a\int_{-\infty}^{\infty}\hat{f}(\xi)\abs{\hat{\psi}(a\xi)}^2\e^{2\pi\im\xi t}\,\dd\xi\nonumber\\
+        =&\frac{1}{C_{\psi}}\int_{-\infty}^{\infty}\hat{f}(\xi)\e^{2\pi\im\xi t}\,\dd\xi\int_{-\infty}^{\infty}\frac{\abs{\hat{\psi}(a\xi)}^2}{\abs{a}}\,\dd a\nonumber\\
+        =&\frac{1}{C_{\psi}}\int_{-\infty}^{\infty}\hat{f}(\xi)\e^{2\pi\im\xi t}\,\dd\xi\int_{-\infty}^{\infty}\frac{\abs{\hat{\psi}(x)}^2}{\abs{x}}\,\dd x&(x=a\xi)\nonumber\\
+        =&\int_{-\infty}^{\infty}\hat{f}(\xi)\e^{2\pi\im\xi t}\,\dd\xi\nonumber\\
+        =&f(t).
     \end{align}
 \end{proof}
 
@@ -429,4 +435,4 @@
 \begin{equation}
     C_{\psi}=\int_{0}^{\infty}\frac{\abs{\hat{\psi}(\xi)}^2}{\xi}\,\dd\xi<\infty,
 \end{equation}
-于是Haar小波的容许性常数变为$\displaystyle C_{\psi}=\frac{\ln 2}{2}$，并且Plancherel公式\eqref{eq-4-6-32}与反演公式\eqref{eq-4-6-39}也需要做相应调整。
+于是Haar小波的容许性常数变为$\displaystyle C_{\psi}=\frac{\ln 2}{2}$，并且\hyperref[thm:wavelet_plancherel]{小波变换的Plancherel公式}与\hyperref[thm:wavelet_inversion]{小波反演公式}也需要做相应调整。

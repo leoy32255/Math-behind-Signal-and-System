@@ -30,13 +30,13 @@
     称为\textbf{常系数线性差分方程}，其中$a_k$为常数，$f[n]$为已知函数。将$N$称为方程的\textbf{阶数}，将$f[n]$称为方程的\textbf{非齐次项}，如果$f[n]=0$，则称方程为\textbf{齐次差分方程}。
 \end{definition}
 
-以上定义中的差分方程\eqref{eq-7-4-4}是$N$阶的，是因为$N$阶差分能表示为（可以用归纳法证明）：
+上述差分方程是$N$阶的，是因为$N$阶差分能表示为（可以用归纳法证明）：
 \begin{equation}
     \nabla^N y[n]=\sum_{k=0}^{N}\binom{N}{k}(-1)^{N-k}y[n-k].
 \end{equation}
-于是，从$0$到$N$阶差分的线性组合就可以表示为$y[n],y[n-1],\cdots,y[n-N]$的线性组合，即方程\eqref{eq-7-4-4}左侧的形式。
+于是，从$0$到$N$阶差分的线性组合就可以表示为$y[n],y[n-1],\cdots,y[n-N]$的线性组合，即上述差分方程左侧的形式。
 
-方程\eqref{eq-7-4-4}是由后向差分方程转化而来的差分方程，即后向差分方程。类似地，也可以定义前向差分方程，但前向差分方程所描述的系统可能不具备因果性。
+上述方程称为后向差分方程。类似地，也可以定义前向差分方程，但前向差分方程所描述的系统可能不具备因果性。
 
 不难看出，这种方程的解构成线性空间，因此可以将解划分为\textbf{齐次解}与\textbf{特解}两部分。我们仍用记号$y_h[n]$和$y_p[n]$分别表示齐次解与特解。类似于微分方程，齐次解可以由特征方程确定：
 \begin{definition}[常系数线性差分方程的特征方程]
@@ -338,7 +338,7 @@
     \end{equation}
 \end{theorem}
 \begin{proof}
-    $X(z)$的收敛域为$|z|>1$。由逆z变换的留数定理公式\eqref{eq-6-1-55}，以半径$R>1$的圆$C_R:t\mapsto R\e^{\im t},\ t\in[0,2\pi]$为围道，有
+    $X(z)$的收敛域为$|z|>1$。由\hyperref[thm:z_inverse]{逆z变换的留数公式}，以半径$R>1$的圆$C_R:t\mapsto R\e^{\im t},\ t\in[0,2\pi]$为围道，有
     \begin{equation}
         x[n]u[n]=\frac{1}{2\pi\im}\oint_{C_R}X(z)z^{n-1}\,\dd z=\Res(X(z)z^{n-1},1)+\sum_{k}\Res(X(z)z^{n-1},p_k),
     \end{equation}
@@ -362,7 +362,7 @@
 
 下面对终值定理作三点说明。
 
-首先，令$z=\e^{\im\Omega}$，并使$z\to 1$，即$\Omega\to 0$，可见终值由变换域中的零频成分决定。这与连续时间终值定理给出的$\lim_{t\to\infty}f(t)=\lim_{s\to 0}sF(s)$一致（见式\eqref{eq-5-4-29}），都体现了“\textbf{低频成分对应时域的稳态行为}”。
+首先，令$z=\e^{\im\Omega}$，并使$z\to 1$，即$\Omega\to 0$，可见终值由变换域中的零频成分决定。这与\hyperref[thm:final_value]{连续时间终值定理}给出的$\lim_{t\to\infty}f(t)=\lim_{s\to 0}sF(s)$一致，都体现了“\textbf{低频成分对应时域的稳态行为}”。
 
 其次，上面的留数证明要求$X(z)$的奇点均为极点，类似的论证曾用于\refsub{causual_static_delay}。若存在其他类型的奇点，可仿照\refsub{initial_and_final_value}，将$X(z)$分解为$z=1$处的一阶分式与$|z|>r$上的全纯函数之和，从而得到相同结论。
 
@@ -433,7 +433,7 @@
     \begin{equation}
         Y(z)=\frac{z}{(z-2)(1-3z^{-1}+2z^{-2})}+\frac{3-2z^{-1}}{1-3z^{-1}+2z^{-2}}=\frac{4z(z-1)}{(z-2)^2}.
     \end{equation}
-    由逆z变换的留数定理公式\eqref{eq-6-1-55}，选取$|z|>2$中的围道$C$，有
+    由\hyperref[thm:z_inverse]{逆z变换的留数公式}，选取$|z|>2$中的围道$C$，有
     \begin{align}
         y[n]u[n]&=\frac{1}{2\pi\im}\oint_{C}Y(z)z^{n-1}\,\dd z \nonumber \\
         &=\Res\paren{\frac{4z^n(z-1)}{(z-2)^2},2} \nonumber \\

@@ -4,7 +4,7 @@
 由于这两节中，绝大部分文献和教材都采用角频率进行讨论，并且涉及大量的三角函数运算时，角频率也更加方便，本章的这两个小节将直接使用角频率形式的傅里叶变换。
 
 \subsection{频率响应特性的引出}\label{sub:freq_response}
-在上一节中我们得到了$r(t)=(h*e)(t)$。在$r(t),e(t),h(t)\in L^1(\mathbb{R})$的条件下，利用傅里叶变换的卷积定理，有：
+由线性时不变系统的卷积表示（\cref{prop:LTI_conv}），有$r(t)=(h*e)(t)$。在$r(t),e(t),h(t)\in L^1(\mathbb{R})$的条件下，利用傅里叶变换的卷积定理，有：
 \begin{equation}\label{eq-3-4-1}
     R(\omega)=H(\omega)E(\omega).
 \end{equation}
@@ -22,7 +22,7 @@
     单位脉冲响应为实函数的线性时不变系统的频率响应满足$H(-\omega)=\overline{H(\omega)}$，这表明幅频特性$\abs{H(\omega)}$是偶函数，相频特性$\varphi(\omega)$是奇函数。
 \end{proposition}
 
-一个物理可实现的线性时不变系统必须是因果的，即$h(t)=0,\quad t<0$（见式\eqref{eq:lti_causality_h}）。此外，系统的频率响应$H(\omega)$还必须满足\textbf{Paley-Wiener准则}\cite{signal_systems}：
+一个物理可实现的线性时不变系统必须是因果的，因此其单位脉冲响应是\hyperref[def:casual_signal]{因果信号}。此外，系统的频率响应$H(\omega)$还必须满足\textbf{Paley-Wiener准则}\cite{signal_systems}：
 \begin{definition}[Paley-Wiener准则]\label{def:paley_winner}
     可实现的因果系统，其频率响应$H(\omega)$必然满足：
     \begin{equation}
@@ -36,7 +36,7 @@
     \end{equation}
     即$H(\omega)\in L^2(\mathbb{R})$，就称该系统是\textbf{能量有限}的。
 \end{definition}
-通常来说，我们希望系统是能量有限的，因为在输入冲激$\delta$时，输出为$h(t)$，根据Parseval恒等式\eqref{eq-2-2-32}（\cref{thm:plancherel}），$h(t)$与$H(\omega)$的能量仅相差一个常系数$2\pi$，所以上述条件实际上是要求单位脉冲响应$h(t)$能量有限。
+通常来说，我们希望系统是能量有限的，因为在输入冲激$\delta$时，输出为$h(t)$，根据\hyperref[thm:plancherel]{Parseval恒等式}，$h(t)$与$H(\omega)$的能量仅相差一个常系数$2\pi$，所以上述条件实际上是要求单位脉冲响应$h(t)$能量有限。
 \begin{claim}
     对于因果系统，如果$h(t)\in L^1(\mathbb{R})$，则能量有限是满足Paley-Wiener准则的充分不必要条件：
     \begin{equation}
@@ -61,12 +61,12 @@ Paley-Wiener准则表明系统的对数幅度响应$\abs{\ln|H(\omega)|}$不能�
     高斯滤波器不满足Paley-Wiener准则，且不是因果系统，因此不是可实现的。
 \end{example}
 
-Paley-Wiener准则表明$\abs{H(\omega)}$是能量有限的，并且衰减速度不能过快，特别地，$\abs{H(\omega)}$不能紧支，于是下一小节中提到的理想滤波器（\cref{def:ideal_filter}）都是不可能实现的。要求能量有限，是因为有限能量输入对应有限能量输出。激励$e(t)=\delta(t)$时，输入能量是有限的，$h(t)$的能量也是有限的，根据Parseval恒等式\eqref{eq-2-2-32}，$H(\omega)$的能量也是有限的；另一方面，$H\in L^2(\mathbb{R})$是得到Paley-Wiener准则的第二条所必需的。
+Paley-Wiener准则表明$\abs{H(\omega)}$是能量有限的，并且衰减速度不能过快，特别地，$\abs{H(\omega)}$不能紧支，于是下一小节中提到的\hyperref[def:ideal_filter]{理想滤波器}都是不可能实现的。要求能量有限，是因为有限能量输入对应有限能量输出。激励$e(t)=\delta(t)$时，输入能量是有限的，$h(t)$的能量也是有限的，根据Parseval恒等式，$H(\omega)$的能量也是有限的；另一方面，$H\in L^2(\mathbb{R})$是得到Paley-Wiener准则的第二条所必需的。
 
 Paley-Wiener准则是因果性能量有限系统的必要特性，它没有对系统引入额外的要求。但是，得到这一条件需要比较复杂的数学知识，本书不作讨论。
 
 在分析电路时曾见过频率响应的另一种引入方式\cite{electronic_circuits}：
-\begin{definition}[频率响应]
+\begin{definition}[频率响应]\label{def:frequency_response_ratio}
     \begin{equation}\label{eq-3-4-8}
         H(\omega)=Y(\omega)/X(\omega),
     \end{equation}
@@ -130,13 +130,13 @@ Paley-Wiener准则是因果性能量有限系统的必要特性，它没有对�
         H(\omega)=\frac{V_{\text{out}}(\omega)}{V_{\text{in}}(\omega)}=\frac{1}{1+\im\omega RC}.
     \end{equation}
 \end{example}
-可见相量法可以省去列写微分方程和求傅里叶变换的过程，直接得到频率响应，这也是前文中强调定义式\eqref{eq-3-4-8}（$H(\omega)=Y(\omega)/X(\omega)$）的原因。
+可见相量法可以省去列写微分方程和求傅里叶变换的过程，直接得到频率响应，这也说明了用输出与输入之比来定义\hyperref[def:frequency_response_ratio]{频率响应}的好处。
 
-值得一提的是，限制$h(t)\in L^1(\mathbb{R})$有时是不必要的。根据分布与函数的卷积定理中的公式\eqref{eq-2-4-99}（\cref{thm:distribution_func_conv}），在
+值得一提的是，限制$h(t)\in L^1(\mathbb{R})$有时是不必要的。根据分布与函数的卷积定理中的时域卷积公式\eqref{eq-2-4-99}，在
 \begin{equation}
     e(t)\in\mathcal{S}(\mathbb{R}),\ h(t)\in\mathcal{T}(\mathbb{R}),\quad\text{或}\quad e(t)\in\mathcal{T}(\mathbb{R}),\ h(t)\in\mathcal{S}(\mathbb{R})
 \end{equation}
-的情况下，同样有$Y(\omega)=H(\omega)X(\omega)$（见式\eqref{eq-3-4-1}），例如，$h(t)=\delta+\delta_{1}\in\mathcal{T}(\mathbb{R})$就是一个将信号与它时延$1\,\mathrm{s}$所得信号相加的系统。
+的情况下，式\eqref{eq-3-4-1}所表示的频域乘积关系$Y(\omega)=H(\omega)X(\omega)$同样成立，例如，$h(t)=\delta+\delta_{1}\in\mathcal{T}(\mathbb{R})$就是一个将信号与它时延$1\,\mathrm{s}$所得信号相加的系统。
 
 \subsection{滤波器}\label{sub:filter}
 我们曾在\refsub{convolution}中提到，滤波就是把信号中的某些成分剔除或大幅减少，相当于在频域乘以一个函数，在时域上的表现则是与这个函数的傅里叶逆变换进行卷积。从频率响应的视角来看，滤波器就是一个系统，理想滤波器的幅频特性在某些频率处接近于$0$，而在另一些频率处接近于$1$。
@@ -251,7 +251,7 @@ Paley-Wiener准则是因果性能量有限系统的必要特性，它没有对�
     称为\textbf{群时延}(group delay)或\textbf{包络延时}(envelope delay)。
 \end{definition}
 
-对于无失真传输系统，$\tau_p(\omega)=\tau_g(\omega)=t_0$。根据电路分析的经验，从相时延公式\eqref{eq-3-4-32}出发定义群时延$\tau_g(\omega)=-\dd\varphi(\omega)/\dd\omega$（式\eqref{eq-3-4-33}）是自然的，在处理非线性电阻的伏安特性曲线时也曾类似地定义动态电阻和静态电阻，但其物理意义并不十分明显，我们通过两个例子来理解它们的意义。
+对于无失真传输系统，$\tau_p(\omega)=\tau_g(\omega)=t_0$。根据电路分析的经验，从相时延的割线斜率过渡到群时延的切线斜率是自然的，在处理非线性电阻的伏安特性曲线时也曾类似地定义动态电阻和静态电阻，但其物理意义并不十分明显，我们通过两个例子来理解它们的意义。
 
 \begin{example}[相时延]\label{exmp:phase_delay}
     设输入信号为单频复指数函数$\e^{\im\omega_0 t}$，求频率响应为$H(\omega)$的线性时不变系统的输出信号$r(t)$。
@@ -316,9 +316,9 @@ Paley-Wiener准则是因果性能量有限系统的必要特性，它没有对�
     \begin{equation}
         e(t)=\cos(\omega_0 t+\theta)=\frac{\e^{\im(\omega_0 t+\theta)}+\e^{-\im(\omega_0 t+\theta)}}{2},
     \end{equation}
-    因此其傅里叶变换为
+    由复指数函数的角频率变换公式\eqref{eq-2-4-51}，其傅里叶变换为
     \begin{equation}
-        E(\omega)=\frac{\e^{\im\theta}\delta_{\omega_0}+\e^{-\im\theta}\delta_{-\omega_0}}{2}.
+        E(\omega)=\pi\bigl(\e^{\im\theta}\delta_{\omega_0}+\e^{-\im\theta}\delta_{-\omega_0}\bigr).
     \end{equation}
     单位脉冲响应$h(t)$是实函数时，频率响应具有共轭对称性：
     \begin{equation}
@@ -327,8 +327,8 @@ Paley-Wiener准则是因果性能量有限系统的必要特性，它没有对�
     因此
     \begin{align}
         R(\omega)&=H(\omega)E(\omega)\nonumber\\
-        &=\frac{H(\omega_0)\e^{\im\theta}\delta_{\omega_0}+H(-\omega_0)\e^{-\im\theta}\delta_{-\omega_0}}{2}\nonumber\\
-        &=\abs{H(\omega_0)}\frac{\e^{\im(\theta+\varphi(\omega_0))}\delta_{\omega_0}+\e^{-\im(\theta+\varphi(\omega_0))}\delta_{-\omega_0}}{2}.
+        &=\pi\bigl(H(\omega_0)\e^{\im\theta}\delta_{\omega_0}+H(-\omega_0)\e^{-\im\theta}\delta_{-\omega_0}\bigr)\nonumber\\
+        &=\pi\abs{H(\omega_0)}\bigl(\e^{\im(\theta+\varphi(\omega_0))}\delta_{\omega_0}+\e^{-\im(\theta+\varphi(\omega_0))}\delta_{-\omega_0}\bigr).
     \end{align}
     做傅里叶逆变换，得
     \begin{equation}
@@ -354,7 +354,7 @@ Paley-Wiener准则是因果性能量有限系统的必要特性，它没有对�
     \begin{equation}
         e(t)=\frac{1}{2}\sbr{\cos((\omega_c+\omega_m)t)+\cos((\omega_c-\omega_m)t)}.
     \end{equation}
-    利用\cref{lemma:cos_filter}中的响应公式\eqref{eq-3-4-40}，有：
+    由\cref{lemma:cos_filter}分别求出两个余弦分量的响应，再由线性性相加，得到
     \begin{align}\label{eq-3-4-48}
         r(t)&=\frac{1}{2}\abs{H(\omega_c+\omega_m)}\cos\paren{(\omega_c+\omega_m)t+\varphi(\omega_c+\omega_m)}\nonumber\\
         &\quad+\frac{1}{2}\abs{H(\omega_c-\omega_m)}\cos\paren{(\omega_c-\omega_m)t+\varphi(\omega_c-\omega_m)}.
@@ -363,7 +363,7 @@ Paley-Wiener准则是因果性能量有限系统的必要特性，它没有对�
     \begin{equation}
         \varphi(\omega_c+\omega)\approx \varphi(\omega_c)+\left.\frac{\dd\varphi(\omega)}{\dd\omega}\right|_{\omega=\omega_c}\omega.
     \end{equation}
-    将近似式代入响应式\eqref{eq-3-4-48}，得到
+    代入式\eqref{eq-3-4-48}，得到
     \begin{align}
         r(t)&\approx\frac{1}{2}\abs{H(\omega_c)}\left[\cos\paren{(\omega_c+\omega_m)t+\varphi(\omega_c)+\left.\frac{\dd\varphi(\omega)}{\dd\omega}\right|_{\omega=\omega_c}\omega_m}\right.\nonumber\\
         &\qquad\qquad\left.{}+\cos\paren{(\omega_c-\omega_m)t+\varphi(\omega_c)-\left.\frac{\dd\varphi(\omega)}{\dd\omega}\right|_{\omega=\omega_c}\omega_m}\right]\nonumber\\
@@ -408,7 +408,7 @@ Paley-Wiener准则是因果性能量有限系统的必要特性，它没有对�
 \begin{equation}
     y(x,t)=A\cos\omega\paren{t-\frac{x}{u}}=A\cos\paren{\frac{2\pi t}{T}-\frac{2\pi x}{\lambda}}.
 \end{equation}
-引入\textbf{波数}$k=\frac{2\pi}{\lambda}$，则简谐波可以表示为
+引入\textbf{波数}$k=\dfrac{2\pi}{\lambda}$，则简谐波可以表示为
 \begin{equation}
     y(x,t)=A\cos(\omega t - k x).
 \end{equation}
@@ -450,7 +450,7 @@ Paley-Wiener准则是因果性能量有限系统的必要特性，它没有对�
     \end{equation}
     $v_p>v_g$时称为\textbf{正常色散}(normal dispersion)，前面介绍的波形展宽现象就是正常色散下的情况，而$v_p<v_g$时称为\textbf{反常色散}(anomalous dispersion)。
 \end{definition}
-另一方面，介质作为一个系统，由相时延的定义式\eqref{eq-3-4-32}和群时延的定义式\eqref{eq-3-4-33}得
+另一方面，介质作为一个系统，由\hyperref[def:delay]{相时延和群时延的定义}得
 \begin{align}
     \tau_p(\omega)&=-\frac{\varphi(\omega)}{\omega}=\frac{k(\omega)L}{\omega}=\frac{L}{v_p(\omega)},\\
     \tau_g(\omega)&=-\frac{\dd\varphi(\omega)}{\dd\omega}=\frac{\dd k(\omega)}{\dd\omega}L=\frac{L}{v_g(\omega)},
@@ -475,7 +475,7 @@ Paley-Wiener准则是因果性能量有限系统的必要特性，它没有对�
     \begin{equation}
         k(\omega)\approx k(\omega_0)+k'(\omega_0)(\omega-\omega_0).
     \end{equation}
-    将近似式代入波形积分式\eqref{eq-3-4-64}，得到
+    代入波形积分式\eqref{eq-3-4-64}，得到
     \begin{align}
         \psi(x,t)&=\frac{1}{2\pi}\int_{-\infty}^{\infty}\hat{A}(\omega)\e^{\im(\omega t-k(\omega_0)x-k'(\omega_0)(\omega-\omega_0)x)}\,\dd\omega\nonumber\\
         &=\frac{1}{2\pi}\e^{\im(\omega_0 t-k(\omega_0)x)}\int_{-\infty}^{\infty}\hat{A}(\omega)\e^{\im(\omega - \omega_0)(t - k'(\omega_0)x)}\,\dd\omega\nonumber\\
@@ -518,7 +518,6 @@ Paley-Wiener准则是因果性能量有限系统的必要特性，它没有对�
         其中$k_{\text{PM}}$为调相灵敏度。
     \end{itemize}
 \end{definition}
-%也可以在载波的幅度和相位上同时调制，例如\textbf{正交振幅调制}(QAM, quadrature amplitude modulation)。
 
 下面来解释为什么这三种调制方式的数学表示形式如上。
 
@@ -587,11 +586,3 @@ Paley-Wiener准则是因果性能量有限系统的必要特性，它没有对�
 
 利用这种频谱搬移特性，还可以实现信号的\textbf{频分复用}(FDM, frequency division multiplexing)：将多个基带信号分别调制到不同的载波频率上进行传输，在接收端先使用不同的带通滤波器分别解调，再与载波信号相乘，最后通过低通滤波器，即可还原出各个基带信号。
 
-可以看到，复用传输能够有效提高信道的利用率。下面列举一些常用的复用传输方式：
-\begin{itemize}
-    \item \textbf{时分复用}(TDM, time division multiplexing)：将多个基带信号在时间上交替传输，在接收端根据时间顺序还原出各个基带信号。这种方式适用于数字信号传输；
-    \item \textbf{码分复用}(CDM, code division multiplexing)：为每个基带信号分配一个独特的编码序列，所有信号同时传输，在接收端通过相关解码技术还原出各个基带信号。这种方式常用于无线通信系统，如CDMA技术；
-    \item \textbf{波分复用}(WDM, wavelength division multiplexing)：主要用于光纤通信中，通过不同波长的光信号同时传输多个基带信号，在接收端通过光学滤波器分离出各个波长的信号进行解调，实质上还是频分复用，只是频率较高；
-    \item \textbf{空分复用}(SDM, space division multiplexing)：利用空间上的不同路径同时传输多个基带信号，在接收端通过空间滤波技术还原出各个基带信号，常用于多输入多输出（MIMO）系统中；
-    \item \textbf{偏振复用}(PDM, polarization division multiplexing)：利用光信号的不同偏振状态同时传输多个基带信号，在接收端通过偏振分离技术还原出各个基带信号，常用于光纤通信中以提高传输容量。
-\end{itemize}

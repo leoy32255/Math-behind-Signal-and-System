@@ -32,7 +32,7 @@
 \end{lralign}
 
 因此我们定义
-\begin{definition}[卷积]
+\begin{definition}[卷积]\label{def:convolution}
     函数$f,g$的\textbf{卷积}为
     \begin{equation}\label{eq-2-3-4}
         (f*g)(x)=\int_{-\infty}^{\infty}f(y)g(x-y)\,\dd y.
@@ -40,7 +40,7 @@
 \end{definition}
 
 \subsection{卷积的性质}\label{sub:properties_of_convolution}
-根据前文中的式\eqref{eq-2-3-3}，有$\mathcal{F}[f*g]=\mathcal{F}f\mathcal{F}g$，这是时域卷积的性质，由傅里叶反演公式\eqref{eq-2-2-7}，不难想到频域卷积也有类似的性质。对以上公式两边同时取傅里叶逆变换：
+式\eqref{eq-2-3-3}给出了时域卷积的傅里叶变换$\mathcal{F}[f*g]=\mathcal{F}f\mathcal{F}g$。由\hyperref[claim:fourier_inversion]{傅里叶反演公式}，频域卷积也应有类似的性质。对等式两边作傅里叶逆变换：
 \begin{lralign}
     f*g&=\mathcal{F}^{-1}\sbr{\mathcal{F}f\mathcal{F}g}
 \switch
@@ -110,7 +110,7 @@
     \switch
         \mathcal{F}[f*\delta](\omega)=\mathcal{F}f(\omega)\mathcal{F}\delta(\omega)=\mathcal{F}f(\omega).
     \end{lralign}
-    由傅里叶反演公式\eqref{eq-2-2-7}得证。
+    由\hyperref[claim:fourier_inversion]{傅里叶反演公式}得证。
 \end{proof}
 
 \subsection{卷积的直观}\label{sub:intuition_of_convolution}
@@ -156,7 +156,7 @@
     \end{equation}
 \end{proposition}
 
-代入定义\eqref{eq-2-3-4}容易验证这一点：
+由\hyperref[def:convolution]{卷积的定义}可直接验证这一点：
 \begin{align}
      (f*g)(x) &=\int_{-\infty}^{\infty}f(y)g(x-y)\,\dd y,\\
      \text{积分值非0}&\implies y\in [a,b],\ x-y\in [c,d]\iff x\in [a+c,b+d].
@@ -234,7 +234,7 @@
         \rho(f,g)=\frac{(f,g)}{\|f\|\cdot\|g\|}.
     \end{equation}
 \end{definition}
-其中$(f,g)=\int_{-\infty}^{\infty}f(x)\overline{g(x)}\,\dd x$是$f$和$g$的内积，$\|f\|=\sqrt{(f,f)}$是$f$的范数。根据Cauchy-Schwarz不等式\eqref{eq-1-2-18}，相关系数的绝对值不超过1，且当且仅当$f$与$g$几乎处处成比例时取等，因此我们说，$\rho(f,g)=\pm 1$时两信号\textbf{线性相关}；$\rho(f,g)=0$时两信号\textbf{线性无关}，这相当于两函数正交。
+其中$(f,g)=\int_{-\infty}^{\infty}f(x)\overline{g(x)}\,\dd x$是$f$和$g$的内积，$\|f\|=\sqrt{(f,f)}$是$f$的范数。根据Cauchy-Schwarz不等式，相关系数的绝对值不超过1，且当且仅当$f$与$g$几乎处处成比例时取等，因此我们说，$\rho(f,g)=\pm 1$时两信号\textbf{线性相关}；$\rho(f,g)=0$时两信号\textbf{线性无关}，这相当于两函数正交。
 
 有时信号之间存在时延差，这时我们可以定义\textbf{互相关}(cross-correlation)来描述它们之间的相关程度。
 \begin{definition}[互相关]
@@ -332,7 +332,7 @@
         R_{fg}=R_{fg}(x)=\lim_{T\to\infty}\frac{1}{2T}\int_{-T}^{T}f(x+y)\overline{g(y)}\,\dd y.
     \end{equation}
 \end{definition}
-容易根据Cauchy-Schwarz不等式\eqref{eq-1-2-18}证明其有界性，然而有界不代表极限存在。我们将在\refsub{power_corelation}中讨论它。
+容易根据Cauchy-Schwarz不等式证明其有界性，然而有界不代表极限存在。我们将在\refsub{power_corelation}中讨论它。
 
 最后我们给出一个互相关的应用\cite{brad_osgood_ee261}。
 \begin{example}[雷达测距]

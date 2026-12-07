@@ -266,15 +266,15 @@
     M_i=\frac{S^*_{1i}}{\Delta}X,
 \end{equation}
 其中$\Delta=\det S$为特征行列式，$S^*_{1i}$为系统矩阵$S$的去掉第$1$行、第$i$列所得的代数余子式。输出节点的响应是中间节点线性组合。以$M_n$为输出为例（否则可更换节点命名并重复此过程），可以写出\textbf{Mason增益公式}：
-\begin{theorem}[Mason增益公式]
+\begin{theorem}[Mason增益公式]\label{thm:mason_matrix_gain}
     设系统有$n$个中间节点$M_1,M_2,\cdots,M_n$，激励$X$接入节点$M_1$，响应$Y$取自节点$M_n$，则
     \begin{equation}\label{eq-5-7-16}
-        H=\frac{Y}{X}=(S^{-1})_{1n}=\frac{S^*_{n1}}{\Delta},
+        H=\frac{Y}{X}=(S^{-1})_{n1}=\frac{S^*_{1n}}{\Delta},
     \end{equation}
-    其中$(S^{-1})_{1n}$为系统矩阵$S$的逆矩阵的第$1$行第$n$列元素，$\Delta=\det S$为特征行列式，$S^*_{n1}$为系统矩阵$S$的去掉第$n$行、第$1$列所得的代数余子式。
+    其中$(S^{-1})_{n1}$为逆矩阵的第$n$行第$1$列元素，$S^*_{1n}$为$S$中元素$s_{1n}$的代数余子式。
 \end{theorem}
 
-根据行列式的图论展开的几何意义，Mason增益公式\eqref{eq-5-7-16}又可以写成如下形式：
+根据行列式的图论展开的几何意义，Mason增益公式又可以写成如下形式：
 \begin{theorem}[Mason增益公式，图论形式]\label{thm:mason_gain}
     设系统有$n$个中间节点$M_1,M_2,\cdots,M_n$，激励$X$接入节点$M_1$，响应$Y$取自节点$M_n$，则
     \begin{equation}\label{eq-5-7-17}
@@ -303,9 +303,9 @@
 \begin{equation}
     \sigma=(1\ 3\ 4)(2\ 5),
 \end{equation}
-对应中间节点组成的环路
+由于$a_{ij}$表示从$M_j$到$M_i$的增益，沿有向边逆着置换的次序读取，得到环路
 \begin{equation}
-    M_1\to M_3\to M_4\to M_1,\quad M_2\to M_5\to M_2.
+    M_1\to M_4\to M_3\to M_1,\quad M_2\to M_5\to M_2.
 \end{equation}
 因此，行列式展开\eqref{eq-5-7-19}的每一项$\prod_{i=1}^{n}s_{i,\sigma(i)}$都可以看作是由若干个不接触环路增益的乘积。如果环路中出现不动点$\sigma(i)=i$，则对应的$s_{ii}=1-a_{ii}$中的$1$，表示该节点不参与任何环路；如果考虑自环，则对应$-a_{ii}$。
 
@@ -313,13 +313,13 @@
 \begin{example}
     考虑具有六个中间节点的信号流图，我们来计算$\sigma=(1)(2)(3\ 4\ 5\ 6)$对应的行列式项：
     \begin{equation}
-        \sgn(\sigma)\prod_{i=1}^{6}s_{i,\sigma(i)}=s_{1,1}s_{2,2}s_{3,4}s_{4,5}s_{5,6}s_{6,3}=(1-a_{11})(1-a_{22})a_{34}a_{45}a_{56}a_{63}.
+        \sgn(\sigma)\prod_{i=1}^{6}s_{i,\sigma(i)}=-s_{1,1}s_{2,2}s_{3,4}s_{4,5}s_{5,6}s_{6,3}=-(1-a_{11})(1-a_{22})a_{34}a_{45}a_{56}a_{63}.
     \end{equation}
     将因式$(1-a_{11})(1-a_{22})$展开，得到
     \begin{equation}
-        a_{34}a_{45}a_{56}a_{63}-a_{11}\cdot a_{34}a_{45}a_{56}a_{63}-a_{22}\cdot a_{34}a_{45}a_{56}a_{63}+a_{11}\cdot a_{22}\cdot a_{34}a_{45}a_{56}a_{63}.
+        -a_{34}a_{45}a_{56}a_{63}+a_{11}\cdot a_{34}a_{45}a_{56}a_{63}+a_{22}\cdot a_{34}a_{45}a_{56}a_{63}-a_{11}\cdot a_{22}\cdot a_{34}a_{45}a_{56}a_{63}.
     \end{equation}
-    记环路$L:M_3\to M_4\to M_5\to M_6\to M_3$，这四项分别对应以下四种情况：
+    记环路$L:M_3\to M_6\to M_5\to M_4\to M_3$，这四项分别对应以下四种情况：
     \begin{itemize}
         \item 不考虑节点$M_1,M_2$的自环，仅考虑环路$L$，符号为$-1$；
         \item 不考虑节点$M_2$的自环，考虑节点$M_1$的自环以及环路$L$，符号为$+1$；
@@ -328,13 +328,13 @@
     \end{itemize}
 \end{example}
 
-最后，对于代数余子式$S^*_{n1}=\sum_{k}g_k\Delta_k$，我们考虑将$S$按第$n$行展开：
+为了把\hyperref[thm:mason_matrix_gain]{Mason增益公式的矩阵形式}与图论形式\eqref{eq-5-7-17}联系起来，还需说明$S^*_{1n}=\sum_k g_k\Delta_k$。将$S$的行列式按第$1$行展开：
 \begin{equation}
-    \det S=\Delta=\sum_{j=1}^{n}s_{nj}S^*_{nj}.
+    \det S=\Delta=\sum_{j=1}^{n}s_{1j}S^*_{1j}.
 \end{equation}
-这样，$S^*_{n1}$就对应$s_{n1}$的系数。行列式公式\eqref{eq-5-7-19}中某一项包含$s_{n1}$，说明置换$\sigma$中有$\sigma(1)=n$，即环路包含$M_1\to M_n$。将该环路的其余部分补全，就得到了一条从$M_1$到$M_n$的前向通路，其前向通路增益为$g_k$。去掉与该环路接触的节点后，剩下的部分正好对应$\Delta_k$。
+因此$S^*_{1n}$是$s_{1n}$的系数。在行列式展开\eqref{eq-5-7-19}中，含$s_{1n}$的项满足$\sigma(1)=n$，对应环路中从$M_n$返回$M_1$的边。去掉这条边，便得到从$M_1$到$M_n$的一条前向通路，其增益为$g_k$。其余不接触该通路的环路给出$\Delta_k$。
 
-注意，如果原图中不含有$M_1\to M_n$的支路，则$s_{n1}=0$，此时我们只好假想有一条“增益为$0$”的支路连接$M_1$和$M_n$，才能看出代数余子式的几何意义。因此，在Mason增益公式中，我们总是需要将前向通路考虑进来，而不管是否存在$M_1\to M_n$的支路。
+即使原图没有$M_n\to M_1$的支路，也可以先把$s_{1n}$视为形式变量，在行列式展开中取它的系数。这样得到的$S^*_{1n}$仍包含所有前向通路的贡献。
 
 \begin{example}
     考虑具有$4$个中间节点的信号流图：
@@ -352,13 +352,13 @@
             \node[font=\small, below=3pt of M3] {$M_3$};
             \node[font=\small, below=3pt of M4] {$M_4$};
             % 边
-            \draw[->] (M1) -- node[midway, above] {$a_{12}$} (M2);
-            \draw[->] (M2) -- node[midway, above] {$a_{23}$} (M3);
-            % a_{24}弯曲到M4
-            \draw[->] (M2) to[out=-30,in=210,looseness=1.2] node[below right=1pt and -2pt, font=\small] {$a_{24}$} (M4);
-            \draw[->] (M3) -- node[midway, above] {$a_{34}$} (M4);
-            % a_{21}反馈支路弯曲
-            \draw[->] (M2) to[out=150,in=30,looseness=1.3] node[above left=1pt and -2pt, font=\small] {$a_{21}$} (M1);
+            \draw[->] (M1) -- node[midway, above] {$a_{21}$} (M2);
+            \draw[->] (M2) -- node[midway, above] {$a_{32}$} (M3);
+            % a_{42}弯曲到M4
+            \draw[->] (M2) to[out=-30,in=210,looseness=1.2] node[below right=1pt and -2pt, font=\small] {$a_{42}$} (M4);
+            \draw[->] (M3) -- node[midway, above] {$a_{43}$} (M4);
+            % a_{12}反馈支路弯曲
+            \draw[->] (M2) to[out=150,in=30,looseness=1.3] node[above left=1pt and -2pt, font=\small] {$a_{12}$} (M1);
         \end{tikzpicture}
     \end{figure}
     仍设激励接入的节点为$M_1$，输出取自节点$M_4$，则前向通路有两条：
@@ -369,30 +369,30 @@
     \begin{equation}
         A=\begin{bmatrix}
             0 & a_{12} & 0 & 0 \\
-            a_{21} & 0 & a_{23} & a_{24} \\
-            0 & 0 & 0 & a_{34} \\
-            0 & 0 & 0 & 0
+            a_{21} & 0 & 0 & 0 \\
+            0 & a_{32} & 0 & 0 \\
+            0 & a_{42} & a_{43} & 0
         \end{bmatrix}.
     \end{equation}
     因此系统矩阵为
     \begin{equation}
         S=I-A=\begin{bmatrix}
             1 & s_{12} & 0 & 0 \\
-            s_{21} & 1 & s_{23} & s_{24} \\
-            0 & 0 & 1 & s_{34} \\
-            0 & 0 & 0 & 1
+            s_{21} & 1 & 0 & 0 \\
+            0 & s_{32} & 1 & 0 \\
+            0 & s_{42} & s_{43} & 1
         \end{bmatrix}.
     \end{equation}
 
-    这个系统并没有$M_4\to M_1$的支路，但我们假想有支路$a_{41}=-s_{41}=0$，这样就产生了环路
+    这个系统并没有$M_4\to M_1$的支路，可将对应矩阵元$s_{14}$暂作形式变量，赋予返回支路增益$a_{14}=-s_{14}$，这样就产生了环路
     \begin{equation}
         M_1\to M_2\to M_3\to M_4\to M_1,\quad M_1\to M_2\to M_4\to M_1.
     \end{equation}
-    前向通路增益分别为$g_1=a_{12}a_{23}a_{34}$和$g_2=a_{12}a_{24}$。
+    前向通路增益分别为$g_1=a_{21}a_{32}a_{43}$和$g_2=a_{21}a_{42}$。
 
     计算特征行列式：原图中有环路$M_1\to M_2\to M_1$，环路增益为$L_1=a_{12}a_{21}$，特征行列式为$\Delta=1-L_1=1-a_{12}a_{21}$；对于两条前向通路，去掉所涉及的节点后不再有回路，因此$\Delta_1=\Delta_2=1$。根据Mason增益公式\eqref{eq-5-7-17}，有
     \begin{equation}
-        H=\frac{Y}{X}=\frac{g_1\Delta_1+g_2\Delta_2}{\Delta}=\frac{a_{12}a_{23}a_{34}+a_{12}a_{24}}{1-a_{12}a_{21}}.
+        H=\frac{Y}{X}=\frac{g_1\Delta_1+g_2\Delta_2}{\Delta}=\frac{a_{21}a_{32}a_{43}+a_{21}a_{42}}{1-a_{12}a_{21}}.
     \end{equation}
 \end{example}
 
@@ -453,7 +453,7 @@
             H_{13}+H_{12}H_{23} & H_{23}+G_{21}H_{13} & 1-G_{21}H_{12}
         \end{bmatrix}.
     \end{equation}
-    输出为$\displaystyle Y=M_3=\frac{1}{\Delta}(H_{13}+H_{12}H_{23})X$，因此系统增益为
+    由\hyperref[thm:mason_matrix_gain]{Mason增益公式的矩阵形式}，输出为$\displaystyle Y=M_3=\frac{1}{\Delta}(H_{13}+H_{12}H_{23})X$，因此系统增益为
     \begin{equation}
         H=\frac{Y}{X}=\frac{H_{13}+H_{12}H_{23}}{\Delta}=\frac{H_{13}+H_{12}H_{23}}{1-G_{21}H_{12}-G_{31}H_{13}-G_{32}H_{23}-G_{21}G_{32}H_{13}-G_{31}H_{23}H_{12}}.
     \end{equation}
@@ -468,7 +468,7 @@
             L_5&:M_1\to M_3\to M_2\to M_1,\quad \text{增益}\ L_5=G_{31}H_{23}H_{12}.
         \end{aligned}
     \end{equation}
-    这五个环路两两相交，因此特征行列式为
+    这五个环路两两相交，因此式\eqref{eq-5-7-18}中不接触环路的乘积项全部消失，特征行列式为
     \begin{equation}
         \Delta=1-(L_1+L_2+L_3+L_4+L_5)=1-G_{21}H_{12}-G_{31}H_{13}-G_{32}H_{23}-G_{21}G_{32}H_{13}-G_{31}H_{23}H_{12}.
     \end{equation}

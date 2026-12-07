@@ -8,14 +8,14 @@
     H(\e^{\im\Omega})=\evalat{H(z)}{z=\e^{\im\Omega}}{}=\DTFT(h[n])(\e^{\im\Omega}).
 \end{equation}
 
-利用DTFT的时域卷积和定理，我们有：
+利用DTFT的时域卷积和性质（\cref{prop:DTFT_operation}），我们有：
 \begin{equation}\label{eq-7-2-2}
     R(\e^{\im\Omega})=H(\e^{\im\Omega})E(\e^{\im\Omega}).
 \end{equation}
 
 类似于连续系统，我们仍然将$|H(\e^{\im\Omega})|$称为系统的\textbf{幅频特性}，将$\arg H(\e^{\im\Omega})$称为系统的\textbf{相频特性}，我们仍将相频特性记为$\varphi(\Omega)$。我们同样可以对离散系统的相频特性做解卷绕处理，见\refsub{distortion}，但简洁起见，本章中不讨论$\varphi(\Omega)$跳变的情况。
 
-与连续系统一样，离散系统的可实现性要求系统具有因果性，此外，对于离散系统也有类似于\cref{def:paley_winner}的可实现性准则：
+与连续系统一样，离散系统的可实现性要求系统具有因果性，此外，\hyperref[def:paley_winner]{Paley-Wiener准则}也有相应的离散形式：
 
 \begin{definition}[离散系统的Paley-Wiener准则]
     对于可实现的离散因果系统，其频率响应$H(\e^{\im\Omega})$满足
@@ -25,7 +25,7 @@
 \end{definition}
 
 \begin{definition}[离散能量有限系统]
-    如果稳定离散系统的单位脉冲响应平方可和：$h[n]\in l^2$，则由DTFT的Parseval定理（\cref{thm:DTFT_plancherel}中的式\eqref{eq-6-2-40}），$H(\e^{\im\Omega})\in L^2([-\pi,\pi])$，称这样的系统是\textbf{能量有限}的。
+    如果稳定离散系统的单位脉冲响应平方可和：$h[n]\in l^2$，则由DTFT的Parseval能量恒等式\eqref{eq-6-2-40}，$H(\e^{\im\Omega})\in L^2([-\pi,\pi])$，称这样的系统是\textbf{能量有限}的。
 \end{definition}
 
 \begin{claim}
@@ -57,7 +57,7 @@ Paley-Wiener准则表明系统的对数幅度响应$\abs{\ln\abs{H(\e^{\im\Omega
 
 尽管可以处理序列而不仅仅是量化所得的数字信号，习惯上还是将这些滤波器称作\textbf{数字滤波器}(digital filter)。数字滤波器大多可以看作对特定模拟滤波器的逼近，只是逼近的方式多种多样，且性能各不相同，需要根据实际的工程需求进行选择和设计。
 
-类似\cref{lemma:cos_filter}，我们有：
+仿照连续系统的单频余弦响应引理（\cref{lemma:cos_filter}），我们有：
 \begin{lemma}\label{lemma:digital_cos_filter}
     设系统的单位脉冲响应$h[n]$是实序列，则当单频余弦序列$e[n]=\cos(\Omega_0 n+\theta)$通过系统时，响应为
     \begin{equation}\label{eq-7-2-7}
@@ -86,7 +86,7 @@ Paley-Wiener准则表明系统的对数幅度响应$\abs{\ln\abs{H(\e^{\im\Omega
     \begin{equation}
         H(\e^{\im\Omega_1})=0.0079\e^{\im 1.372\pi},\quad H(\e^{\im\Omega_2})=0.9975\e^{\im 0.273\pi}.
     \end{equation}
-    利用\cref{lemma:digital_cos_filter}中的响应公式\eqref{eq-7-2-7}，滤波器输出序列为
+    利用上述单频余弦响应公式，滤波器输出序列为
     \begin{equation}
         r[n]=0.0079\cos(\Omega_1 n+1.372\pi)+0.9975\cos(\Omega_2 n+0.273\pi),
     \end{equation}

@@ -21,7 +21,7 @@
     设$\varphi\in\mathcal{S}(\mathbb{R})$，则$\mathcal{F} \varphi,\mathcal{F}^{-1}\varphi\in\mathcal{S}(\mathbb{R})$。
 \end{theorem}
 \begin{proof}
-    只需证明$\lim_{|\omega|\to\infty}|\omega|^m\mathcal{F}\varphi^{(n)}(\omega)=0,\ \forall m,n\in\mathbb{N}$。由傅里叶变换的微分性质（\cref{thm:FT_derivative}中的式\eqref{eq-2-2-27}），
+    只需证明$\lim_{|\omega|\to\infty}|\omega|^m\mathcal{F}\varphi^{(n)}(\omega)=0,\ \forall m,n\in\mathbb{N}$。由傅里叶变换的时域微分公式\eqref{eq-2-2-27}，
     \begin{align}
         \mathcal{F}\sbr{\varphi'}(\omega)&=\im\omega \mathcal{F}\varphi(\omega), \\
         \mathcal{F}\sbr{\varphi^{(n)}}(\omega)&=(\im\omega)^n \mathcal{F}\varphi(\omega).
@@ -80,7 +80,7 @@
         \mathcal{F} f(\omega)&=\int_{-\infty}^{\infty}f(t)\e^{-\im\omega t}\,\dd t \nonumber \\
         &=\int_{-T/2}^{T/2}f(t)\e^{-\im\omega t}\,\dd t.
     \end{align}
-    这是一个可导的实变函数，可以将其定义域向复平面$\mathbb{C}$做全纯延拓，这就是双边拉普拉斯变换（\cref{def:bi_laplace}中的式\eqref{eq-5-2-2}）：
+    这是一个可导的实变函数，可以将其定义域向复平面$\mathbb{C}$做全纯延拓，这就是\hyperref[def:bi_laplace]{双边拉普拉斯变换}：
     \begin{equation}
         F(s)=\int_{-\infty}^{\infty}f(t)\e^{-st}\,\dd t=\int_{-T/2}^{T/2}f(t)\e^{-st}\,\dd t,\quad F(\im\omega)=\mathcal{F} f(\omega).
     \end{equation}
@@ -88,11 +88,11 @@
     \begin{equation}
         F'(s)=-\int_{-T/2}^{T/2}tf(t)\e^{-st}\,\dd t,
     \end{equation}
-    即$F(s)$是整函数。但是，$F(s)=0,\ \forall s=\im\omega,\ |\omega|>\Omega/2$，由唯一延拓定理（\cref{cor:unique_continuation}），$F(s)=0,\ \forall s\in\mathbb{C}$，因此$f(t)=0$。
+    即$F(s)$是整函数。但是，$F(s)=0,\ \forall s=\im\omega,\ |\omega|>\Omega/2$，由\hyperref[cor:unique_continuation]{唯一延拓定理}，$F(s)=0,\ \forall s\in\mathbb{C}$，因此$f(t)=0$。
 \end{proof}
 
 %时域频域“带宽”积，海森堡不确定性原理
-必须指出，实际应用中我们总是考虑时域、频域都近似紧支的函数，指出时限、带限不共存，只是理论需要。事实上，时域上的“宽度”与频域上的“宽度”之积存在一个下界，这一点从\cref{thm:FT_stretch}中的伸缩公式\eqref{eq-2-2-24}就能看出：
+必须指出，实际应用中我们总是考虑时域、频域都近似紧支的函数，指出时限、带限不共存，只是理论需要。事实上，时域上的“宽度”与频域上的“宽度”之积存在一个下界，下面先用\hyperref[thm:FT_stretch]{傅里叶变换的伸缩性质}说明两种宽度如何随尺度变化，再用方差估计它们乘积的下界：
 \begin{lralign}
     \mathcal{F}\sbr{f(at)}(\xi)=\frac{1}{|a|}\mathcal{F} f\paren{\frac{\xi}{a}}
 \switch
@@ -107,9 +107,9 @@
     \end{equation}
     其中$f\in L^1(\mathbb{R})\cap L^2(\mathbb{R})$，$F(\xi)=\int_{-\infty}^{\infty}f(t)\e^{-2\pi\im\xi t}\,\dd t$，$\sigma(f),\sigma(F)$分别为$f,F$的方差。
 \end{theorem}
-物理规律中许多现象都可以归结为这一数学事实，例如著名的\textbf{海森堡不确定性原理}(Heisenberg's uncertainty principle)\footnote{尽管广义的不确定性原理应该归结为算符或矩阵的不对易，但由于动量空间波函数是位置空间波函数的傅里叶变换，以上结果的确能够证明$\sigma_x \sigma_p\geq\frac{\hbar}{2}$。}。读者可以自行验证，不等式\eqref{eq-A-3-17}取等于高斯函数。
+物理规律中许多现象都可以归结为这一数学事实，例如著名的\textbf{海森堡不确定性原理}(Heisenberg's uncertainty principle)\footnote{尽管广义的不确定性原理应该归结为算符或矩阵的不对易，但由于动量空间波函数是位置空间波函数的傅里叶变换，以上结果的确能够证明$\sigma_x \sigma_p\geq\frac{\hbar}{2}$。}。读者可以自行验证，高斯函数使上述不等式取等号。
 \begin{proof}
-    我们首先验证，$|f|^2$与$|F|^2$作为某个随机变量的概率密度函数是良定义的，从而其方差是良定义的。根据Plancherel定理（\cref{thm:plancherel}中的式\eqref{eq-2-2-32}），
+    我们首先验证，$|f|^2$与$|F|^2$作为某个随机变量的概率密度函数是良定义的，从而其方差是良定义的。根据\hyperref[thm:plancherel]{Plancherel定理}，
     \begin{lralign}
         \int_{-\infty}^{\infty}|f(t)|^2\,\dd t=\int_{-\infty}^{\infty}|\mathcal{F} f(\xi)|^2\,\dd\xi
     \switch
@@ -162,7 +162,7 @@
     \end{equation}
     即$f$在区间$[-2\sigma(f),2\sigma(f)]$之外的能量不超过总能量的$1/4$。
 \end{example}
-可见，前面证明的不等式\eqref{eq-A-3-17}又可以表述为时域上的“宽度”与频域上的“宽度”之积有下界，由此可以定义函数的时宽、带宽积：
+可见，刚证明的方差乘积不等式又可以表述为时域上的“宽度”与频域上的“宽度”之积有下界，由此可以定义函数的时宽、带宽积：
 \begin{definition}[时宽-带宽积]
     设$f\in L^1(\mathbb{R})\cap L^2(\mathbb{R})$，$F(\xi)=\int_{-\infty}^{\infty}f(t)\e^{-2\pi\im\xi t}\,\dd t$，且它们的方差存在，则$f$的\textbf{时宽}(time width)和\textbf{带宽}(bandwidth)定义分别为
     \begin{equation}
@@ -203,7 +203,7 @@ Schwartz函数类的另一个好处在于，它不仅保证了傅里叶变换下
     设$\varphi_k\to \varphi$，则$\mathcal{F}\varphi_k\to \mathcal{F}\varphi$。
 \end{theorem}
 \begin{proof}
-    不妨设$\varphi=\mathcal{F}\varphi=0$。由傅里叶变换的微分性质（\cref{thm:FT_derivative}中的式\eqref{eq-2-2-27}和\eqref{eq-2-2-28}），
+    不妨设$\varphi=\mathcal{F}\varphi=0$。由傅里叶变换的两个微分公式\eqref{eq-2-2-27}和\eqref{eq-2-2-28}，
     \begin{align}
         \mathcal{F}\braces{\sbr{(-\im t)^n\varphi_k}^{(m)}}(\omega)&=(\im\omega)^m \mathcal{F}\sbr{(-\im t)^n \varphi_k}(\omega) \nonumber \\
         &=(\im\omega)^m (\mathcal{F}\varphi_k)^{(n)}(\omega), \\
@@ -251,7 +251,7 @@ Schwartz函数类的另一个好处在于，它不仅保证了傅里叶变换下
     根据夹逼定理，$\norm{\mathcal{F}\varphi_k}_{m,n}\to 0$，得证。傅里叶逆变换同理。
 \end{proof}
 
-其实，如果我们考虑$L^1(\mathbb{R})\cap L^2(\mathbb{R})$中傅里叶变换的连续性，可以得到类似的结论，但证明要简单得多，因为$L^1(\mathbb{R})\cap L^2(\mathbb{R})$中有Plancherel定理（\cref{thm:plancherel}）。
+其实，如果我们考虑$L^1(\mathbb{R})\cap L^2(\mathbb{R})$中傅里叶变换的连续性，可以得到类似的结论，但证明要简单得多，因为$L^1(\mathbb{R})\cap L^2(\mathbb{R})$中有\hyperref[thm:plancherel]{Plancherel定理}。
 \begin{theorem}[$L^1(\mathbb{R})\cap L^2(\mathbb{R})$上傅里叶变换的连续性]
     设
     \begin{equation}
@@ -266,7 +266,7 @@ Schwartz函数类的另一个好处在于，它不仅保证了傅里叶变换下
     尽管$L^1(\mathbb{R})\cap L^2(\mathbb{R})$是比$\mathcal{S}(\mathbb{R})$更大的空间，但这个定理有一定的局限性：其一，依$L^2$范数收敛不能保证依半范数收敛，即证得的收敛性会减弱；其二，$L^1(\mathbb{R})\cap L^2(\mathbb{R})$并不是傅里叶变换下的封闭空间，因此我们无法保证傅里叶逆变换的连续性。
 \end{remark}
 \begin{proof}
-    由Plancherel定理中的式\eqref{eq-2-2-32}，有
+    由\hyperref[thm:plancherel]{Plancherel定理}，有
     \begin{lralign}
         \norm{\mathcal{F} f_k-\mathcal{F} f}_2^2&=\int_{-\infty}^{\infty}\abs{\mathcal{F} f_k(\xi)-\mathcal{F} f(\xi)}^2\,\dd\xi\\
         &=\int_{-\infty}^{\infty}\abs{f_k(t)-f(t)}^2\,\dd t\\
@@ -279,4 +279,4 @@ Schwartz函数类的另一个好处在于，它不仅保证了傅里叶变换下
     因此，$\norm{f_k-f}_2\to 0\implies \norm{\mathcal{F} f_k-\mathcal{F} f}_2\to 0$，得证。
 \end{proof}
 
-另外，在弱收敛的意义下，傅里叶变换同样是$\mathcal{T}(\mathbb{R})=\mathcal{S}'(\mathbb{R})$上的线性拓扑自同构（\cref{thm:distribution_fourier_continuous}）。
+分布的傅里叶变换保持弱收敛（\cref{thm:distribution_fourier_continuous}）。逆变换同理，因此傅里叶变换也是$\mathcal{T}(\mathbb{R})=\mathcal{S}'(\mathbb{R})$在弱拓扑下的线性拓扑自同构。

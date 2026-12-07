@@ -12,7 +12,7 @@
 \begin{definition}[形式导数]
     设$f=u+\im v\in C^1(\mathbb{C})$，$u,v$为复数域上的实值函数，则
     \begin{align}
-        \frac{\partial f}{\partial z}&=\frac{1}{2}\paren{\frac{\partial}{\partial x}-\im\frac{\partial}{\partial y}}f=\frac{1}{2}\paren{\frac{\partial u}{\partial x}+\frac{\partial v}{\partial y}}+\frac{\im}{2}\paren{\frac{\partial v}{\partial x}-\frac{\partial u}{\partial y}},\\
+        \frac{\partial f}{\partial z}&=\frac{1}{2}\paren{\frac{\partial}{\partial x}-\im\frac{\partial}{\partial y}}f=\frac{1}{2}\paren{\frac{\partial u}{\partial x}+\frac{\partial v}{\partial y}}+\frac{\im}{2}\paren{\frac{\partial v}{\partial x}-\frac{\partial u}{\partial y}},\label{eq:wirtinger_z}\\
         \frac{\partial f}{\partial \overline{z}}&=\frac{1}{2}\paren{\frac{\partial}{\partial x}+\im\frac{\partial}{\partial y}}f=\frac{1}{2}\paren{\frac{\partial u}{\partial x}-\frac{\partial v}{\partial y}}-\frac{\im}{2}\paren{\frac{\partial v}{\partial x}+\frac{\partial u}{\partial y}}.
     \end{align}
 \end{definition}
@@ -90,15 +90,15 @@
     其中$f^{(n)}(a)$表示$f$在$a$处的第$n$阶导数。
 \end{definition}
 
-以上定义其实隐含了一个很强的结论：只要$D(a,r)\subset U$，则$f$在$a$处的Taylor级数在$D(a,r)$上收敛于$f$，即Taylor级数的收敛半径恰为$f$在$a$处到$U$的边界的距离。
-\begin{example}
+以上定义其实隐含了一个很强的结论：只要$D(a,r)\subset U$，则$f$在$a$处的Taylor级数在$D(a,r)$上收敛于$f$，因此Taylor级数的收敛半径至少是$a$到$U$的边界的距离。
+\begin{example}\label{exmp:geometric_taylor_radius}
     函数$\displaystyle f(z)=\frac{1}{1-z}$在$\mathbb{C}\backslash\{1\}$上全纯。将$f$展开为$z_0$处的Taylor级数，有
     \begin{equation}
         f(z)=\frac{1/(1-z_0)}{1-\frac{z-z_0}{1-z_0}}=\sum_{n=0}^{\infty}\frac{1}{(1-z_0)^{n+1}}(z-z_0)^n,
     \end{equation}
     收敛半径为$\abs{1-z_0}$，即$f$在$z_0$处到点$z=1$的距离。
 
-    我们马上将给出计算复幂级数收敛半径的方法，即Cauchy-Hadamard公式\eqref{eq-5-1-21}，这时读者可以自行验证这个结果。
+    下面给出从幂级数系数计算收敛半径的方法。
 \end{example}
 
 对实变函数，即便无限阶可导，Taylor级数也未必收敛于函数本身，即未必解析：
@@ -125,7 +125,7 @@
     \end{equation}
     这里的极限是广义极限，即允许$R=0$（仅在中心点收敛）或$R=\infty$（级数在整个复平面上收敛）。
 \end{theorem}
-在复幂级数的收敛域上，级数是绝对收敛且内闭一致收敛的。其本质还是与几何级数做比较，收敛半径与实幂级数的收敛半径求法一致，实幂级数的收敛半径可看作是复幂级数的收敛半径在实轴上的投影。使用Cauchy-Hadamard公式\eqref{eq-5-1-21}求出的收敛半径与前面提到的“到不全纯区域的距离”总是一致的，读者可以对例5.1.1自行验算。
+在复幂级数的收敛域上，级数是绝对收敛且内闭一致收敛的。其本质还是与几何级数做比较，收敛半径与实幂级数的收敛半径求法一致，实幂级数的收敛半径可看作是复幂级数的收敛半径在实轴上的投影。将\cref{exmp:geometric_taylor_radius}中的系数代入Cauchy-Hadamard公式\eqref{eq-5-1-21}，可以验证该例的收敛半径是$|1-z_0|$。
 
 \subsection{复线积分}\label{sub:line_integral}
 在数学分析中，我们曾学过曲线积分，它对于复平面上的复变函数也有意义：
@@ -136,14 +136,14 @@
     \end{equation}
 \end{definition}
 
-与实变函数的曲线积分一致，可以验证此复线积分不依赖于参数$t$的选取，从而是良定义的，并且有：
+与实变函数的曲线积分一致，可以验证此复线积分不依赖于参数$t$的选取，从而是良定义的。当$f$在$U$上全纯时，还有：
 \begin{proposition}
     \begin{equation}
         f(\gamma(b))-f(\gamma(a))=\int_{a}^{b}(f\circ\gamma)'(t)\,\dd t=\int_{\gamma}\frac{\partial f}{\partial z}\,\dd z.
     \end{equation}
 \end{proposition}
 \begin{remark}
-    前一个等号直接得自微积分基本定理，后一个等号才是需要证明的，读者可以带入形式导数的定义验算。
+    前一个等号直接得自微积分基本定理，后一个等号可由形式导数$\partial f/\partial z$的定义式\eqref{eq:wirtinger_z}和链式法则验算。
 \end{remark}
 实际上还能将曲线推广至分段一阶可导，即$\gamma\in PS[a,b]$，只要分区间使用微积分基本定理，就能得到与上面一致的结论，但为了叙述的简洁性，下面不再提及这一点。
 
@@ -267,7 +267,7 @@
 类似地也可以根据Taylor级数或等价无穷小量定义全纯函数的若干阶的零点，不过这不属于我们讨论的范围。
 
 Cauchy积分公式\eqref{eq-5-1-25}中，$\displaystyle\frac{f(\zeta)}{\zeta-z}$这一结构相当于为$f(\zeta)$添加了一个简单极点。\textbf{留数定理}(residue theorem)就是描述复线积分的值与被积函数在闭曲线内部的“$1/z$”系数关系的定理：
-\begin{theorem}[留数定理]
+\begin{theorem}[留数定理]\label{thm:residue}
     设$f$为开集$U\subset\mathbb{C}$上的全纯函数，$a_1,a_2,\cdots,a_n$为$f$在$U$内的极点，$\gamma:[a,b]\to U$为包含所有$a_k$的$C^1$闭曲线，则
     \begin{equation}\label{eq-5-1-39}
         \oint_{\gamma}f(z)\,\dd z=2\pi\im\sum_{k=1}^{n}\Res(f,a_k)\mathrm{Ind}_{\gamma}(a_k),
@@ -303,11 +303,11 @@ Cauchy积分公式\eqref{eq-5-1-25}中，$\displaystyle\frac{f(\zeta)}{\zeta-z}$
 \begin{example}
     计算$\displaystyle f(t)=\frac{1}{a^2+t^2}$的傅里叶变换$\mathcal{F}f(\omega)$。
 
-    解：根据定义，
+    解：按傅里叶变换定义式\eqref{eq-2-2-2}的角频率形式，
     \begin{equation}
         \mathcal{F}f(\omega)=\int_{-\infty}^{\infty}\frac{1}{a^2+t^2}\e^{-\im\omega t}\,\dd t.
     \end{equation}
-    为了使用留数定理中的式\eqref{eq-5-1-39}计算上述积分，我们将其推广为复变量上的积分，注意在$\mathbb{R}$上$z=\Re(z)=t$：
+    为了使用留数定理计算上述积分，我们将其推广为复变量上的积分，注意在$\mathbb{R}$上$z=\Re(z)=t$：
     \begin{equation}
         \mathcal{F}f(\omega)=\int_{-\infty}^{\infty}\frac{1}{a^2+z^2}\e^{-\im\omega z}\,\dd z.
     \end{equation}
@@ -322,7 +322,7 @@ Cauchy积分公式\eqref{eq-5-1-25}中，$\displaystyle\frac{f(\zeta)}{\zeta-z}$
         &\leq \sup_{t\in[0,\pi]}\abs{\frac{1}{a^2+R^2\e^{2\im t}}\e^{\im\omega R\e^{\im t}}\im R\e^{\im t}}\mu(\gamma_2)\nonumber\\
         &\leq \frac{\pi R\e^{-\omega R\sin t}}{R^2+a^2}\to 0.&(R\to\infty)
     \end{align}
-    这里的$\mu(\gamma_2)$表示$\gamma_2$的长度。围道内仅有一个简单极点$-a\im$，环绕数为$-1$，根据留数定理，有
+    这里的$\mu(\gamma_2)$表示$\gamma_2$的长度。围道内仅有一个简单极点$-a\im$，环绕数为$-1$，由\hyperref[thm:residue]{留数定理}，有
     \begin{equation}
         \oint_{\gamma}f(z)\,\dd z=-2\pi\im\Res(f,-a\im)=-2\pi\im\lim_{z\to -a\im}(z+a\im)\frac{\e^{-\im\omega z}}{a^2+z^2}=\frac{\pi}{a}\e^{a\omega}.
     \end{equation}

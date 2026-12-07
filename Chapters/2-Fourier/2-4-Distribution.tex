@@ -1,7 +1,7 @@
 % !TeX root = ../../MainBook.tex
 \section{分布及其傅里叶变换}\label{sec:Distributions}
 
-经典的数学分析理论难以处理单位阶跃函数的导数，也无法对一些比较基本的函数如正弦、余弦函数做傅里叶变换，甚至因此傅里叶反演公式不总是成立（注意我们之前仅在形式上使用傅里叶反演公式\eqref{eq-2-2-7}），要扩充这个理论，标准的做法是引入\textbf{广义函数}(generalized function)，又称\textbf{分布}(distribution)。分布这个名称一开始是由物理学家引入的，例如在描述点电荷的分布时，经典函数是失效的，于是在20世纪20年代末到30年代初，狄拉克（Dirac）及一众物理学家开始用分布进行运算，到30年代中，索伯列夫（Sobolev）首先明确提出了广义函数的思想，后于40年代末由施瓦兹（Schwartz）发展，他因这一工作获得1950年的菲尔兹奖。因此，下面将提到的广义函数空间$\mathcal{D}(\mathbb{R})$也称为\textbf{Sobolev-Schwartz广义函数空间}\cite{zorich}。
+经典的数学分析理论难以处理单位阶跃函数的导数，也无法对一些比较基本的函数如正弦、余弦函数做傅里叶变换，此前对这些函数也只能形式地使用\hyperref[claim:fourier_inversion]{傅里叶反演公式}。要扩充这个理论，标准的做法是引入\textbf{广义函数}(generalized function)，又称\textbf{分布}(distribution)。分布这个名称一开始是由物理学家引入的，例如在描述点电荷的分布时，经典函数是失效的，于是在20世纪20年代末到30年代初，狄拉克（Dirac）及一众物理学家开始用分布进行运算，到30年代中，索伯列夫（Sobolev）首先明确提出了广义函数的思想，后于40年代末由施瓦兹（Schwartz）发展，他因这一工作获得1950年的菲尔兹奖。因此，下面将提到的广义函数空间$\mathcal{D}(\mathbb{R})$也称为\textbf{Sobolev-Schwartz广义函数空间}\cite{zorich}。
 
 \subsection{一般的分布理论}\label{sub:general_distributions}
 
@@ -25,7 +25,7 @@
     \begin{equation}
         \langle \delta,\varphi\rangle:=\varphi(0).
     \end{equation}
-    由于“Dirac函数”严格来说并不能算作一种函数，$\delta$是一个奇异分布。容易验证这与我们一开始给出的$\delta$作为“函数”的性质是相符的：
+    由于“Dirac函数”严格来说并不能算作一种函数，$\delta$是一个奇异分布。上面的定义与冲激的积分性质\eqref{eq:dirac_integral}相符：
     \begin{equation}
         \langle \delta,\varphi\rangle=\int_{-\infty}^{\infty}\delta(x)\varphi(x)\,\dd x=\int_{-\infty}^{\infty}\delta(x)\varphi(0)\,\dd x=\varphi(0).
     \end{equation}
@@ -38,22 +38,22 @@
     \langle (f\cdot g),\varphi\rangle=\int_{-\infty}^{\infty}(f\cdot g)(x)\varphi(x)\,\dd x=\int_{-\infty}^{\infty}f(x)(g\cdot\varphi)(x)\,\dd x=\langle f,(g\cdot\varphi)\rangle.
 \end{equation}
 因此对于任意的分布$T\in\mathcal{D}(\mathbb{R})$，定义它与$g\in\mathcal{C}(\mathbb{R})$的乘积$gT$由以下等式给出：
-\begin{definition}[分布与函数的乘法]
+\begin{definition}[分布与函数的乘法]\label{def:distribution_product}
     \begin{equation}\label{eq-2-4-6}
         \langle gT,\varphi\rangle=\langle T,g\varphi\rangle.
     \end{equation}
 \end{definition}
-$g\varphi$就是普通的函数乘法。现在就可以说，分布集$\mathcal{D}(\mathbb{R})$构成函数环$\mathcal{C}(\mathbb{R})$上的模(module)，并且可以验证$\delta$的采样性质：
+$g\varphi$就是普通的函数乘法。现在就可以说，分布集$\mathcal{D}(\mathbb{R})$构成函数环$\mathcal{C}(\mathbb{R})$上的模(module)，并且可以在分布意义下验证采样公式\eqref{eq:dirac_sampling}：
 \begin{equation}\label{eq-2-4-7}
     \langle g\delta,\varphi\rangle=\langle \delta,g\varphi\rangle=g(0)\varphi(0)=g(0)\langle\delta,\varphi\rangle \implies g\delta=g(0)\delta.
 \end{equation}
 
 用同样的思路定义分布的微分：设$f,g,\varphi\in\mathcal{C}(\mathbb{R})$，有
 \begin{equation}
-    \langle f',\varphi\rangle=\int_{-\infty}^{\infty}f'(x)\varphi(x)\,\dd x=-\int_{-\infty}^{\infty}f(x)\varphi'(x)\,\dd x=\langle f,\varphi'\rangle.
+    \langle f',\varphi\rangle=\int_{-\infty}^{\infty}f'(x)\varphi(x)\,\dd x=-\int_{-\infty}^{\infty}f(x)\varphi'(x)\,\dd x=-\langle f,\varphi'\rangle.
 \end{equation}
 因此我们定义：
-\begin{definition}[分布的微分]
+\begin{definition}[分布的微分]\label{def:distribution_derivative}
     \begin{equation}\label{eq-2-4-9}
         \langle T',\varphi\rangle=-\langle T,\varphi'\rangle.
     \end{equation}
@@ -68,7 +68,7 @@ $g\varphi$就是普通的函数乘法。现在就可以说，分布集$\mathcal{
 $\delta$的高阶导数可以依此类推，它们已经难以用类似$\delta(x)$的“函数”描述，但可以看到$\delta^{(n)}$作为一个泛函（分布）作用是取测试函数的$(-1)^n$倍的$n$阶导。
 
 \begin{example}
-    结合乘法定义\eqref{eq-2-4-6}和微分定义\eqref{eq-2-4-9}，可以推导出$\delta^{(n)}$与函数相乘的公式，例如，
+    结合上面关于分布乘法和微分的定义，可以推导出$\delta^{(n)}$与函数相乘的公式，例如，
     \begin{align}
         \langle g\delta',\varphi\rangle & =\langle \delta',g\varphi\rangle\nonumber\\
         & =-\langle\delta,(g\varphi)'\rangle\nonumber              \\
@@ -147,9 +147,9 @@ $\delta$的高阶导数可以依此类推，它们已经难以用类似$\delta(x
 \end{align}
 易见$\mathcal{C}(\mathbb{R}) \subset \mathcal{S}(\mathbb{R}),\ \mathcal{T}(\mathbb{R}) \subset\mathcal{D}(\mathbb{R})$。
 
-有了Schwartz函数类$\mathcal{S}(\mathbb{R})$和缓增分布$\mathcal{T}(\mathbb{R})$，我们就可以定义分布的傅里叶变换，还可以定义有关分布的一系列算子。前文中曾定义分布与函数的乘法和分布的导数，现在认为正则分布是由Schwartz函数导出的，则显然能够推广到缓增分布，即
+有了Schwartz函数类$\mathcal{S}(\mathbb{R})$和缓增分布$\mathcal{T}(\mathbb{R})$，我们就可以定义分布的傅里叶变换，还可以定义有关分布的一系列算子。对由Schwartz函数导出的正则分布，仍可沿用上一小节关于\hyperref[def:distribution_product]{分布与函数的乘法}和\hyperref[def:distribution_derivative]{分布导数}的定义。这两个运算也可以推广到缓增分布：
 \begin{align}
-    \langle gT,\varphi\rangle&=\langle T,g\varphi\rangle,\quad \langle T',\varphi\rangle=\langle T,\varphi'\rangle,\quad g\in\mathcal{S}(\mathbb{R}),\ T\in\mathcal{T}(\mathbb{R}).
+    \langle gT,\varphi\rangle&=\langle T,g\varphi\rangle,\quad \langle T',\varphi\rangle=-\langle T,\varphi'\rangle,\quad g\in\mathcal{S}(\mathbb{R}),\ T\in\mathcal{T}(\mathbb{R}).
 \end{align}
 
 \subsection{分布的运算性质}\label{sub:operation_of_distribution}
@@ -166,7 +166,7 @@ $\delta$的高阶导数可以依此类推，它们已经难以用类似$\delta(x
     &=\langle T_f,\mathcal{F}\varphi\rangle.
 \end{align}
 因此我们定义
-\begin{definition}[分布的傅里叶变换]
+\begin{definition}[分布的傅里叶变换]\label{def:distribution_fourier_transform}
     \begin{equation}\label{eq-2-4-24}
         \langle \mathcal{F}T,\varphi\rangle =\langle T,\mathcal{F}\varphi\rangle,\quad T\in\mathcal{T}(\mathbb{R}),\ \varphi\in\mathcal{S}(\mathbb{R}).
     \end{equation}
@@ -179,7 +179,7 @@ $\delta$的高阶导数可以依此类推，它们已经难以用类似$\delta(x
     \end{equation}
 \end{definition}
 
-只要承认函数的傅里叶反演公式\eqref{eq-2-2-7}，分布的傅里叶反演公式就自然成立：
+只要承认函数的\hyperref[claim:fourier_inversion]{傅里叶反演公式}，分布的傅里叶反演公式就自然成立：
 \begin{theorem}[分布的傅里叶反演公式]
     \begin{equation}
         \mathcal{F}\mathcal{F}^{-1}T=\mathcal{F}^{-1}\mathcal{F}T=T,\quad \forall T\in\mathcal{T}(\mathbb{R}).
@@ -297,7 +297,7 @@ $\delta$的高阶导数可以依此类推，它们已经难以用类似$\delta(x
 \end{definition}
 
 从Schwartz函数的傅里叶变换的对偶关系\eqref{eq-2-2-13}，就能得到缓增分布的傅里叶变换的对偶性：
-\begin{theorem}[分布傅里叶变换的对偶性]
+\begin{theorem}[分布傅里叶变换的对偶性]\label{thm:distribution_fourier_duality}
     \begin{lralign}[eq-2-4-42]
         \mathcal{F}[T^-]= (\mathcal{F}T)^-=\mathcal{F}^{-1}T
     \switch
@@ -332,7 +332,7 @@ $\delta$的高阶导数可以依此类推，它们已经难以用类似$\delta(x
 \end{proof}
 这与前文中函数的傅里叶变换对偶关系\eqref{eq-2-2-13}完全一样。
 
-利用分布的傅里叶变换的定义\eqref{eq-2-4-24}及其对偶关系\eqref{eq-2-4-42}，可以立即得到：
+结合\hyperref[def:distribution_fourier_transform]{分布的傅里叶变换定义}和刚证明的对偶性，可以立即得到：
 \begin{theorem}[Parseval恒等式/Plancherel定理]\label{thm:distribution_plancherel}
     设$f\in\mathcal{T}(\mathbb{R}),\ g\in\mathcal{S}(\mathbb{R})$，则
     \begin{lralign}
@@ -357,7 +357,7 @@ $\delta$的高阶导数可以依此类推，它们已经难以用类似$\delta(x
     \begin{equation}
         \langle \delta^-,\varphi\rangle =\langle \delta,\varphi^-\rangle=\varphi^-(0)=\varphi(0)=\langle \delta,\varphi\rangle,
     \end{equation}
-    因此$\delta^-=\delta$。
+    因此$\delta^-=\delta$，这正是偶性公式\eqref{eq:dirac_even}的分布表述。
 \end{example}
 
 \begin{example}[分布$\mathds{1}$的傅里叶逆变换]
@@ -474,11 +474,11 @@ $\delta$的高阶导数可以依此类推，它们已经难以用类似$\delta(x
     \end{equation}
 \end{definition}
 
-分布的伸缩与函数的伸缩有一点不同，即多了一个$\displaystyle \frac{1}{|a|}$的因子，这意味着，作为形式上的函数定义的分布$T(x)$，其伸缩$\sigma_a T(x)$并不一定等于$T(ax)$。我们在\refsub{signal}中声明：
+把伸缩从分布移到测试函数上时，换元会产生因子$1/|a|$。取$T=\delta$，便得到冲激的伸缩公式\eqref{eq:dirac_scaling}：
 \begin{equation}
     \delta(ax)=\frac{1}{|a|}\delta(x).
 \end{equation}
-实际上它是将$\delta$作为一个分布，套用分布的伸缩的定义\eqref{eq-2-4-66}：
+把$\delta$看作分布，上式便可由刚才的伸缩定义得到：
 \begin{equation}
     \sigma_a\delta=\delta(ax)=\frac{1}{|a|}\delta(x).
 \end{equation}
@@ -525,7 +525,7 @@ $\delta$的高阶导数可以依此类推，它们已经难以用类似$\delta(x
     \caption{伸缩的定义范围示意图}
 \end{figure}
 
-上图中，像$\delta$这样的从形式上定义的函数，应该归类于奇异分布。在\refsub{ordinary_signal}中给出$\delta(ax)$的定义时，我们实际上考察的是它作为分布的伸缩性质，这也是为什么$\delta$的两种伸缩定义看起来是一致的。
+上图中，像$\delta$这样的从形式上定义的函数，应该归类于奇异分布。伸缩公式\eqref{eq:dirac_scaling}，正是将分布的伸缩定义应用于$\delta$所得的结果。
 
 有了分布的平移和伸缩的定义，就可以建立分布的傅里叶变换的平移和尺度变换定理：
 \begin{theorem}[分布的傅里叶变换的平移]
@@ -577,7 +577,7 @@ $\delta$的高阶导数可以依此类推，它们已经难以用类似$\delta(x
     \end{lralign}
 \end{proof}
 
-\begin{theorem}[分布的傅里叶变换的尺度变换]
+\begin{theorem}[分布的傅里叶变换的尺度变换]\label{thm:distribution_scaling}
     \begin{equation}\label{eq-2-4-76}
         \mathcal{F}[\sigma_a T]=\frac{1}{|a|}\sigma_{1/a}\mathcal{F}T.
     \end{equation}
@@ -594,7 +594,7 @@ $\delta$的高阶导数可以依此类推，它们已经难以用类似$\delta(x
 
 \subsubsection{分布的傅里叶变换的微分性质}
 
-我们已经得到$\langle T',\varphi\rangle=-\langle T,\varphi'\rangle$（式\eqref{eq-2-4-9}），现在结合分布与函数乘法的定义\eqref{eq-2-4-6}，仿照函数的情形得到分布的傅里叶变换的微分性质：
+由\hyperref[def:distribution_derivative]{分布导数的定义}，$\langle T',\varphi\rangle=-\langle T,\varphi'\rangle$。结合\hyperref[def:distribution_product]{分布与函数相乘的定义}，可以仿照函数的情形推得分布的傅里叶变换的微分性质：
 \begin{lralign}
     \langle\mathcal{F}[T'],\varphi\rangle&=-\langle T,(\mathcal{F}\varphi)'\rangle\\
     &=\langle T,\mathcal{F}[2\pi \im t\varphi]\rangle\\
@@ -610,7 +610,7 @@ $\delta$的高阶导数可以依此类推，它们已经难以用类似$\delta(x
 \switch
     \mathcal{F}[T']=\im\omega\mathcal{F}T.
 \end{lralign}
-这与函数的傅里叶变换的微分性质一致，注意将$t$换成$\xi$或$\omega$，只是符号上的改变，用以区分所讨论的场景。同样地，
+这与函数的时域微分公式\eqref{eq-2-2-27}一致，注意将$t$换成$\xi$或$\omega$，只是符号上的改变，用以区分所讨论的场景。同样地，
 \begin{lralign}
     \langle (\mathcal{F}T)',\varphi\rangle&=\langle T,-\mathcal{F}[\varphi']\rangle\\
     &=\langle T,-2\pi \im\xi\mathcal{F}\varphi\rangle\\
@@ -635,7 +635,7 @@ $\delta$的高阶导数可以依此类推，它们已经难以用类似$\delta(x
 
 综上得到：
 \begin{theorem}[分布的傅里叶变换的微分性质]
-    \begin{lralign}
+    \begin{lralign}[eq:distribution_time_derivative]
         \mathcal{F}[T']=2\pi \im\xi\mathcal{F}T
     \switch
         \mathcal{F}[T']=\im\omega\mathcal{F}T,
@@ -759,7 +759,7 @@ $\delta$的高阶导数可以依此类推，它们已经难以用类似$\delta(x
     \end{lralign}
 \end{theorem}
 
-这与函数之间卷积的公式\eqref{eq-2-3-7}、\eqref{eq-2-3-8}是完全一样的。对于$T\in\mathcal{T}(\mathbb{R})$，保证$g*T$存在的一种典型条件是$g\in\mathcal{S}(\mathbb{R})$。
+这两条性质与函数的\hyperref[thm:conv]{卷积定理}一致。对于$T\in\mathcal{T}(\mathbb{R})$，保证$g*T$存在的一种典型条件是$g\in\mathcal{S}(\mathbb{R})$。
 
 实际上，我们同样可以定义分布与分布的卷积，只是这时事情会麻烦的多。首先还是研究正则分布的卷积，如果想将前文中定义分布与函数卷积时的$g$也换成分布，则需要另一种方式来处理这个积分。设$f,g,\varphi\in\mathcal{S}(\mathbb{R}),\ S_f,T_g\in\mathcal{T}(\mathbb{R})$，根据前面已经得到的结果，
 \begin{align}
@@ -845,11 +845,11 @@ $\delta$的高阶导数可以依此类推，它们已经难以用类似$\delta(x
 
 \subsubsection{采样函数}
 
-在\refsub{int_sin}中已经说明：采样函数$\sinc\notin L^1(\mathbb{R})$，因此它的傅里叶变换是在分布的意义下求得的，利用分布的傅里叶变换的对偶性可以说明这一点。
+在\refsub{int_sin}中已经说明：采样函数$\sinc\notin L^1(\mathbb{R})$，因此它的傅里叶变换是在分布的意义下求得的，这一点可由分布傅里叶变换的对偶性（\cref{thm:distribution_fourier_duality}）说明。
 
 \subsubsection{符号函数和单位阶跃函数}
 
-利用分布的傅里叶变换的微分性质，有：
+对符号函数应用分布导数的傅里叶变换公式\eqref{eq:distribution_time_derivative}，得到：
 \begin{lralign}
     \mathcal{F}[\sgn']&=2\pi\im\xi\mathcal{F}\sgn=2
 \switch
@@ -914,11 +914,11 @@ $\delta$的高阶导数可以依此类推，它们已经难以用类似$\delta(x
     \mathcal{F}u&=\pv\frac{1}{\im\omega}+\pi\delta.
 \end{lralign}
 
-这与我们在\cref{cor:sgn}中得到的结果大致相同\footnote{在考试时请不要把$\pv$写在卷子上。}。
+这与前面形式推导出的符号函数和单位阶跃函数的变换结果（\cref{cor:sgn}）一致，只是这里的倒数项要按主值分布理解\footnote{在考试时请不要把$\pv$写在卷子上。}。
 
 \subsubsection{反比例函数}
 
-和前面的$\mathcal{F}\sgn$一样，$1/t$在原点附近不可积，因而应理解为主值分布$\displaystyle \pv\frac{1}{t}$。利用分布的傅里叶变换的对偶关系\eqref{eq-2-4-42}和符号函数的傅里叶变换公式\eqref{eq-2-4-123}，对任意$\varphi\in\mathcal{S}(\mathbb{R})$有：
+和前面的$\mathcal{F}\sgn$一样，$1/t$在原点附近不可积，因而应理解为主值分布$\displaystyle \pv\frac{1}{t}$。利用分布傅里叶变换的对偶性（\cref{thm:distribution_fourier_duality}）和符号函数的傅里叶变换公式\eqref{eq-2-4-123}，对任意$\varphi\in\mathcal{S}(\mathbb{R})$有：
 \begin{lralign}
     \braket{\mathcal{F}\sbr{\pv\frac{1}{t}},\varphi}
     &=\braket{\pv\frac{1}{t},\mathcal{F}\varphi}\\
@@ -938,7 +938,7 @@ $\delta$的高阶导数可以依此类推，它们已经难以用类似$\delta(x
 \switch
     \mathcal{F}\sbr{\pv\frac{1}{t}}&=-\pi\im\sgn(\omega).
 \end{lralign}
-这便严格给出了\cref{cor:1/t}中反比例函数的傅里叶变换公式\eqref{eq-2-2-49}；其中$1/t$始终应理解为主值分布。
+这就从分布的意义下证明了前面关于反比例函数傅里叶变换的推论（\cref{cor:1/t}），其中$1/t$应理解为主值分布。
 
 \subsubsection{多项式}
 

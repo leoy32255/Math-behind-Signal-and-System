@@ -5,14 +5,14 @@
 本小节引入Dirichlet核并介绍它的一些性质，并在下一小节用它来辅助我们对傅里叶级数收敛性的讨论。直接由Dirichlet条件证明收敛性是很困难的，并且需要更加专业的分析学工具，我们将给出更强的条件下的证明，并从这个更强的条件获得一些额外的性质。
 
 研究傅里叶级数的渐进特性时，一个非常好用的工具是\textbf{Dirichlet核}：
-\begin{definition}[Dirichlet核]
+\begin{definition}[Dirichlet核]\label{def:dirichlet_kernel}
     \begin{equation}\label{eq-A-1-1}
         D_N(t)=\sum_{k=-N}^{N}\e^{\im k\omega t}=1+\sum_{k=1}^{N}\paren{\e^{\im k\omega t}+\e^{-\im k\omega t}}=1+2\sum_{k=1}^{N}\cos(k\omega t),
     \end{equation}
     它是依赖于所研究函数的周期$T$的，但简便起见，在符号$D_N(t)$中不体现这一点。
 \end{definition}
 
-我们可以用等比数列求和或积化和差裂项的方法化简Dirichlet核的表达式\eqref{eq-A-1-1}：
+我们可以用等比数列求和或积化和差裂项的方法化简上述Dirichlet核的表达式：
 \begin{align}
     D_N(t)&=\sum_{k=-N}^{N}\e^{\im k\omega t} \nonumber \\
     &=\e^{-\im N\omega t}\frac{1-\e^{\im(2N+1)\omega t}}{1-\e^{\im\omega t}} \nonumber \\
@@ -31,10 +31,10 @@
     \caption{Dirichlet核$D_N(t)$的函数图像}
 \end{figure}
 
-傅里叶级数的部分和是Dirichlet核与被展开函数的周期函数卷积（\cref{def:period_conv}）：
+傅里叶级数的部分和是Dirichlet核与被展开函数的\hyperref[def:period_conv]{周期卷积}：
 \begin{proposition}
     \begin{equation}
-        S_N^f(t)=\frac{1}{T}\int_{T}f(\tau)D_N(t-\tau)\,\dd\tau=\frac{1}{T}f*D_N(t).
+        S_N^f(t)=\frac{1}{T}\int_{T}f(\tau)D_N(t-\tau)\,\dd\tau=(f*D_N)(t).
     \end{equation}
 \end{proposition}
 \begin{proof}
@@ -98,7 +98,7 @@
 \end{proof}
 
 \subsection{分段光滑条件下的一致收敛性}\label{sub:uniform_converge}
-直接由Dirichlet条件证明逐点收敛性需要很专业的分析学工具，但我们可以适当地加强Dirichlet条件，以得到更直观、简单的结论\cite{folland}。分段光滑的定义，见\cref{def:piecewice_smooth}。
+直接由Dirichlet条件证明逐点收敛性需要很专业的分析学工具，但我们可以适当地加强Dirichlet条件，以得到更直观、简单的结论\cite{folland}。这里沿用\hyperref[def:piecewice_smooth]{分段光滑的定义}。
 
 我们研究的多数函数是分段光滑的。分段光滑会带来一些额外的性质，例如，可以相对简单地证明逐点收敛性：
 \begin{theorem}[傅里叶级数的逐点收敛性]
@@ -128,7 +128,7 @@
     \begin{equation}
         \lim_{t\to 0^+}g(t)=\lim_{t\to 0^+}\frac{f(t_0+t)-f(t_0^+)}{\e^{\im\omega t}-1}=\lim_{t\to 0^+}\frac{f'(t_0+t)}{\im\omega \e^{\im\omega t}}=\frac{f'(t_0^+)}{\im\omega},
     \end{equation}
-    $t\to 0^-$时同理。故$g$分段连续，当然是平方可积的，由Bessel不等式\eqref{eq-A-1-9}，$g(t)$的傅里叶系数平方和收敛，通项趋于$0$，$S_N^f(t_0)-(f(t_0^+)+f(t_0^-))/2=C_{-(N+1)}-C_N\to 0$，得证。
+    $t\to 0^-$时同理。故$g$分段连续，当然是平方可积的，由\hyperref[lemma:bessel_inequality]{Bessel不等式}，$g(t)$的傅里叶系数平方和收敛，通项趋于$0$，$S_N^f(t_0)-(f(t_0^+)+f(t_0^-))/2=C_{-(N+1)}-C_N\to 0$，得证。
 \end{proof}
 
 在分段光滑的条件下，容易得到$f'(t)$的傅里叶系数，注意微积分基本定理可以分区间使用：
@@ -148,11 +148,11 @@
     \end{align}
 \end{proof}
 
-$f$的原函数$F$的傅里叶系数同理，并且只要\textbf{分段连续}（\cref{def:piecewise_continuos}）即可保证$f$可积，但是我们必须保证$F$是周期函数，这要求$f$的直流分量为$0$：
+$f$的原函数$F$的傅里叶系数同理，并且只要\hyperref[def:piecewise_continuos]{\textbf{分段连续}}即可保证$f$可积，但是我们必须保证$F$是周期函数，这要求$f$的直流分量为$0$：
 \begin{equation}
     F(t+T)-F(t)=\int_{T}f(t)\,\dd t=Tc_0=0,\quad c_0=0.
 \end{equation}
-此时，用\cref{prop:derivative_fourier_series}中的公式\eqref{eq-A-1-19}就可直接得到$F$的傅里叶系数：
+此时，利用刚得到的导函数的傅里叶系数公式就可直接得到$F$的傅里叶系数：
 \begin{proposition}[原函数的傅里叶系数]
     \label{prop:integral_fourier_series}
     设周期函数$f(t)\in PS(\mathbb{R})$的基波角频率为$\omega$，三角形式的傅里叶系数为$\{a_n\}_{n=0}^\infty$和$\{b_n\}_{n=1}^\infty$，复指数形式的傅里叶系数为$\{c_n\}_{n\in\mathbb{Z}}$，且直流分量$a_0/2=c_0=0$，则其原函数$F$的对应的傅里叶系数为：
@@ -177,7 +177,7 @@ $f$的原函数$F$的傅里叶系数同理，并且只要\textbf{分段连续}�
     \begin{equation}
         \sum_{n=-\infty}^{\infty}|c_n \e^{\im n\omega t}|=\sum_{n=-\infty}^{\infty}|c_n|<\infty.
     \end{equation}
-    记$c'_n$为$f'$的傅里叶系数，由式\eqref{eq-A-1-19}知$c'_n=\im n\omega c_n$，
+    记$c'_n$为$f'$的傅里叶系数，由导函数的傅里叶系数公式知$c'_n=\im n\omega c_n$，
     \begin{align}
         \sum_{n=-\infty}^{\infty}|c_n|&=|c_0|+\sum_{n\neq 0}\abs{\frac{c'_n}{n\omega}} \nonumber \\
         &\leq |c_0|+\frac{1}{\omega}\paren{\sum_{n\neq 0}\frac{1}{n^2}}^{1/2}\paren{\sum_{n\neq 0}|c'_n|^2}^{1/2}<\infty.
@@ -201,7 +201,7 @@ $f$的原函数$F$的傅里叶系数同理，并且只要\textbf{分段连续}�
     其中$C$为常数。
 \end{theorem}
 \begin{proof}
-    内闭一致收敛性是\cref{thm:uniform_convergency}的推论。根据\cref{prop:derivative_fourier_series}中的公式\eqref{eq-A-1-19}，$f^{(p)}(t)$的复指数形式的傅里叶系数为
+    内闭一致收敛性由分段光滑函数的傅里叶级数收敛定理（\cref{thm:uniform_convergency}）得到。反复使用导函数的傅里叶系数公式（\cref{prop:derivative_fourier_series}），$f^{(p)}(t)$的复指数形式的傅里叶系数为
     \begin{equation}
         c^{(p)}_k=(\im k\omega)^p c_k,
     \end{equation}
@@ -215,7 +215,7 @@ $f$的原函数$F$的傅里叶系数同理，并且只要\textbf{分段连续}�
         \sum_{|k|>N}\frac{|c_k^{(p)}|}{(k\omega)^p}&\leq\paren{\sum_{|k|>N}\frac{1}{(k\omega)^{2p}}}^{1/2}\paren{\sum_{|k|>N}|c^{(p)}_k|^2}^{1/2} \nonumber \\
         &<\frac{1}{\omega^{p}}\paren{\sum_{|k|>N}\frac{1}{k^{2p}}}^{1/2}\paren{\sum_{k\in\mathbb{Z}}|c^{(p)}_k|^2}^{1/2}.
     \end{align}
-    $f\in C^p(\mathbb{R})$表明$f^{(p)}(t)$是连续函数，因此$f^{(p)}(t)\in L^2([0,T])$，由\cref{lemma:bessel_inequality}中的不等式\eqref{eq-A-1-9}可得：
+    $f\in C^p(\mathbb{R})$表明$f^{(p)}(t)$是连续函数，因此$f^{(p)}(t)\in L^2([0,T])$，由\hyperref[lemma:bessel_inequality]{Bessel不等式}可得：
     \begin{equation}
         \sum_{k\in\mathbb{Z}}\abs{c^{(p)}_k}^2\leq\frac{1}{T}\norm{f^{(p)}}_2^2<\infty,
     \end{equation}

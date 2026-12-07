@@ -2,7 +2,7 @@
 \section{系统的复频域分析}\label{sec:Complex_Freq_Analysis}
 
 \subsection{系统的稳定性}\label{sub:stability_of_system}
-本小节使用双边拉普拉斯变换分析系统的\textbf{稳定性}（\cref{def:system_stability}）。
+本小节使用双边拉普拉斯变换分析系统的\textbf{\hyperref[def:system_stability]{稳定性}}。
 \begin{proposition}[稳定性的时域判则]
     设线性时不变系统的冲激响应为$h(t)$，则系统稳定的充分必要条件是$\int_{-\infty}^{\infty}\abs{h(t)}\,\dd t<\infty$。
 \end{proposition}
@@ -43,7 +43,7 @@
 
 \subsection{最小相位系统}\label{sub:min_phase}
 
-在上一小节中我们说明了：对于因果且稳定的线性时不变系统，系统函数$H(s)$的所有极点均位于复平面的左半平面。在设计模拟滤波器时，我们仅仅会给出因果、稳定的线性时不变系统\footnote{因果性是为了使滤波器可实现。至于Paley-Wiener准则（\cref{def:paley_winner}），在幅度特性没有恒为$0$的区间时通常满足，因此很少单独验证它。}的幅度响应，如果我们还希望滤波器具有最小的时延特性，则需要令系统函数$H(s)$的所有零点也位于复平面的左半平面。
+由上一小节的稳定性判据（\cref{prop:statibility_s}）可知，对于因果且稳定的线性时不变系统，系统函数$H(s)$的所有极点均位于复平面的左半平面。在设计模拟滤波器时，我们仅仅会给出因果、稳定的线性时不变系统\footnote{因果性是为了使滤波器可实现。至于\hyperref[def:paley_winner]{Paley-Wiener准则}，在幅度特性没有恒为$0$的区间时通常满足，因此很少单独验证它。}的幅度响应，如果我们还希望滤波器具有最小的时延特性，则需要令系统函数$H(s)$的所有零点也位于复平面的左半平面。
 
 \begin{definition}[最小相位系统]
     设因果且稳定的连续线性时不变系统的系统函数为$H(s)$，记$H(s)$的零点集为$\{z_k\}$，如果$\forall k,\ \Re(z_k)<0$，则称该系统为\textbf{最小相位系统}(minimum-phase system)。
@@ -65,7 +65,7 @@
         \varphi_B(\omega)&=\arg(\im\omega-1)-\arg(\im\omega+2)=-\arctan(\omega)-\arctan\paren{\frac{\omega}{2}}.
     \end{align}
 
-    系统的时延特性由相时延$\tau_p$和群时延$\tau_g$（\cref{def:delay}）描述。由式\eqref{eq-3-4-32}与\eqref{eq-3-4-33}计算两个系统的相时延和群时延：
+    系统的时延特性由相时延$\tau_p$和群时延$\tau_g$描述。用相时延公式\eqref{eq-3-4-32}和群时延公式\eqref{eq-3-4-33}分别计算：
     \begin{align}
         \tau_{pA}(\omega)&=-\frac{\varphi_A(\omega)}{\omega}=\frac{-\arctan(\omega)+\arctan\paren{\frac{\omega}{2}}}{\omega},\\
         \tau_{pB}(\omega)&=-\frac{\varphi_B(\omega)}{\omega}=\frac{\arctan(\omega)+\arctan\paren{\frac{\omega}{2}}}{\omega},\\
@@ -264,7 +264,7 @@
     \end{figure}
 \end{example}
 
-根据\cref{prop:statibility_s}，因果的线性时不变系统是稳定的，当且仅当其系统函数的收敛域包含虚轴，此时系统函数的所有极点均位于左半平面$\Re(s)<0$，\textbf{系统的频率响应特性即系统函数在虚轴上的限制}。
+根据稳定性的复频域判据（\cref{prop:statibility_s}），因果的线性时不变系统是稳定的，当且仅当其系统函数的收敛域包含虚轴，此时系统函数的所有极点均位于左半平面$\Re(s)<0$，\textbf{系统的频率响应特性即系统函数在虚轴上的限制}。
 
 此时，如果零极点图较为简单，则可以由零极点图判断系统的滤波特性，即判断系统函数在虚轴上不同位置的幅值大小。
 

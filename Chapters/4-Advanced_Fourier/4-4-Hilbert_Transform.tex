@@ -3,7 +3,7 @@
 
 \subsection{Hilbert变换}\label{sub:hilbert}
 
-\begin{definition}[Hilbert变换]
+\begin{definition}[Hilbert变换]\label{def:hilbert_transform}
     函数$f:\mathbb{R}\to\mathbb{C}$的\textbf{Hilbert变换}定义为
     \begin{equation}\label{eq-4-4-1}
         \mathcal{H}f(x)=\frac{1}{\pi}\pv\int_{-\infty}^{\infty}\frac{f(y)}{x-y}\,\dd y=\paren{f*\pv\frac{1}{\pi x}}(x),
@@ -27,7 +27,7 @@ $\displaystyle\pv\frac{1}{x}$作为缓增的正则分布，我们在\refsub{norm
     \mathcal{F}\sbr{\pv\frac{1}{\pi x}}(\omega)=-\im\,\sgn(\omega).
 \end{lralign}
 
-借助这个结论，我们可以通过傅里叶变换来研究Hilbert变换的性质。由分布与函数的卷积定理（\cref{thm:distribution_func_conv}中的式\eqref{eq-2-4-99}），可以得到：
+借助这个结论，我们可以通过傅里叶变换来研究Hilbert变换的性质。由分布与函数的时域卷积公式\eqref{eq-2-4-99}，可以得到：
 \begin{equation}\label{eq-4-4-3}
     \mathcal{F}\sbr{\mathcal{H}f}(\xi)=-\im\,\sgn(\xi)\mathcal{F}f(\xi).
 \end{equation}
@@ -76,7 +76,7 @@ $\displaystyle\pv\frac{1}{x}$作为缓增的正则分布，我们在\refsub{norm
 \end{example}
 
 \begin{example}[直接计算Hilbert变换]
-    对于多数函数而言，计算Hilbert变换时，直接使用定义进行计算比较困难。这里给出一个简单的函数，它能够使用定义式\eqref{eq-4-4-1}计算Hilbert变换。考虑脉冲宽度为$T$的矩形函数$f(x)=\chi_{[-T/2,T/2]}(x)$，则有：
+    对于多数函数而言，计算Hilbert变换时，直接使用定义进行计算比较困难。这里给出一个简单的函数，它能够按\hyperref[def:hilbert_transform]{Hilbert变换的定义}计算Hilbert变换。考虑脉冲宽度为$T$的矩形函数$f(x)=\chi_{[-T/2,T/2]}(x)$，则有：
     \begin{align}
         \mathcal{H}f(x)&=\frac{1}{\pi}\pv\int_{-T/2}^{T/2}\frac{1}{x-y}\,\dd y\nonumber\\
         &=\frac{1}{\pi}\lim_{\epsilon\to 0^+}\paren{\int_{-T/2}^{x-\epsilon}\frac{1}{x-y}\,\dd y+\int_{x+\epsilon}^{T/2}\frac{1}{x-y}\,\dd y}\nonumber\\
@@ -87,7 +87,7 @@ $\displaystyle\pv\frac{1}{x}$作为缓增的正则分布，我们在\refsub{norm
 \end{example}
 
 \begin{example}[三角函数的Hilbert变换，直接计算]
-    利用Dirichlet积分\eqref{eq-1-3-24}（\cref{thm:dirichlet_int}）：
+    利用\hyperref[thm:dirichlet_int]{Dirichlet积分}：
     \begin{equation}
         \int_{-\infty}^{\infty}\frac{\sin ax}{x}\,\dd x=\pi,\quad a>0
     \end{equation}
@@ -165,7 +165,7 @@ Hilbert变换还具有\textbf{正交性}：
     \end{align}
     即$\mathcal{F}\sbr{\mathcal{H}f}(\xi)$是奇函数，因此$\mathcal{H}f$是奇函数。
 
-    类似地，如果$f$是奇函数，则$\mathcal{F}f$也是奇函数，$\mathcal{F}\sbr{\mathcal{H}f}(\xi)=-\im\,\sgn(\xi)\mathcal{F}f(\xi)$是偶函数，因此$\mathcal{H}f$是偶函数。直接使用Hilbert变换的定义式\eqref{eq-4-4-1}也可验证这一性质。
+    类似地，如果$f$是奇函数，则$\mathcal{F}f$也是奇函数，$\mathcal{F}\sbr{\mathcal{H}f}(\xi)=-\im\,\sgn(\xi)\mathcal{F}f(\xi)$是偶函数，因此$\mathcal{H}f$是偶函数。直接使用\hyperref[def:hilbert_transform]{Hilbert变换的定义}也可验证这一性质。
 \end{proof}
 
 \subsection{解析信号}\label{sub:analytic_signal}
@@ -226,15 +226,15 @@ Hilbert变换可以用来构造解析信号。解析信号在通信领域有着�
 
 考察上式的实部和虚部，记$H(\omega)=R(\omega)+\im I(\omega)$，则有：
 \begin{align}
-    R(\omega)&=\frac{1}{2}R(\omega)-\pv\frac{1}{2\pi\omega}*I(\omega),\\
-    I(\omega)&=\frac{1}{2}I(\omega)+\pv\frac{1}{2\pi\omega}*R(\omega).
+    R(\omega)&=\frac{1}{2}R(\omega)+\pv\frac{1}{2\pi\omega}*I(\omega),\\
+    I(\omega)&=\frac{1}{2}I(\omega)-\pv\frac{1}{2\pi\omega}*R(\omega).
 \end{align}
 整理以上两式即得：
 \begin{theorem}[Hilbert变换关系]
     设$h(t)$为因果线性时不变系统的单位冲激响应，$H(\omega)=R(\omega)+\im I(\omega)$为系统的频率响应，则$R(\omega)$与$I(\omega)$构成Hilbert变换对，即：
     \begin{align}
-        R(\omega)&=-\pv\frac{1}{\pi\omega}*I(\omega)=\mathcal{H}^{-1}I(\omega),\\
-        I(\omega)&=\pv\frac{1}{\pi\omega}*R(\omega)=\mathcal{H}R(\omega).
+        R(\omega)&=\pv\frac{1}{\pi\omega}*I(\omega)=\mathcal{H}I(\omega),\\
+        I(\omega)&=-\pv\frac{1}{\pi\omega}*R(\omega)=\mathcal{H}^{-1}R(\omega).
     \end{align}
     将这种关系称为\textbf{Hilbert变换关系}。
 \end{theorem}

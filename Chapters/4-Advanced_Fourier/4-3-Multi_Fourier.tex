@@ -5,7 +5,7 @@
 
 \subsection{多维傅里叶变换的定义}\label{sub:multi_fourier}
 
-\begin{definition}[$n$维傅里叶变换]
+\begin{definition}[$n$维傅里叶变换]\label{def:multidimensional_fourier}
     设$f\in L^1(\mathbb{R}^n)$，则其$n$维傅里叶变换定义为：
     \begin{lralign}[eq-4-3-1]
         \mathcal{F}f(\boldsymbol{\xi})&=\int_{\mathbb{R}^n}f(\mathbf{x})\e^{-2\pi\im\mathbf{x}\cdot\boldsymbol{\xi}}\,\dd\mathbf{x},
@@ -20,7 +20,7 @@
     设$f\in L^1(\mathbb{R}^n)$，则其$n$维傅里叶变换$\mathcal{F}f$是有界的、一致连续的。
 \end{proposition}
 \begin{proof}
-    有界性：由定义式\eqref{eq-4-3-1}，有
+    有界性：由定义，有
     \begin{lralign}
         \abs{\mathcal{F}f(\boldsymbol{\xi})}&=\abs{\int_{\mathbb{R}^n}f(\mathbf{x})\e^{-2\pi\im\mathbf{x}\cdot\boldsymbol{\xi}}\,\dd\mathbf{x}}\\
         &\leq \int_{\mathbb{R}^n}\abs{f(\mathbf{x})}\abs{\e^{-2\pi\im\mathbf{x}\cdot\boldsymbol{\xi}}}\,\dd\mathbf{x}\\
@@ -85,7 +85,7 @@
     多维情况下很难讲清楚什么是“左右极限平均值”，一种处理方式是通过球平均在半径趋于$0$时的极限来替代$\displaystyle\frac{f(t+)+f(t-)}{2}$，但这样比较复杂，因此我们不妨说$\mathcal{F}f$的傅里叶逆变换几乎处处收敛到$f$，或者要求$f\in C(\mathbb{R}^n)$。
 \end{remark}
 
-为了说明空间角频率形式的傅里叶逆变换的系数$\displaystyle\frac{1}{(2\pi)^n}$的由来，我们可以令$\boldsymbol{\omega}=2\pi\boldsymbol{\xi}$，则$\dd\boldsymbol{\omega}=(2\pi)^n\,\dd\boldsymbol{\xi}$，式\eqref{eq-4-3-7}中两种形式的傅里叶逆变换公式是等价的。
+为了说明空间角频率形式的傅里叶逆变换的系数$\displaystyle\frac{1}{(2\pi)^n}$的由来，我们可以令$\boldsymbol{\omega}=2\pi\boldsymbol{\xi}$，则$\dd\boldsymbol{\omega}=(2\pi)^n\,\dd\boldsymbol{\xi}$，这样便能把频率形式的逆变换换算成角频率形式。
 
 下面给出几个例子来建立多维傅里叶变换的直观。
 \begin{definition}[可分函数]
@@ -198,7 +198,7 @@ $f(\mathbf{x})$的傅里叶变换为（以频率为例）：
     \end{lralign}
 \end{proposition}
 \begin{proof}
-    类似一维的情况（\cref{thm:FT_dual}），代入定义式\eqref{eq-4-3-1}可立即得到：
+    与证明\hyperref[thm:FT_dual]{一维傅里叶变换的对偶性}时一样，代入\hyperref[def:multidimensional_fourier]{多维傅里叶变换的定义}可立即得到：
     \begin{lralign}
         \mathcal{F}f^-=\mathcal{F}[f^-]=\mathcal{F}^{-1}f.
         \switch
@@ -321,7 +321,7 @@ $f(\mathbf{x})$的傅里叶变换为（以频率为例）：
 
 \begin{proposition}[微分性质]
     设$f(\mathbf{x}):\mathbb{R}^n\to\mathbb{C}$一阶连续可导，则有：
-    \begin{lralign}
+    \begin{lralign}[eq:multi_first_partial]
         \mathcal{F}\sbr{\frac{\partial f}{\partial x_j}}(\boldsymbol{\xi})&=2\pi\im\xi_j\mathcal{F}f(\boldsymbol{\xi}).
         \switch
         \mathcal{F}\sbr{\frac{\partial f}{\partial x_j}}(\boldsymbol{\omega})&=\im\omega_j\mathcal{F}f(\boldsymbol{\omega}).
@@ -368,7 +368,7 @@ $f(\mathbf{x})$的傅里叶变换为（以频率为例）：
 \end{definition}
 
 \begin{corollary}[场论中的微分性质]
-    由微分性质，我们依次对比向量值函数的各个分量。对于梯度$\nabla f=\mathrm{grad}f$，有：
+    将一阶偏导数的变换式\eqref{eq:multi_first_partial}用于各个分量，即可得到下列公式。对于梯度$\nabla f=\mathrm{grad}f$，有：
     \begin{lralign}
         \mathcal{F}\sbr{\nabla f}(\boldsymbol{\xi})&=2\pi\im\boldsymbol{\xi}\mathcal{F}f(\boldsymbol{\xi}).
         \switch
@@ -406,15 +406,15 @@ $f(\mathbf{x})$的傅里叶变换为（以频率为例）：
 
 \begin{theorem}[卷积定理]
     设$f(\mathbf{x}),g(\mathbf{x}):\mathbb{R}^n\to\mathbb{C}$，则有：
-    \begin{lralign}
+    \begin{lralign}[eq:multi_spatial_convolution]
         \mathcal{F}[f*g](\boldsymbol{\xi})&=\mathcal{F}f(\boldsymbol{\xi})\cdot\mathcal{F}g(\boldsymbol{\xi}),
         \switch
         \mathcal{F}[f*g](\boldsymbol{\omega})&=\mathcal{F}f(\boldsymbol{\omega})\cdot\mathcal{F}g(\boldsymbol{\omega}),
     \end{lralign}
-    \begin{lralign}
-        \mathcal{F}f(\boldsymbol{\xi})\mathcal{F}g(\boldsymbol{\xi})&=\mathcal{F}[f*g](\boldsymbol{\xi}).
+    \begin{lralign}[eq:multi_frequency_convolution]
+        \mathcal{F}[fg](\boldsymbol{\xi})&=(\mathcal{F}f*\mathcal{F}g)(\boldsymbol{\xi}).
         \switch
-        \mathcal{F}f(\boldsymbol{\omega})\mathcal{F}g(\boldsymbol{\omega})&=\frac{1}{(2\pi)^n}\mathcal{F}[f*g](\boldsymbol{\omega}).
+        \mathcal{F}[fg](\boldsymbol{\omega})&=\frac{1}{(2\pi)^n}(\mathcal{F}f*\mathcal{F}g)(\boldsymbol{\omega}).
     \end{lralign}
 \end{theorem}
 \begin{proof}
@@ -435,7 +435,7 @@ $f(\mathbf{x})$的傅里叶变换为（以频率为例）：
         &=\int_{\mathbb{R}^n}f(\mathbf{y})\e^{-\im\mathbf{y}\cdot\boldsymbol{\omega}}\,\dd\mathbf{y}\int_{\mathbb{R}^n}g(\mathbf{z})\e^{-\im\mathbf{z}\cdot\boldsymbol{\omega}}\,\dd\mathbf{z}\\
         &=\mathcal{F}f(\boldsymbol{\omega})\cdot\mathcal{F}g(\boldsymbol{\omega}),
     \end{lralign}
-    \ding{173} 频域卷积：仿照\cref{thm:conv}的证明。根据时域卷积定理$\mathcal{F}[f*g]=\mathcal{F}f\mathcal{F}g$，令$f=\mathcal{F}\mathfrak{f},\ g=\mathcal{F}\mathfrak{g}$，则
+    \ding{173} 频域卷积：仿照\hyperref[thm:conv]{一维卷积定理}的证明。为推出频域卷积式\eqref{eq:multi_frequency_convolution}，在空间域卷积式\eqref{eq:multi_spatial_convolution}中，令$f=\mathcal{F}\mathfrak{f},\ g=\mathcal{F}\mathfrak{g}$，则
     \begin{lralign}
         \mathcal{F}\mathfrak{f}*\mathcal{F}\mathfrak{g}&=\mathcal{F}^{-1}\sbr{\mathcal{F}\mathcal{F}\mathfrak{f}\cdot\mathcal{F}\mathcal{F}\mathfrak{g}}\\
         &=\mathcal{F}^{-1}\sbr{\mathfrak{f}^-\mathfrak{g}^-}\\
@@ -447,7 +447,7 @@ $f(\mathbf{x})$的傅里叶变换为（以频率为例）：
     \end{lralign}
 \end{proof}
 
-与一维的情况下的\cref{thm:plancherel}类似，我们给出更一般的Plancherel定理，它实际上指出空间域与变换域上的内积的数量关系。
+与\hyperref[thm:plancherel]{一维Plancherel定理}类似，我们给出更一般的Plancherel定理，它实际上指出空间域与变换域上的内积的数量关系。
 
 \begin{theorem}[Plancherel定理]
     设$f(\mathbf{x})\in L^1(\mathbb{R}^n)\cap L^2(\mathbb{R}^n)$，则有：
@@ -503,7 +503,7 @@ $\mathcal{S}(\mathbb{R}^n)$是线性空间，因此可以定义其对偶空间�
     将缓增分布组成的线性空间记作$\mathcal{T}(\mathbb{R}^n)$。
 \end{definition}
 
-容易验证$\mathcal{S}(\mathbb{R}^n)$上的卷积总是有定义的；用类似于\cref{thm:schwartz_close}的证明方法，可以证明$\mathcal{S}(\mathbb{R}^n)$在傅里叶变换下是封闭的，我们仍然定义$\braket{\mathcal{F}T,\varphi}=\braket{T,\mathcal{F}\varphi}$，从而$\mathcal{T}(\mathbb{R}^n)$在傅里叶变换下也是封闭的。典型的Schwartz函数例如高斯函数$f(\mathbf{x})=\e^{-\pi\abs{\mathbf{x}}^2}$。
+容易验证$\mathcal{S}(\mathbb{R}^n)$上的卷积总是有定义的；沿用一维Schwartz函数类在傅里叶变换下封闭的证明（\cref{thm:schwartz_close}），可以证明$\mathcal{S}(\mathbb{R}^n)$在傅里叶变换下是封闭的，我们仍然定义$\braket{\mathcal{F}T,\varphi}=\braket{T,\mathcal{F}\varphi}$，从而$\mathcal{T}(\mathbb{R}^n)$在傅里叶变换下也是封闭的。典型的Schwartz函数例如高斯函数$f(\mathbf{x})=\e^{-\pi\abs{\mathbf{x}}^2}$。
 
 我们不再一一讨论作用于分布的各算子，因为它们与一维的情况没有多少差异。对于分布而言，平移与伸缩需要用算子来表示，只是这时平移算子$\tau_{\mathbf{b}}$（其中$\mathbf{b}$为向量）定义为：
 \begin{equation}
@@ -741,7 +741,7 @@ $\mathcal{S}(\mathbb{R}^n)$是线性空间，因此可以定义其对偶空间�
     \end{equation}
 \end{theorem}
 \begin{proof}
-    仿照一维情况下的证明（见\refsub{poisson_summation}），令$\Phi(\mathbf{x})=(\shah*\varphi)(\mathbf{x})=\sum_{\mathbf{k}\in\mathbb{Z}^2}\varphi(\mathbf{x}-\mathbf{k})$，则$\Phi$为周期为$1$的二维函数，可以展开为傅里叶级数：
+    仿照\hyperref[thm:poisson_summation]{一维Poisson求和公式}的证明（见\refsub{poisson_summation}），令$\Phi(\mathbf{x})=(\shah*\varphi)(\mathbf{x})=\sum_{\mathbf{k}\in\mathbb{Z}^2}\varphi(\mathbf{x}-\mathbf{k})$，则$\Phi$为周期为$1$的二维函数，可以展开为傅里叶级数：
     \begin{equation}
         \Phi(\mathbf{x})=\sum_{\mathbf{k}\in\mathbb{Z}^2}\hat{\Phi}(\mathbf{k})\e^{2\pi\im\mathbf{k}\cdot\mathbf{x}},
     \end{equation}
@@ -759,7 +759,7 @@ $\mathcal{S}(\mathbb{R}^n)$是线性空间，因此可以定义其对偶空间�
     在上式中令$\mathbf{x}=\mathbf{0}$，即得所需结论。
 \end{proof}
 
-通过二维Poisson求和公式\eqref{eq-4-3-85}，可以得到Dirac梳状分布的傅里叶变换：
+通过刚证明的二维Poisson求和公式，可以得到Dirac梳状分布的傅里叶变换：
 \begin{proposition}[二维Dirac梳状分布的傅里叶变换]
     \begin{equation}
         \mathcal{F}\shah=\shah.
@@ -838,14 +838,14 @@ $\shah_{\mathcal{L}}$的$\delta$分布位于格$\mathcal{L}$的格点上，而�
 \begin{equation}
     \mathcal{F}f(\boldsymbol{\xi})=\chi_{[-1/2,1/2]^2}(\boldsymbol{\xi})\paren{\mathcal{F}f(\boldsymbol{\xi})*\shah}
 \end{equation}
-对上式取傅里叶逆变换，由\refsub{multi_fourier}中的式\eqref{eq-4-3-15}可知$\mathcal{F}^{-1}\chi_{[-1/2,1/2]^2}(\mathbf{x})=\sinc(\mathbf{x})$，我们得到：
+对上式取傅里叶逆变换，用频域卷积定理\eqref{eq:multi_frequency_convolution}，并由\refsub{multi_fourier}中的式\eqref{eq-4-3-15}可知$\mathcal{F}^{-1}\chi_{[-1/2,1/2]^2}(\mathbf{x})=\sinc(\mathbf{x})$，我们得到：
 \begin{align}
     f(\mathbf{x})&=\mathcal{F}^{-1}\braces{\chi_{[-1/2,1/2]^2}(\boldsymbol{\xi})(\mathcal{F}f(\boldsymbol{\xi})*\shah)}(\mathbf{x})\nonumber\\
-    &=\mathcal{F}^{-1}\chi_{[-1/2,1/2]^2}(\mathbf{x})*\paren{f(\mathbf{x})*\shah(\mathbf{x})}\nonumber\\
-    &=\sinc(\mathbf{x})*\paren{f(\mathbf{x})*\shah(\mathbf{x})}\nonumber\\
+    &=\mathcal{F}^{-1}\chi_{[-1/2,1/2]^2}(\mathbf{x})*\paren{f(\mathbf{x})\shah(\mathbf{x})}\nonumber\\
+    &=\sinc(\mathbf{x})*\paren{f(\mathbf{x})\shah(\mathbf{x})}\nonumber\\
     &=\sum_{\mathbf{k}\in\mathbb{Z}^2}f(\mathbf{k})\sinc(x_1-k_1)\sinc(x_2-k_2).
 \end{align}
-最后一行用到了卷积的结合律，见\refsub{properties_of_convolution}。综上得到以下引理：
+最后一行先对各格点应用冲激的采样性质\eqref{eq:dirac_sampling}，再将$\sinc$与各格点处的冲激卷积。综上得到以下引理：
 \begin{lemma}[方形采样公式]
     设
     \begin{equation}

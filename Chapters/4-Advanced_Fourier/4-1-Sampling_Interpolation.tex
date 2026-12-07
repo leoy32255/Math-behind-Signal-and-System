@@ -29,7 +29,7 @@
 
 另外，还有一种插值的思路将采样时产生的误差也考虑了进来，以这种视角进行最优线性拟合，就是\textbf{最小二乘法}，在测量误差可能比较大时，这一类拟合方法的表现会更好。
 
-以上插值方式对原信号的逼近效果比较有限，一些数学家们开始转向研究如何重建整个信号。1948年，克劳德·香农（Claude Shannon）发表了他的巨著《通信的数学原理》，明确提出了\textbf{Shannon采样定理}，并给出下一节中将介绍的还原带限函数的公式\eqref{eq-4-2-7}。要还原大带宽信号需要很高的采样频率，会对硬件设备提出很高的要求。我们可以通过另外的插值流程还原信号，例如对于一些信号可以利用其稀疏性和相关性，用远低于$f_N$的采样频率还原信号。
+以上插值方式对原信号的逼近效果比较有限，一些数学家们开始转向研究如何重建整个信号。1948年，克劳德·香农（Claude Shannon）发表了他的巨著《通信的数学原理》，明确提出了\textbf{\hyperref[thm:shannon_reconstruction]{Shannon采样定理}}，并给出了下一节将介绍的带限函数重建公式。要还原大带宽信号需要很高的采样频率，会对硬件设备提出很高的要求。我们可以通过另外的插值流程还原信号，例如对于一些信号可以利用其稀疏性和相关性，用远低于$f_N$的采样频率还原信号。
 
 就信息通信而言，我们最关注的是如何\textbf{用更低的成本传递更多的信息}。可以想象，传递序列要比传递连续信号更为高效，而序列是我们用来近似描述连续信号的，其本质就是对连续信号的采样。因此，本书所要研究的内容集中在以下两个方面：
 \begin{itemize}
@@ -55,7 +55,7 @@
     符号“$\shah$”读作“shah”，在$T=1$时可以将角标略去，直接写作$\shah$\cite{brad_osgood_ee261}。由于其图像是等间距排列的一个个$\delta$，又称之为\textbf{Dirac梳状分布}。
 \end{definition}
 
-容易看出，这个分布具有三条基本性质。其一是采样性质，它直接得自$\delta_a$的采样性质：
+容易看出，这个分布具有三条基本性质。其一是采样性质，它直接得自冲激采样公式\eqref{eq:dirac_sampling}的平移形式：
 \begin{equation}
     \shah_T f(t)=\sum_{k=-\infty}^{\infty}f(kT)\delta_{kT}.
 \end{equation}
@@ -65,15 +65,15 @@
     \includegraphics[width=0.4\textwidth]{shah.jpeg}
     \caption{Dirac梳状分布示意图}
 \end{figure}
-其二是$\shah$在伸缩变换下的性质：
+其二是$\shah$在伸缩变换下的性质，其中$T>0$：
 \begin{proposition}[$\shah$的伸缩]
     \begin{equation}
-        \sigma_a\shah=\frac{1}{a}\shah_{1/a},\quad \shah_T=\frac{1}{T}\sigma_{1/T}\shah\quad \paren{a\to\frac{1}{T}}.
+        \sigma_a\shah=\frac{1}{|a|}\shah_{1/|a|}\quad(a\ne0),\qquad \shah_T=\frac{1}{T}\sigma_{1/T}\shah\quad \paren{a\to\frac{1}{T}}.
     \end{equation}
 \end{proposition}
 \begin{proof}
     \begin{equation}
-        \braket{\sigma_a\shah,\varphi}=\braket{\shah,\frac{1}{a}\sigma_{1/a}\varphi}=\frac{1}{a}\sum_{k=-\infty}^{\infty}\varphi\paren{x-\frac{k}{a}}=\frac{1}{a}\braket{\shah_{1/a},\varphi}.
+        \braket{\sigma_a\shah,\varphi}=\frac{1}{|a|}\sum_{k\in\mathbb{Z}}\varphi\paren{\frac{k}{a}}=\frac{1}{|a|}\sum_{k\in\mathbb{Z}}\varphi\paren{\frac{k}{|a|}}=\frac{1}{|a|}\braket{\shah_{1/|a|},\varphi}.
     \end{equation}
 \end{proof}
 
@@ -87,11 +87,11 @@
 \begin{equation}
     \mathcal{S}(\mathbb{R}) =\left\{\varphi\in C^{\infty}(\mathbb{R})\;\middle|\;\lim_{|x|\to\infty}|x|^m\varphi^{(n)}(x)=0,\ \forall m,n\in\mathbb{N}\right\}.
 \end{equation}
-对任意的$t$，考察级数$\sum_{k=-\infty}^{\infty}f(t-kT)$的收敛性时，只需要将$n$取为$0$，$m$取为不小于$2$的整数，则在$|k|$充分大时，级数比$C/k^2$更小，从而绝对收敛。注意这种估计方式并不依赖于自变量$t$的选取，因此这个函数项级数一致收敛，其和函数会保留$f(t)$的许多分析性质，例如我们可以逐项求导（从而和函数也无限阶可导）、逐项积分，还可以交换求和符号与其他极限过程的顺序（见数学分析教材，如\cite{zorich}\cite{xinjiang}）。
+对任意的$t$，考察级数$\sum_{k=-\infty}^{\infty}f(t-kT)$的收敛性时，只需要将$n$取为$0$，$m$取为不小于$2$的整数，则在$|k|$充分大时，级数通项比$C/k^2$更小，从而绝对收敛。注意这种估计方式并不依赖于自变量$t$的选取，因此这个函数项级数一致收敛，其和函数会保留$f(t)$的许多分析性质，例如我们可以逐项求导（从而和函数也无限阶可导）、逐项积分，还可以交换求和符号与其他极限过程的顺序。
 
 \subsection{Poisson求和公式}\label{sub:poisson_summation}
 本小节旨在说明\textbf{Poisson求和公式}，它揭示了傅里叶级数与傅里叶变换的深刻关系。
-\begin{theorem}[Poisson求和公式]
+\begin{theorem}[Poisson求和公式]\label{thm:poisson_summation}
     \begin{lralign}[eq-4-1-11]
         \sum_{k=-\infty}^{\infty}\varphi(k)=\sum_{k=-\infty}^{\infty}\mathcal{F}\varphi(k).
         \switch
@@ -140,7 +140,7 @@
 %我们当然也可以对$\shah_T*\varphi$做类似的推导，但其结论远不如以上两式简洁，这实际上是整数集$\mathbb{Z}$的自对偶性的体现。
 
 \subsection{Dirac梳状分布的傅里叶变换}\label{sub:fourier_of_dirac_comb}
-借助Poisson求和公式\eqref{eq-4-1-11}，可以得到$\shah$分布的傅里叶变换：
+借助\hyperref[thm:poisson_summation]{Poisson求和公式}，可以得到$\shah$分布的傅里叶变换：
 \begin{lralign}
     \braket{\mathcal{F}\shah,\varphi}=\braket{\shah,\mathcal{F}\varphi}=\sum_{k=-\infty}^{\infty}\mathcal{F}\varphi(k)=\sum_{k=-\infty}^{\infty}\varphi(k)=\braket{\shah,\varphi}.
     \switch
@@ -156,7 +156,7 @@
 \end{proposition}
 $\shah$分布的傅里叶变换具有自对偶性，即{\color{freqcolor}$\shah\overset{\mathcal{F}}{\longleftrightarrow}\shah$}。有关于采样的问题，使用频率形式的傅里叶变换要简洁得多，但我们还是同时给出角频率形式的推导以便第六章使用。
 
-利用式\eqref{eq-4-1-19}，我们来讨论周期化在频域上的行为。对$f*\shah_T$做频率形式的傅里叶变换，有
+利用刚得到的梳状分布变换对，我们来讨论周期化在频域上的行为。对$f*\shah_T$做频率形式的傅里叶变换，有
 \begin{equation}
     {\color{freqcolor}\mathcal{F}\sbr{f*\shah_T}(\xi)=\mathcal{F}f(\xi)\cdot\mathcal{F}\shah_T(\xi)=\mathcal{F}f(\xi)\cdot\frac{1}{T}\shah_{1/T}(\xi)=\frac{1}{T}\sum_{k=-\infty}^{\infty}\mathcal{F}f(k/T)\delta_{k/T}(\xi).}
 \end{equation}
@@ -176,14 +176,14 @@ $\shah$分布的傅里叶变换具有自对偶性，即{\color{freqcolor}$\shah\
     &=\sum_{k=-\infty}^{\infty}\e^{-2\pi\im k\omega},
 \end{lralign}
 
-结合$\shah$的频率形式傅里叶变换公式\eqref{eq-4-1-19}可以得到$\shah$分布作为形式上的函数的另一种定义。实际上，这就是$\shah$作为一个周期分布的傅里叶级数展开（分布的周期性是通过$\tau_1\shah=\shah$体现的）：
+利用式\eqref{eq-4-1-19}中$\shah$的频率形式变换对，可以得到$\shah$分布作为形式上的函数的另一种定义。实际上，这就是$\shah$作为一个周期分布的傅里叶级数展开（分布的周期性是通过$\tau_1\shah=\shah$体现的）：
 \begin{definition}[$\shah$的傅里叶级数形式]
     \label{def:shah_fourier_series}
     \begin{equation}\label{eq-4-1-22}
         \shah(x)=\sum_{k=-\infty}^{\infty}\e^{-2\pi\im kx}.
     \end{equation}
 \end{definition}
-上式的右边正是\refsub{dirichlet_kernel}中Dirichlet核的表达式\eqref{eq-A-1-1}在$N\to\infty$时的极限。需要注意，这个等式仅在分布的意义下成立：任取检验函数$\varphi\in\mathcal{S}(\mathbb{R})$，有
+将上式右端的求和截断到$-N\le k\le N$，就得到周期为$1$的Dirichlet核，其定义见附录的\refsub{dirichlet_kernel}。当$N\to\infty$时，这些部分和在分布意义下收敛到$\shah$：任取检验函数$\varphi\in\mathcal{S}(\mathbb{R})$，有
 \begin{equation}
     \lim_{N\to\infty}\int_{-\infty}^{\infty}\paren{\sum_{k=-N}^{N}\e^{-2\pi\im kx}}\varphi(x)\,\dd x=\langle\shah,\varphi\rangle=\sum_{n=-\infty}^{\infty}\varphi(n).
 \end{equation}
@@ -193,8 +193,8 @@ $\shah$分布的傅里叶变换具有自对偶性，即{\color{freqcolor}$\shah\
 \end{equation}
 几乎处处不收敛（例如在$x=1/2$处，通项为$(-1)^k$），因此不能作为常规函数理解，只能在奇异分布的意义下定义。
 
-根据角频率形式下的$\shah$分布的傅里叶变换公式\eqref{eq-4-1-19}，可以想到$\shah$的伸缩的傅里叶变换仍具有$\shah$的形式，下面就来找出具体的公式：
-\begin{proposition}[$\shah_T$的傅里叶变换]
+由式\eqref{eq-4-1-19}中的角频率变换对，可以想到$\shah$的伸缩的傅里叶变换仍具有$\shah$的形式，下面就来找出具体的公式：
+\begin{proposition}[$\shah_T$的傅里叶变换]\label{prop:scaled_comb_transform}
     \begin{lralign}[eq-4-1-25]
         \mathcal{F}\shah_T=\frac{1}{T}\shah_{1/T}.
         \switch
@@ -209,7 +209,7 @@ $\shah$分布的傅里叶变换具有自对偶性，即{\color{freqcolor}$\shah\
     \end{lralign}
 \end{proof}
 
-由式\eqref{eq-4-1-25}可见，傅里叶变换前后$\delta$的位置具有倒数关系。事实上，在多维傅里叶变换的理论中，我们还将看到更为深刻的关系。直观上，我们曾提出对函数和分布的一维傅里叶变换的伸缩公式，分别见式\eqref{eq-2-2-24}与\eqref{eq-2-4-76}：
+由刚才的变换对可见，傅里叶变换前后$\delta$的位置具有倒数关系。事实上，在多维傅里叶变换的理论中，我们还将看到更为深刻的关系。直观上，我们曾提出\hyperref[thm:FT_stretch]{函数的伸缩定理}以及相应的分布伸缩定理（\cref{thm:distribution_scaling}）：
 \begin{equation}
     f(at)\overset{\mathcal{F}}{\longleftrightarrow}\frac{1}{|a|}F\paren{\frac{\xi}{a}},\quad \sigma_a T\overset{\mathcal{F}}{\longleftrightarrow}\frac{1}{|a|}\sigma_{1/a}\mathcal{F}T,
 \end{equation}

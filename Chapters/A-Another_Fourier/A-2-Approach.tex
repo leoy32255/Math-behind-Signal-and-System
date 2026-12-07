@@ -2,7 +2,7 @@
 \section{傅里叶反演公式}\label{sec:Approach}
 
 \subsection{\texorpdfstring{$\delta$分布的逼近}{delta分布的逼近}}\label{sub:approach}
-在\refsub{shannon}中，我们提出了带限函数的卷积公式\eqref{eq-4-2-3}：如果$\supp(\mathcal{F} f)\subset\sbr{-\frac{T}{2},\frac{T}{2}}$，则有
+在\refsub{band_limit}中，我们提出了带限函数的卷积公式\eqref{eq-4-2-3}：如果$\supp(\mathcal{F} f)\subset\sbr{-\frac{T}{2},\frac{T}{2}}$，则有
 \begin{equation}
     f(t)=T\sinc(Tt)*f(t).
 \end{equation}
@@ -36,7 +36,7 @@
     \end{equation}
 \end{lemma}
 
-\begin{theorem}
+\begin{theorem}\label{thm:approximate_identity_limit}
     设$g\in L^1(\mathbb{R}),\ \int_{-\infty}^{\infty}g(x)\,\dd x=1$，并记$\alpha=\int_{-\infty}^{0}g(x)\,\dd x,\ \beta=\int_{0}^{\infty}g(x)\,\dd x$。假设$f\in PC(\mathbb{R})$，则当$g(x)$时限或$f(x)$有界时，$f*g(x)$良定义，并且
     \begin{equation}\label{eq-A-2-8}
         \lim_{\lambda\to 0}f*g_\lambda(x)=\alpha f(x+)+\beta f(x-).
@@ -94,7 +94,7 @@
     \begin{equation}
         f\in C(\mathbb{R}),\quad f(x)=0,\quad\forall x\in (-\infty,a-1]\cup[b+1,\infty),
     \end{equation}
-    则由式\eqref{eq-A-2-8}可知$\lim_{\lambda\to 0}f*G_\lambda \rightrightarrows f,\ \forall x\in[a,b]$，即$f*G_\lambda$在区间$[a,b]$上一致收敛到$f$。具体来说，
+    由前面关于近似恒等核的一致收敛结论，$f*G_\lambda$在$[a,b]$上一致收敛到$f$。具体来说，
     \begin{equation}
         \forall \epsilon>0,\ \exists \lambda>0,\quad \sup_{a\leq x\leq b}\abs{f(x)-\frac{1}{\lambda\sqrt{\pi}}\int_{a-1}^{b+1}\e^{-(x-y)^2/\lambda^2}f(y)\,\dd y}<\frac{\epsilon}{2}.
     \end{equation}
@@ -117,7 +117,7 @@
     使用其他光滑函数列逼近$\delta$分布也可以得到不同的多项式逼近，不过，绝大多数情况下我们并不需要计算出这个表达式，而是直接用多项式的一致逼近来获取函数的性质。
 \end{proof}
 
-进一步，可以得到三角多项式（\cref{def:trinomial}）空间在连续的周期函数空间中的稠密性：
+进一步，可以得到\hyperref[def:trinomial]{三角多项式}空间在连续的周期函数空间中的稠密性：
 \begin{corollary}[Weierstrass第二逼近定理]\label{cor:weierstrass_2}
     设$f\in C(\mathbb{R})$以$T$为周期，则$f$是某个同周期的三角多项式序列的一致极限，即：
     \begin{equation}
@@ -145,7 +145,7 @@
     \begin{equation}
         g(t)=f(t)+f(-t),\quad h(t)=\sin(t)(f(t)-f(-t)).
     \end{equation}
-    做变量代换$x=\cos t$，利用\cref{thm:weierstrass_1}，有：
+    做变量代换$x=\cos t$，利用\hyperref[thm:weierstrass_1]{Weierstrass第一逼近定理}，有：
     \begin{equation}
         \forall \epsilon>0,\ \exists \text{多项式 } P,Q,\quad \sup_{-1\leq x\leq 1}|g(\arccos x)-P(x)|<\epsilon,\quad \sup_{-1\leq x\leq 1}|h(\arccos x)-Q(x)|<\epsilon.
     \end{equation}
@@ -299,7 +299,7 @@
         &=\int_{-\infty}^{\infty}f(y)G_{\lambda}(x-y)\,\dd y\\
         &=f*G_{\lambda}(x).
     \end{lralign}
-    由式\eqref{eq-A-2-8}可知$\lim_{\lambda\to 0}f*G_{\lambda}(x)=\displaystyle\frac{f(x+)+f(x-)}{2}$，因此
+    由近似恒等核的收敛定理（\cref{thm:approximate_identity_limit}）可知$\lim_{\lambda\to 0}f*G_{\lambda}(x)=\displaystyle\frac{f(x+)+f(x-)}{2}$，因此
     \begin{lralign}
         \lim_{\lambda\to 0}\int_{-\infty}^{\infty}\e^{2\pi\im\xi x}\mathcal{F} f(\xi)\e^{-\pi^2\lambda^2\xi^2}\,\dd\xi&=\frac{f(x+)+f(x-)}{2}
     \switch
@@ -346,7 +346,7 @@
         \frac{1}{2\pi}\int_{-R}^{R}\e^{\im\omega x}\,\dd\omega&=\frac{\e^{\im R x}-\e^{-\im R x}}{2\im x}\\
         &=\frac{\sin(R x)}{\pi x},
     \end{lralign}
-    以及由\cref{thm:dirichlet_int}的公式\eqref{eq-1-3-24}得到的等式：
+    以及由\hyperref[thm:dirichlet_int]{Dirichlet积分公式}得到的等式：
     \begin{equation}
         \int_{-\infty}^{0}\frac{\sin(ax)}{\pi x}\,\dd x=\int_{0}^{\infty}\frac{\sin(ax)}{\pi x}\,\dd x=\frac{1}{2}.
     \end{equation}
@@ -407,7 +407,7 @@
         &=\int_{0}^{K}g(y)\frac{\e^{\im R y}-\e^{-\im R y}}{2\im}\,\dd y\\
         &=\frac{1}{2\im}\sbr{\mathcal{F} g(-R)-\mathcal{F} g(R)}.
     \end{lralign}
-    由于$f\in PS(\mathbb{R}),\ g\in PC(\mathbb{R}^*),\ g(0+)=f'(x-)$，有$g\in L^1(\mathbb{R})$，根据Riemann-Lebesgue引理（\cref{thm:riemann_lebesgue}），$\mathcal{F} g(\pm R)\to 0,\ R\to\infty$，故
+    由于$f\in PS(\mathbb{R}),\ g\in PC(\mathbb{R}^*),\ g(0+)=f'(x-)$，有$g\in L^1(\mathbb{R})$，根据\hyperref[thm:riemann_lebesgue]{Riemann-Lebesgue引理}，$\mathcal{F} g(\pm R)\to 0,\ R\to\infty$，故
     \begin{equation}
         \int_{0}^{K}[f(x-y)-f(x-)]\frac{\sin(R y)}{\pi y}\,\dd y\to 0,\quad R\to\infty,
     \end{equation}

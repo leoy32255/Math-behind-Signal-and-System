@@ -2,7 +2,7 @@
 \section{拉普拉斯变换的收敛域}\label{Convergence}
 
 \subsection{收敛横坐标和收敛域}\label{sub:converge_abscissa}
-我们在定义单边拉普拉斯变换时，曾要求$\abs{f(t)}\leq C\e^{at}$，这样拉普拉斯积分$\mathcal{L}f(s)=\int_{0}^{\infty}f(t)\e^{-st}\,\dd t$在$\Re(s)>a$上收敛，但是我们不知道这一要求是否是最精确的。本节就来讨论拉普拉斯变换的收敛横坐标和收敛域的问题，并由此给出一些由拉普拉斯变换分析时域性质的方法。
+在定义单边拉普拉斯变换时，式\eqref{eq:laplace_exponential_class}要求$\abs{f(t)}\leq C\e^{at}$，这样拉普拉斯积分$\mathcal{L}f(s)=\int_{0}^{\infty}f(t)\e^{-st}\,\dd t$在$\Re(s)>a$上收敛，但是我们不知道这一要求是否是最精确的。本节就来讨论拉普拉斯变换的收敛横坐标和收敛域的问题，并由此给出一些由拉普拉斯变换分析时域性质的方法。
 
 为了寻找收敛横坐标，我们有两种思路：
 
@@ -13,7 +13,7 @@
 \end{equation}
 则
 \begin{equation}
-    \abs{f(t)}\sim C\e^{at}\iff\ln\abs{f(t)}\sim\ln C+at\iff\frac{\ln\abs{f(t)}}{t}\sim a+\frac{\ln C}{t}=a.
+    \abs{f(t)}\sim C\e^{at}\implies \ln\abs{f(t)}=at+\ln C+o(1)\implies\lim_{t\to\infty}\frac{\ln\abs{f(t)}}{t}=a.
 \end{equation}
 
 但是，我们很容易构造这样一个反例来说明这个方法并不总是有效。考虑$f(t)=\e^{t\sin t}$，则极限
@@ -47,7 +47,7 @@
 
 \subsubsection{思路二：从复频域出发，已知$F(s)$在$\Re(s)>a$上是$f$的拉普拉斯变换，讨论它在更大的区域上是否也是$f$的拉普拉斯变换}
 
-设$\mathcal{L}f(s)$在$\Re(s)>a$上良定义且等于$F(s)$，我们讨论$F(s)$在更大的区域，即$\Re(s)>a'\ (a'<a)$上是否也是$f$的拉普拉斯变换。我们在\cref{thm:laplace_inversion_1}中处理过类似的情况，因此我们先来看$F(s)$满足这一定理的条件时的情形。
+设$\mathcal{L}f(s)$在$\Re(s)>a$上良定义且等于$F(s)$，我们讨论$F(s)$在更大的区域，即$\Re(s)>a'\ (a'<a)$上是否也是$f$的拉普拉斯变换。我们在推导\hyperref[thm:laplace_inversion_1]{单边拉普拉斯反演公式}时处理过类似的情况，因此我们先来看$F(s)$满足这一定理的条件时的情形。
 
 \begin{theorem}
     设$F(s)$是某个函数$f\in\mathcal{E}$的拉普拉斯变换，且对于$\alpha>1$，有：
@@ -63,7 +63,7 @@
 \begin{proof}
     一方面，$\sigma_c\geq\sigma_s$。$\mathcal{L}f(s)$在$\Re(s)<\sigma_s$上当然是发散的，因为$F(s)$在$\Re(s)=\sigma_s$上有奇点。
 
-    另一方面，$\sigma_c\leq\sigma_s$。用反证法。假设$\sigma_c>\sigma_s$，则在带状区域$\sigma_s<\Re(s)\leq\sigma_c$上，$F(s)$满足\cref{thm:laplace_inversion_1}的条件，可以做拉普拉斯逆变换，得到唯一的时域函数，由于拉普拉斯逆变换
+    另一方面，$\sigma_c\leq\sigma_s$。用反证法。假设$\sigma_c>\sigma_s$，则在带状区域$\sigma_s<\Re(s)\leq\sigma_c$上，$F(s)$满足\hyperref[thm:laplace_inversion_1]{单边拉普拉斯反演公式}的条件，可以做拉普拉斯逆变换，得到唯一的时域函数，由于拉普拉斯逆变换
     \begin{equation}
         \frac{1}{2\pi\im}\lim_{r\to\infty}\int_{b-\im r}^{b+\im r}F(s)\e^{st}\,\dd s
     \end{equation}
@@ -114,7 +114,7 @@
         \int_{0}^{R}f(t)\e^{-at}\,\dd t=\sum_{n=0}^{\infty}\frac{(b-a)^n}{n!}\int_{0}^{R}f(t)t^n\e^{-bt}\,\dd t.
     \end{equation}
 
-    由于$f(t)\geq 0$，级数的每一项均非负且随$R$单调递增。对任意递增趋于无穷的序列$R_k\uparrow\infty$应用离散单调收敛定理（\cref{cor:discrete_MCT}），有
+    由于$f(t)\geq 0$，级数的每一项均非负且随$R$单调递增。对任意递增趋于无穷的序列$R_k\uparrow\infty$应用\hyperref[cor:discrete_MCT]{离散单调收敛定理}，有
     \begin{align}
         \lim_{R\to\infty}\int_{0}^{R}f(t)\e^{-at}\,\dd t&=\lim_{R\to\infty}\sum_{n=0}^{\infty}\frac{(b-a)^n}{n!}\int_{0}^{R}f(t)t^n\e^{-bt}\,\dd t\nonumber\\
         &=\sum_{n=0}^{\infty}\frac{(b-a)^n}{n!}\int_{0}^{\infty}f(t)t^n\e^{-bt}\,\dd t\nonumber\\
@@ -128,7 +128,7 @@
         &=\int_{0}^{\infty}f(t)\e^{-at}\,\dd t&(f(t)\geq 0)\nonumber\\
         &=\mathcal{L}f(a)<\infty.
     \end{align}
-    由唯一延拓定理，$\mathcal{L}f(s)=F(s)$在$\Re(s)>a$上成立。
+    由\hyperref[cor:unique_continuation]{唯一延拓定理}，$\mathcal{L}f(s)=F(s)$在$\Re(s)>a$上成立。
 
     由$a$的任意性，我们证明了$\mathcal{L}f(s)=F(s)$在$\Re(s)>\sigma_s$上成立，矛盾。
 \end{proof}
@@ -139,14 +139,14 @@
     \begin{equation}
         f(t)=\frac{\sin(\e^t)}{\e^t}u(t),
     \end{equation}
-    带入公式\eqref{eq-5-4-4}可得$\sigma_c=-1$。但是它的拉普拉斯变换为
+    由于$|f(t)|\leq\e^{-t}$，拉普拉斯积分在$\Re(s)>-1$时绝对收敛。为考察其余区域，令$u=\e^t$并分部积分：
     \begin{align}
         F(s)&=\int_{0}^{\infty}\frac{\sin(\e^t)}{\e^t}\e^{-st}\,\dd t\nonumber\\
-        &=\int_{1}^{\infty}\frac{\sin u}{u^{s+1}}\,\dd u&(u=\e^t)\nonumber\\
-        &=-\evalat{\frac{\cos(u)}{u^{s+1}}}{1}{\infty}+\int_{1}^{\infty}\cos(u)\,\dd\frac{1}{u^{s+1}}\nonumber\\
-        &=\cos(1)-(s+1)\int_{1}^{\infty}\frac{\cos(u)}{u^{s+2}}\,\dd u.
+        &=\int_{1}^{\infty}\frac{\sin u}{u^{s+2}}\,\dd u&(u=\e^t)\nonumber\\
+        &=-\evalat{\frac{\cos u}{u^{s+2}}}{1}{\infty}+\int_{1}^{\infty}\cos u\,\dd\frac{1}{u^{s+2}}\nonumber\\
+        &=\cos(1)-(s+2)\int_{1}^{\infty}\frac{\cos u}{u^{s+3}}\,\dd u.
     \end{align}
-    由A-D判别法可知，最后一行的积分在$\Re(s)>-2$上收敛，因此$F(s)$可全纯延拓至$\Re(s)>-2$，进一步，多次分部积分后，可以发现$F(s)$能够延拓为整函数。
+    换元后的正弦积分在$\Re(s)>-2$时收敛，将正弦换成绝对值则要求$\Re(s)>-1$。再对最后一行反复分部积分，每次都可将全纯延拓的半平面向左扩大一个单位，因而$F$可延拓为整函数。
 \end{example}
 
 总之，对于相当大范围的函数，我们可以\textbf{通过分析其拉普拉斯变换的奇点来确定收敛横坐标}$\sigma_c$，从而确定拉普拉斯变换的最大收敛域。在前面我们已经证明：
@@ -169,7 +169,7 @@
     \begin{equation}
         f(0)=\lim_{s\to\infty}sF(s).
     \end{equation}
-    对于$F(s)$是真分式函数的情况，两者是等价的，因为$sF(s)$在$\infty$处有可去奇点（无穷远点的奇点类型见\cref{def:singular_point_infty}），沿各个方向趋于无穷所得的极限是相同的，但在其他情况下，$\lim_{s\to\infty}sF(s)$可能不存在，同时$\lim_{\Re(s)\to\infty}sF(s)$仍然存在。
+    对于$F(s)$是真分式函数的情况，两者是等价的，因为$sF(s)$的分子次数不高于分母次数，令分子分母同时除以分母的最高次幂，沿各个方向趋于无穷都得到同一极限，但在其他情况下，$\lim_{s\to\infty}sF(s)$可能不存在，同时$\lim_{\Re(s)\to\infty}sF(s)$仍然存在。
 \end{remark}
 \begin{proof}
     由拉普拉斯变换的时域微分性质\eqref{eq-5-2-15}，有
@@ -219,7 +219,7 @@
 
 \subsection{在双边拉普拉斯变换中的应用}\label{sub:bilateral_laplace}
 
-在\cref{def:bi_laplace}中，为了确定$a,b$的取值范围，我们可以拆分双边拉普拉斯积分\eqref{eq-5-2-2}，并仿照单边拉普拉斯变换的收敛域分析方法，分别讨论$t\to\infty$和$t\to-\infty$时$f(t)$的增长速率：
+为了确定$a,b$的取值范围，可以将\hyperref[def:bi_laplace]{双边拉普拉斯变换定义}中的积分拆成两部分，并仿照单边拉普拉斯变换的收敛域分析方法，分别讨论$t\to\infty$和$t\to-\infty$时$f(t)$的增长速率：
 \begin{equation}
     \mathcal{L}f(s)=\int_{-\infty}^{0}f(t)\e^{-st}\,\dd t+\int_{0}^{\infty}f(t)\e^{-st}\,\dd t.
 \end{equation}
@@ -228,10 +228,10 @@
     \begin{equation}
         \mathcal{L}f(s)=\int_{-\infty}^{\infty}f(t)\e^{-st}\,\dd t
     \end{equation}
-    恰好在$\Re(s)\in(\sigma_{c}^-,\sigma_{c}^+)$上收敛，而在$\Re(s)<\sigma_{c}^-$和$\Re(s)>\sigma_{c}^+$上发散，即
+    在$\sigma_{c}^-<\Re(s)<\sigma_{c}^+$上收敛。两个边界分别由正、负半轴上的积分确定：
     \begin{align}
-        \sigma_{c}^-&=\sup\braces{a\in\mathbb{R}\;\middle|\;\exists\epsilon>0,\ \mathcal{L}_b f(s)\text{在}\Re(s)\in(a,a+\epsilon)\text{上收敛}},\\
-        \sigma_{c}^+&=\inf\braces{b\in\mathbb{R}\;\middle|\;\exists\epsilon>0,\ \mathcal{L}_b f(s)\text{在}\Re(s)\in(b-\epsilon,b)\text{上收敛}}.
+        \sigma_{c}^-&=\inf\braces{a\in\mathbb{R}\;\middle|\;\int_0^\infty f(t)\e^{-st}\,\dd t\text{ 对所有 }\Re(s)>a\text{ 收敛}},\\
+        \sigma_{c}^+&=\sup\braces{b\in\mathbb{R}\;\middle|\;\int_{-\infty}^0 f(t)\e^{-st}\,\dd t\text{ 对所有 }\Re(s)<b\text{ 收敛}}.
     \end{align}
 \end{definition}
 要使$\int_{0}^{\infty}f(t)\e^{-st}\,\dd t$收敛，自然要求
@@ -244,11 +244,11 @@
 \end{equation}
 则有
 \begin{equation}
-    \abs{f(t)}\sim C\e^{bt}\iff\ln\abs{f(t)}\sim bt+\ln C\iff\frac{\abs{f(t)}}{t}\sim b+\frac{\ln C}{t}=b,
+    \abs{f(t)}\sim C\e^{bt}\implies\ln\abs{f(t)}=bt+\ln C+o(1)\implies\lim_{t\to-\infty}\frac{\ln\abs{f(t)}}{t}=b,
 \end{equation}
-这时有
+此时可取$T>0$，使$t<-T$时$|f(t)|\le 2C\e^{bt}$。对任意$\epsilon>0$，有
 \begin{equation}
-    \Re(s)=b-\epsilon,\quad \int_{-\infty}^{0}f(t)\e^{-st}\,\dd t\leq\int_{-\infty}^{0}C\e^{\epsilon t}\,\dd t<\infty,
+    \Re(s)=b-\epsilon,\qquad \int_{-\infty}^{-T}|f(t)\e^{-st}|\,\dd t\leq 2C\int_{-\infty}^{-T}\e^{\epsilon t}\,\dd t<\infty,
 \end{equation}
 因此可以看出$\displaystyle\sigma_c^+=\varliminf_{t\to-\infty}\frac{\ln\abs{f(t)}}{t}$（可以带入$f(t)=\e^{-t\sin t}$验证这里必须取下极限）。
 
@@ -260,12 +260,12 @@
     \end{equation}
 \end{theorem}
 
-与单边拉普拉斯变换一样，我们允许$\sigma_{c}^-,\ \sigma_{c}^+=\pm\infty$。如果$\sigma_{c}^-=-\infty,\ \sigma_c^+=\infty$，则$\mathcal{L}f(s)$为整函数；如果$\sigma_{c}^-\geq\sigma_c^+$，则$\mathcal{L}f(s)$无定义。
+与单边拉普拉斯变换一样，我们允许$\sigma_{c}^-,\ \sigma_{c}^+=\pm\infty$。如果$\sigma_{c}^-=-\infty,\ \sigma_c^+=\infty$，则$\mathcal{L}f(s)$为整函数；如果$\sigma_{c}^-\geq\sigma_c^+$，则没有非空的开收敛带，边界上的收敛性须另行判断。
 
 特别地，我们指出：
 \begin{itemize}
-    \item 如果$f(t)=0,\ t<0$，则$\sigma_{c}^+=-\infty$，双边拉普拉斯变换退化为单边拉普拉斯变换；
-    \item 如果$f(t)=0,\ t>0$，则$\sigma_{c}^-=\infty$；
+    \item 如果$f(t)=0,\ t<0$，则$\sigma_{c}^+=+\infty$，双边拉普拉斯变换退化为单边拉普拉斯变换；
+    \item 如果$f(t)=0,\ t>0$，则$\sigma_{c}^-=-\infty$；
     \item 如果$f$紧支，则$\sigma_{c}^-=-\infty,\ \sigma_c^+=\infty$，双边拉普拉斯变换为整函数；
     \item 如果$f(t)$在$t\to\pm\infty$时均与$\e^{at}$表现类似，其双边拉普拉斯变换的收敛域为空集。除了前面三条中讨论的情况，典型的具有非空收敛域的例子如$f(t)=\e^{-\abs{t}}$，其双边拉普拉斯变换的收敛域为$\Re(s)\in(-1,1)$。
 \end{itemize}

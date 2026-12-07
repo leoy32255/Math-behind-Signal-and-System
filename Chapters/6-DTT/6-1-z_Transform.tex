@@ -68,7 +68,7 @@
           \end{equation}
 \end{itemize}
 
-和Laurent级数一样，更常用的确定收敛域的方法是分析$X(z)$的奇点位置。在z变换中，我们需要结合信号特征确定收敛域的范围，为此重写\cref{def:casual_signal}如下：
+和Laurent级数一样，更常用的确定收敛域的方法是分析$X(z)$的奇点位置。在z变换中，我们需要结合信号特征确定收敛域的范围，为此将\hyperref[def:casual_signal]{因果信号的定义}写成适用于序列的形式：
 \begin{definition}
     \textbf{左边信号（反因果信号）}：$x[n]=0,\ n\geq 0$，或$x[n]=x[n]u[-n-1]$；
 
@@ -275,7 +275,7 @@ $f(z)$在$\infty$处的性质是通过$f(1/z)$在$z=0$处的性质来研究的�
     \begin{equation}
         g(z)=\sum_{n=-\infty}^{\infty}c_n z^n,
     \end{equation}
-    $g(z)$在$z=0$处的奇点类型定义与\cref{def:singular_point}一致。代回$f(z)=g(1/z)$，则$f(z)$在$\infty$处的Laurent展开为
+    $g(z)$在$z=0$处的奇点类型沿用\hyperref[def:singular_point]{有限孤立奇点的分类}。代回$f(z)=g(1/z)$，则$f(z)$在$\infty$处的Laurent展开为
     \begin{equation}
         f(z)=\sum_{n=-\infty}^{\infty}c_n z^{-n},
     \end{equation}
@@ -287,7 +287,7 @@ $f(z)$在$\infty$处的性质是通过$f(1/z)$在$z=0$处的性质来研究的�
     \end{itemize}
 \end{definition}
 
-需要注意，无穷远点的留数并不是$c_{-1}$。本质上，留数就是在环绕数为$1$的围道上进行复线积分的结果。取充分大的\textbf{顺时针}圆周$C^-_R:t\mapsto R\e^{-\im t},\ t\in[0,2\pi]$为围道，使得$C^-_R$外只有$\infty$一个极点（可行性由奇点孤立保证），则$\mathrm{Ind}_{C^-_R}(\infty)=1$\footnote{从围道内部看上去，围道的正向是顺时针时，从围道外部（包括无穷远点）看上去是逆时针的，因此环绕数为$1$。学过球极投影的读者可以更好地理解这一点：在Riemann球面上，如果两点位于围道两侧（例如这里的无穷远点与有限极点），计算环绕数时，曲线的正向是相反的。}，根据留数定理中的式\eqref{eq-5-1-39}，有
+需要注意，无穷远点的留数并不是$c_{-1}$。本质上，留数就是在环绕数为$1$的围道上进行复线积分的结果。取充分大的\textbf{顺时针}圆周$C^-_R:t\mapsto R\e^{-\im t},\ t\in[0,2\pi]$为围道，使得$C^-_R$外只有$\infty$一个极点（可行性由奇点孤立保证），则$\mathrm{Ind}_{C^-_R}(\infty)=1$\footnote{从围道内部看上去，围道的正向是顺时针时，从围道外部（包括无穷远点）看上去是逆时针的，因此环绕数为$1$。学过球极投影的读者可以更好地理解这一点：在Riemann球面上，如果两点位于围道两侧（例如这里的无穷远点与有限极点），计算环绕数时，曲线的正向是相反的。}，根据\hyperref[thm:residue]{留数定理}，有
 \begin{equation}\label{eq:res_infty}
     \Res(f,\infty)=\frac{1}{2\pi\im}\oint_{C^-_R}f(z)\,\dd z.
 \end{equation}
@@ -302,7 +302,7 @@ $f(z)$在$\infty$处的性质是通过$f(1/z)$在$z=0$处的性质来研究的�
     \Res(f,\infty)=\frac{1}{2\pi\im}\oint_{C_{1/R}}f(1/w)\frac{-1}{w^2}\,\dd w=-\Res\paren{\frac{f(1/w)}{w^2},0}.
 \end{equation}
 综上我们得到：
-\begin{proposition}[无穷远点的留数]
+\begin{proposition}[无穷远点的留数]\label{prop:residue_at_infinity}
     设$f(z)$在$\infty$处有孤立奇点，则$f(z)$在$\infty$处的留数为$f$在$\infty$处的展开式中$1/z$的系数的相反数$-c_1$，它可以用以下公式计算：
     \begin{equation}\label{eq-6-1-34}
         \Res(f,\infty)=-\Res\paren{\frac{f(1/z)}{z^2},0}.
@@ -323,7 +323,7 @@ $f(z)$在$\infty$处的性质是通过$f(1/z)$在$z=0$处的性质来研究的�
     因此$\displaystyle x[n]=\frac{1}{n!}u[n]$。可以验证其收敛域为$\hat{\mathbb{C}}\backslash\{0\}$，并且在$\infty$处展开与上式一致（在没有$0$以外的奇点时，这是必然的，因为同一收敛域上的Laurent级数展开唯一）。
 \end{example}
 
-如果$X(z)$是亚纯函数，计算留数仍然是一个有效的方法，因为要将有理函数展开为部分分式的计算量可能比较大（如\cref{exmp:partial_fraction}）。在$X(z)z^{n-1}=\sum_{m=-\infty}^{\infty}x[m]z^{n-m-1}$中，对比$1/z$项系数，就得到使用留数公式\eqref{eq-6-1-34}计算右边信号的逆z变换公式：
+如果$X(z)$是亚纯函数，计算留数仍然是一个有效的方法，因为要将有理函数展开为部分分式的计算量可能比较大（如\cref{exmp:partial_fraction}）。在$X(z)z^{n-1}=\sum_{m=-\infty}^{\infty}x[m]z^{n-m-1}$中，对比$1/z$项系数，就得到用无穷远点的留数求右边信号的逆z变换的公式：
 \begin{theorem}
     设右边信号$x[n]$的z变换为$X(z)$，则有
     \begin{equation}\label{eq-6-1-36}
@@ -339,11 +339,11 @@ $f(z)$在$\infty$处的性质是通过$f(1/z)$在$z=0$处的性质来研究的�
     \end{equation}
     求$x[n]$。
 
-    解：$X(z)$在$\infty$处有极点，因此可以使用留数定理，并结合逆z变换公式\eqref{eq-6-1-36}和无穷远点的留数积分\eqref{eq:res_infty}：
+    解：$X(z)$在$\infty$处有极点，因此可以使用留数定理，并结合上面的右边信号逆z变换公式和无穷远点的留数积分\eqref{eq:res_infty}：
     \begin{equation}
         x[n]=-\Res\paren{X(z)z^{n-1},\infty}=-\frac{1}{2\pi\im}\oint_{C^-_R}X(z)z^{n-1}\,\dd z,\quad n\geq 0,
     \end{equation}
-    其中$C^-_R$为以原点为中心、半径$R$充分大的\textbf{顺时针}圆周，使得$X(z)$的所有极点都在$C^-_R$内。顺时针是为了使它绕$\infty$的环绕数$\mathrm{Ind}_{C^-_R}(\infty)=1$。由于$C^-_R$绕$z=1$的环绕数为$-1$，根据留数定理中的式\eqref{eq-5-1-39}，有
+    其中$C^-_R$为以原点为中心、半径$R$充分大的\textbf{顺时针}圆周，使得$X(z)$的所有极点都在$C^-_R$内。顺时针是为了使它绕$\infty$的环绕数$\mathrm{Ind}_{C^-_R}(\infty)=1$。由于$C^-_R$绕$z=1$的环绕数为$-1$，根据留数定理，有
     \begin{equation}
         -\oint_{C^-_R}X(z)z^{n-1}\,\dd z=\oint_{C_R}X(z)z^{n-1}\,\dd z=2\pi\im\Res\paren{X(z)z^{n-1},1}.
     \end{equation}
@@ -371,11 +371,11 @@ $f(z)$在$\infty$处的性质是通过$f(1/z)$在$z=0$处的性质来研究的�
     \begin{equation}
         x[n]=\Res\paren{X(z)z^{n-1},0}=\frac{1}{2\pi\im}\oint_{C_r}X(z)z^{n-1}\,\dd z,
     \end{equation}
-    其中$C_r$为以原点为中心、半径$r$充分小的逆时针圆周，使得$X(z)$的其他极点都在$C_r$外。在$n\geq -1$时，$X(z)z^{n-1}$在$z=0$处为可去奇点，留数为$0$；在$n<-1$时，$X(z)z^{n-1}$在$z=0$处有$-(n-1)$阶极点。为了避免计算高阶极点，我们将其转化为围道外的极点留数计算。由于$\mathrm{Ind}_{C_r}(1)=\mathrm{Ind}_{C_r}(\infty)=-1$，根据留数定理中的式\eqref{eq-5-1-39}，有
+    其中$C_r$为以原点为中心、半径$r$充分小的逆时针圆周，使得$X(z)$的其他极点都在$C_r$外。在$n\geq -1$时，$X(z)z^{n-1}$在$z=0$处为可去奇点，留数为$0$；在$n<-1$时，$X(z)z^{n-1}$在$z=0$处有$-(n-1)$阶极点。为了避免计算高阶极点，我们将其转化为围道外的极点留数计算。由于$\mathrm{Ind}_{C_r}(1)=\mathrm{Ind}_{C_r}(\infty)=-1$，根据留数定理，有
     \begin{equation}
         \oint_{C_r}X(z)z^{n-1}\,\dd z=-2\pi\im\sbr{\Res\paren{X(z)z^{n-1},1}+\Res\paren{X(z)z^{n-1},\infty}}.
     \end{equation}
-    现在问题转化为两个极点的留数求解。前者与上例相同，后者可以使用无穷远点的留数计算公式\eqref{eq-6-1-34}：
+    现在问题转化为两个极点的留数求解。前者与上例相同，后者可以使用\hyperref[prop:residue_at_infinity]{无穷远点的留数公式}：
     \begin{equation}
         \Res\paren{X(z)z^{n-1},\infty}=-\Res\paren{\frac{X(1/z)}{z^{n+1}},0}=-\Res\paren{\frac{1}{(1-z)^3 z^{n-1}},0}.
     \end{equation}
@@ -450,7 +450,7 @@ $n<-1$时，\textbf{无穷远处的留数为$0$}，这并不是偶然现象，�
 
 \subsection{z域卷积定理}\label{sub:z_convolution}
 
-使用逆z变换公式\eqref{eq-6-1-55}，我们还可以得到\textbf{z域卷积定理}：
+利用上述逆z变换公式，我们还可以得到\textbf{z域卷积定理}：
 \begin{theorem}[z域卷积定理]
     设序列$x[n],y[n]$的z变换分别为$X(z),Y(z)$，收敛域分别为$\mathcal{A}_0(r_1,R_1),\ \mathcal{A}_0(r_2,R_2)$，则在$\mathcal{A}_0(r_1 r_2,R_1 R_2)$内取围道$C$，有
     \begin{equation}
@@ -463,7 +463,7 @@ $n<-1$时，\textbf{无穷远处的留数为$0$}，这并不是偶然现象，�
         r & =\varlimsup_{n\to\infty}\abs{x[n]y[n]}^{\frac{1}{n}}=\varlimsup_{n\to\infty}\abs{x[n]}^{\frac{1}{n}}\cdot\varlimsup_{n\to\infty}\abs{y[n]}^{\frac{1}{n}}=r_1 r_2,                                            \\
         R & =\paren{\varlimsup_{n\to\infty}\abs{x[-n]y[-n]}^{\frac{1}{n}}}^{-1}=\paren{\varlimsup_{n\to\infty}\abs{x[-n]}^{\frac{1}{n}}}^{-1}\cdot\paren{\varlimsup_{n\to\infty}\abs{y[-n]}^{\frac{1}{n}}}^{-1}=R_1 R_2.
     \end{align}
-    在$\mathcal{A}_0(r_1 r_2,R_1 R_2)$内取围道$C$，则对于任意$\nu\in C$，都有$\nu\in\mathcal{A}_0(r_1,R_1)$，且$z/\nu\in\mathcal{A}_0(r_2,R_2)$，因此$X(\nu),Y(z/\nu)$均全纯。由逆z变换公式\eqref{eq-6-1-55}，有
+    在$\mathcal{A}_0(r_1 r_2,R_1 R_2)$内取围道$C$，则对于任意$\nu\in C$，都有$\nu\in\mathcal{A}_0(r_1,R_1)$，且$z/\nu\in\mathcal{A}_0(r_2,R_2)$，因此$X(\nu),Y(z/\nu)$均全纯。由上述逆z变换公式，有
     \begin{align}
         \oint_{C}X(\nu)Y\paren{\frac{z}{\nu}}\nu^{-1}\,\dd\nu & =\oint_{C}\paren{\sum_{m=-\infty}^{\infty}x[m]\nu^{-m}}\paren{\sum_{k=-\infty}^{\infty}y[k]\paren{\frac{z}{\nu}}^{-k}}\nu^{-1}\,\dd\nu\nonumber \\
                                                               & =\sum_{m=-\infty}^{\infty}\sum_{k=-\infty}^{\infty}x[m]y[k]z^{-k}\oint_{C}\nu^{-(m-k+1)}\,\dd\nu\nonumber                                       \\

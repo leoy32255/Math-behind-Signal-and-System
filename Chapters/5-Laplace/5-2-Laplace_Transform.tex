@@ -26,11 +26,11 @@
 \end{definition}
 “局部可积”即$f$在任意有限区间上可积，这个条件是为了保证在添加适当的收敛因子$\e^{-st}$后，拉普拉斯积分收敛，从而拉普拉斯变换有定义。
 
-在$\sigma>0$时，这个收敛因子会使得$t\to-\infty$时$\abs{\e^{-st}}=\e^{-\sigma t}$快速增长，从而对被变换的函数$f$提出很高的要求。事实上，多数情况下$f$支于$[a,\infty),\ a\in\mathbb{R}$为常数，问题化归为因果信号（\cref{def:casual_signal}）的拉普拉斯变换，即\textbf{单边拉普拉斯变换}\cite{folland}：
+在$\sigma>0$时，这个收敛因子会使得$t\to-\infty$时$\abs{\e^{-st}}=\e^{-\sigma t}$快速增长，从而对被变换的函数$f$提出很高的要求。事实上，多数情况下$f$支于$[a,\infty),\ a\in\mathbb{R}$为常数，问题化归为\hyperref[def:casual_signal]{因果信号}的拉普拉斯变换，即\textbf{单边拉普拉斯变换}\cite{folland}：
 \begin{definition}[单边拉普拉斯变换]
     \label{def:single_laplace}
     记
-    \begin{equation}
+    \begin{equation}\label{eq:laplace_exponential_class}
         \mathcal{E}=\braces{f:[0,\infty)\to\mathbb{C}\;\middle|\;f\in PC[0,\infty),\ \exists C>0,\ a\in\mathbb{R},\ \abs{f(t)}<C\e^{at},\ \forall t\geq 0},
     \end{equation}
     其中$PC[0,\infty)$表示$[0,\infty)$上的分段连续函数。
@@ -48,7 +48,7 @@
     \int_0^{\infty}\abs{f(t)\e^{-st}}\,\dd t\leq \int_0^{\infty}C\e^{at}\e^{-\sigma t}\,\dd t=\frac{C}{\sigma-a}<\infty.
 \end{equation}
 因此在导数存在的情况下可以交换积分与求导的次序，从而$\mathcal{L}f(s)$是$\sigma>a$上的全纯函数：
-\begin{align}
+\begin{align}\label{eq:laplace_frequency_derivative_proof}
     \frac{\dd}{\dd s}\mathcal{L}f(s)&=\frac{\dd}{\dd s}\int_0^{\infty}f(t)\e^{-st}\,\dd t\nonumber\\
     &=\int_0^{\infty}f(t)\frac{\partial}{\partial s}(\e^{-st})\,\dd t\nonumber\\
     &=-\int_0^{\infty}tf(t)\e^{-st}\,\dd t\nonumber\\
@@ -56,22 +56,22 @@
 \end{align}
 这正是拉普拉斯变换的复频域微分性质。
 
-根据全纯函数的唯一延拓性，如果$\mathcal{L}f(s)$可以延拓至$\sigma\leq a$的一些区域，则延拓是唯一的，尽管这时积分不一定存在，我们也认为延拓所得的定义域更大的函数是$f$的拉普拉斯变换。
-\begin{example}[多项式的拉普拉斯变换]
-    设$f(t)=t^\nu\ (\nu\geq 0)$，则$f\in\mathcal{E}$，且
+根据全纯函数的\hyperref[cor:unique_continuation]{唯一延拓定理}，如果$\mathcal{L}f(s)$可以延拓至$\sigma\leq a$的一些区域，则延拓是唯一的，尽管这时积分不一定存在，我们也认为延拓所得的定义域更大的函数是$f$的拉普拉斯变换。
+\begin{example}[幂函数的拉普拉斯变换]
+    设$f(t)=t^\nu\ (\nu\geq 0)$，则$f\in\mathcal{E}$。先取正实数$s$，由\hyperref[def:gamma_function]{伽马函数的定义}可得
     \begin{align}
         \mathcal{L}f(s)&=\int_0^{\infty}t^\nu \e^{-st}\,\dd t\nonumber\\
         &=\frac{1}{s^{\nu+1}}\int_0^{\infty}x^\nu \e^{-x}\,\dd x&(x=st)\nonumber\\
-        &=\frac{\Gamma(\nu+1)}{s^{\nu+1}},\quad \sigma>0.\label{eq-5-2-7}
+        &=\frac{\Gamma(\nu+1)}{s^{\nu+1}},\quad s>0.\label{eq-5-2-7}
     \end{align}
-    尽管积分只在$\sigma>0$时收敛，但$\mathcal{L}f(s)$可以延拓为$\mathbb{C}\backslash\{0\}$上的全纯函数。
+    对固定的$\nu\ge 0$，上式两端在$\Re(s)>0$上全纯，其中$s^{\nu+1}=\exp((\nu+1)\log s)$取在正实轴上为实值的对数分支。由唯一延拓定理，该式在整个右半平面成立。若$\nu$为非负整数，右端还可延拓到$\mathbb{C}\setminus\{0\}$。
     \begin{remark}
-        其实，公式\eqref{eq-5-2-7}对实部大于$-1$的$\nu$都成立。尽管$-1<\Re(\nu)<0$时，$f(t)=t^\nu$在$t=0$处无界，但由于
+        其实，公式\eqref{eq-5-2-7}对实部大于$-1$的$\nu$都成立。令$\alpha=\Re(\nu)>-1$。对$t>0$有$|t^\nu|=t^\alpha$，因此对$\sigma=\Re(s)>0$有
         \begin{align}
-            \abs{\int_{0}^{1}t^{\nu}\e^{-st}\,\dd t}&\leq \int_0^1 t^\nu\,\dd t=\frac{1}{\nu+1},\quad \sigma>0,\\
-            \abs{\int_{1}^{\infty}t^{\nu}\e^{-st}\,\dd t}&\leq \int_1^\infty \e^{-\sigma t}\,\dd t=\frac{\e^{-\sigma}}{\sigma},\quad \sigma>0,
+            \abs{\int_{0}^{1}t^{\nu}\e^{-st}\,\dd t}&\leq \int_0^1 t^\alpha\,\dd t=\frac{1}{\alpha+1},\quad \sigma>0,\\
+            \abs{\int_{1}^{\infty}t^{\nu}\e^{-st}\,\dd t}&\leq \int_1^\infty t^\alpha\e^{-\sigma t}\,\dd t<\infty,\quad \sigma>0,
         \end{align}
-        其拉普拉斯变换是存在的。因此，我们可以认为$t^\nu\in\mathcal{E},\ \Re(\nu)>-1$。
+        对正实数$s$仍可用同一换元，对右半平面内的$s$再用唯一延拓定理。即使$-1<\alpha<0$时$t^\nu$在原点无界，上述积分也绝对收敛。
     \end{remark}
 \end{example}
 
@@ -169,7 +169,7 @@
         &=s\mathcal{L}f(s)-f(0).
     \end{align}
 
-    6.\ 复频域微分：已经在上一小节证明过。
+    6.\ 复频域微分：对拉普拉斯积分求导即得，见式\eqref{eq:laplace_frequency_derivative_proof}。
 
     7.\ 时域积分：利用时域微分性质\eqref{eq-5-2-15}，有
     \begin{equation}
@@ -183,14 +183,14 @@
     \end{align}
 \end{proof}
 
-\begin{theorem}[卷积定理]
+\begin{theorem}[卷积定理]\label{thm:laplace_convolution}
     设$f,g\in\mathcal{E}$，则
     \begin{equation}\label{eq-5-2-28}
         \mathcal{L}[(f*g)(t)](s)=\mathcal{L}f(s)\cdot\mathcal{L}g(s).
     \end{equation}
 \end{theorem}
 \begin{proof}
-    与前面傅里叶变换的卷积定理证明类似：
+    仿照\hyperref[thm:conv]{傅里叶变换卷积定理}的证明：
     \begin{align}
         \mathcal{L}[(f*g)(t)](s)&=\int_0^{\infty}(f*g)(t)\e^{-st}\,\dd t\nonumber\\
         &=\int_0^{\infty}\paren{\int_0^t f(x)g(t-x)\,\dd x}\e^{-st}\,\dd t\nonumber\\
@@ -286,7 +286,7 @@
 \end{example}
 
 \begin{example}[采样函数]
-    首先，因为$\displaystyle\frac{\sin(\omega_0 t)}{t}$有界，所以$\displaystyle\frac{\sin(\omega_0 t)}{t}\in\mathcal{E}$。
+    设$\omega_0>0$。因为$\displaystyle\frac{\sin(\omega_0 t)}{t}$有界，所以$\displaystyle\frac{\sin(\omega_0 t)}{t}\in\mathcal{E}$。
 
     结合正弦函数的拉普拉斯变换\eqref{eq-5-2-35}和拉普拉斯变换的复频域积分性质\eqref{eq-5-2-19}，有
     \begin{align}
@@ -294,16 +294,16 @@
         &=\int_s^{\infty}\frac{\omega_0}{x^2+\omega_0^2}\,\dd x\nonumber\\
         &=\evalat{\arctan\frac{x}{\omega_0}}{s}{\infty}\nonumber\\
         &=\frac{\pi}{2}-\arctan\frac{s}{\omega_0}\nonumber\\
-        &=\arctan\paren{\frac{\omega_0}{s}},\quad \sigma>0.
+        &=\arctan\paren{\frac{\omega_0}{s}},\quad \sigma>0.\label{eq:laplace_sine_over_t}
     \end{align}
 \end{example}
 
 \begin{example}[正弦积分函数]
-    $\mathrm{Si}$函数的定义见\refsub{int_sin}中的式\eqref{eq-1-3-19}。
+    仍取$\omega_0>0$，记$C=\omega_0$。这里的$\mathrm{Si}$是\hyperref[def:sine_integral]{正弦积分函数}。
     \begin{equation}
-        \frac{\sin(\omega_0 t)}{t}\leq C\e^{at},\quad a>0\implies\mathrm{Si}(\omega_0 t)\leq\frac{C}{\omega_0 a}\e^{at}\implies\mathrm{Si}(\omega_0 t)\in\mathcal{E}.
+        \abs{\frac{\sin(\omega_0 t)}{t}}\leq C\implies\abs{\mathrm{Si}(\omega_0 t)}\leq Ct,\quad t>0\implies\mathrm{Si}(\omega_0 t)\in\mathcal{E}.
     \end{equation}
-    利用正弦函数的拉普拉斯变换和拉普拉斯变换的时域积分性质\eqref{eq-5-2-18}，有
+    利用$\sin(\omega_0 t)/t$的变换式\eqref{eq:laplace_sine_over_t}和时域积分性质\eqref{eq-5-2-18}，有
     \begin{align}
         \mathcal{L}[\mathrm{Si}(\omega_0 t)](s)&=\mathcal{L}\sbr{\int_0^{\omega_0 t}\frac{\sin(x)}{x}\,\dd x}(s)\nonumber\\
         &=\mathcal{L}\sbr{\int_0^{t}\frac{\sin(\omega_0 x)}{x}\,\dd x}(s)\nonumber\\
@@ -335,7 +335,7 @@
     \begin{equation}
         \int_{0}^{\infty}\abs{f(t)\e^{-z_n t}}\,\dd t\leq \int_0^{\infty}C\e^{at}\e^{-\Re(z_n)t}\,\dd t=C\int_0^{\infty}\e^{-(\Re(z_n)-a)t}\,\dd t=\frac{C}{\Re(z_n)-a}<\infty.
     \end{equation}
-    由控制收敛定理（\cref{thm:DCT}），取$\abs{f(t)\e^{-z_1 t}}$作为控制函数，得到
+    由\hyperref[thm:DCT]{控制收敛定理}，取$\abs{f(t)\e^{-z_1 t}}$作为控制函数，得到
     \begin{equation}
         \lim_{n\to\infty}\mathcal{L}f(z_n)=\lim_{n\to\infty}\int_0^{\infty}f(t)\e^{-z_n t}\,\dd t=\int_0^{\infty}\lim_{n\to\infty}f(t)\e^{-z_n t}\,\dd t=0.
     \end{equation}
