@@ -27,52 +27,52 @@
     \begin{equation}\label{eq-7-4-4}
         \sum_{k=0}^{N}a_k y[n-k]=f[n]
     \end{equation}
-    称为\textbf{常系数线性差分方程}，其中$a_k$为常数，$f[n]$为已知函数。将$N$称为方程的\textbf{阶数}，将$f[n]$称为方程的\textbf{非齐次项}，如果$f[n]=0$，则称方程为\textbf{齐次差分方程}。
+    称为\textbf{常系数线性差分方程}，其中$a_k$为常数，$a_0a_N\ne0$，$f[n]$为已知函数。将$N$称为方程的\textbf{阶数}，将$f[n]$称为方程的\textbf{非齐次项}，如果$f[n]=0$，则称方程为\textbf{齐次差分方程}。
 \end{definition}
 
 上述差分方程是$N$阶的，是因为$N$阶差分能表示为（可以用归纳法证明）：
 \begin{equation}
-    \nabla^N y[n]=\sum_{k=0}^{N}\binom{N}{k}(-1)^{N-k}y[n-k].
+    \nabla^N y[n]=\sum_{k=0}^{N}\binom{N}{k}(-1)^ky[n-k].
 \end{equation}
 于是，从$0$到$N$阶差分的线性组合就可以表示为$y[n],y[n-1],\cdots,y[n-N]$的线性组合，即上述差分方程左侧的形式。
 
 上述方程称为后向差分方程。类似地，也可以定义前向差分方程，但前向差分方程所描述的系统可能不具备因果性。
 
-不难看出，这种方程的解构成线性空间，因此可以将解划分为\textbf{齐次解}与\textbf{特解}两部分。我们仍用记号$y_h[n]$和$y_p[n]$分别表示齐次解与特解。类似于微分方程，齐次解可以由特征方程确定：
+齐次方程的解构成线性空间，而非齐次方程的任意两个解之差是齐次解，因此通解可以写为\textbf{齐次解}与一个\textbf{特解}之和。我们仍用记号$y_h[n]$和$y_p[n]$分别表示齐次解与特解。类似于微分方程，齐次解可以由特征方程确定：
 \begin{definition}[常系数线性差分方程的特征方程]
     对于常系数线性差分方程
     \begin{equation}
         \sum_{k=0}^{N}a_k y[n-k]=f[n],
     \end{equation}
-    设解的形式为$y[n]=\lambda^n$，代入可得\textbf{特征方程}为
-    \begin{equation}
-        \sum_{k=0}^{N}a_k \lambda^k=0.
+    在对应的齐次方程中代入$y[n]=\lambda^n$，可得\textbf{特征方程}为
+    \begin{equation}\label{eq:backward_characteristic}
+        P(\lambda)=\sum_{k=0}^{N}a_k \lambda^{N-k}=0.
     \end{equation}
 \end{definition}
 
-由代数基本定理，特征方程有$N$个复根（重根按重数计算），每个复根对应一个形如$\lambda^n$的齐次解。如果$\lambda$是特征方程的$k$重根，则
+由代数基本定理，特征方程有$N$个复根（重根按重数计算），每个复根对应一个形如$\lambda^n$的齐次解。如果$\lambda$是特征方程的$m$重根，则
 \begin{equation}
-    \lambda^n,\ n\lambda^n,\ \dots,\ n^{k-1}\lambda^n
+    \lambda^n,\ n\lambda^n,\ \dots,\ n^{m-1}\lambda^n
 \end{equation}
-都是齐次解，为了说明这一论断的正确性，我们来验证$n^{k-1}\lambda^n$是齐次解：
+都是齐次解。为验证这一点，记$D=\lambda\,\dd/\dd\lambda$，取$0\leq j<m$，则
 \begin{align}
-    \sum_{k=0}^{N}a_k (n-k)^{k-1}\lambda^{n-k}&=\sum_{k=0}^{N}a_k \sum_{j=0}^{k-1}\binom{k-1}{j}n^j(-k)^{k-1-j}\lambda^{n-k} \nonumber \\
-    &=\sum_{j=0}^{k-1}\binom{k-1}{j}n^j\lambda^n\sum_{k=0}^{N}a_k (-k)^{k-1-j}\lambda^{-k} \nonumber \\
-    &=\sum_{j=0}^{k-1}\binom{k-1}{j}n^j\lambda^n\frac{1}{j!}\frac{\dd^{j}}{\dd\lambda^{j}}\paren{\sum_{k=0}^{N}a_k \lambda^{-k}} \nonumber \\
+    \sum_{k=0}^{N}a_k(n-k)^j\lambda^{n-k}&=\sum_{k=0}^{N}a_k D^j\lambda^{n-k}\nonumber\\
+    &=D^j\paren{\sum_{k=0}^{N}a_k\lambda^{n-k}}\nonumber\\
+    &=D^j\paren{\lambda^{n-N}P(\lambda)}\nonumber\\
     &=0,
 \end{align}
-其中，$\sum_{k=0}^{N}a_k \lambda^{-k}$在$\lambda$处的$j$阶导数为零，是因为$\lambda$是特征方程的$k$重根，且$j<k$。
+这里用到特征多项式\eqref{eq:backward_characteristic}在该非零根处的零点重数为$m$，故最后一行的$j$阶运算结果为零。
 
 齐次解的线性组合仍为齐次解。一般地，可以将差分方程的齐次解表示为
 \begin{equation}\label{eq-7-4-10}
     y_h[n]=\sum_{i=1}^{s}P_i(n) \lambda_i^n=\sum_{i=1}^{s}\sum_{j=0}^{k_i-1}A_{ij} n^j \lambda_i^n,
 \end{equation}
-其中$s$为特征根的个数，$P_i(n)$为关于$n$的$k_i$阶多项式，$k_i$为第$i$个特征根$\lambda_i$的重数，$A_{ij}$为常数。
+其中$s$为特征根的个数，$P_i(n)$为关于$n$的次数至多为$k_i-1$的多项式，$k_i$为第$i$个特征根$\lambda_i$的重数，$A_{ij}$为常数。
 
 特解需要根据激励的形式来确定，以下列举几个常见的激励形式及其对应的特解：
 \begin{itemize}
-    \item 如果$f[n]$为常数，则在$0$不为特征根时，特解为常数；在$0$为$k$重特征根时，特解为关于$n$的$k$次多项式；
-    \item 如果$f[n]$为关于$n$的多项式，则特解为关于$n$的同阶多项式；
+    \item 如果$f[n]$为常数，则在$1$不为特征根时，特解为常数；在$1$为$k$重特征根时，特解为关于$n$的$k$次多项式；
+    \item 如果$f[n]$为关于$n$的多项式，则可取特解为$n^k Q(n)$，其中$k$为特征根$1$的重数（若非根则取$k=0$），$\deg Q=\deg f$；
     \item 如果$f[n]=Ca^n$，其中$a\in\mathbb{R}\setminus\{0\}$不是特征方程的根，则特解为
     \begin{equation}
         y_p[n]=Aa^n,
@@ -105,9 +105,9 @@
     \begin{equation}
         y_h[n]=A+B\cdot 2^n.
     \end{equation}
-    设特解为$y_p[n]=C n 2^n$，代入原方程\eqref{eq-7-4-15}可得$C=4$，因此特解为$y_p[n]=4 n 2^n$，通解为
+    设特解为$y_p[n]=C n 2^n$，代入原方程\eqref{eq-7-4-15}可得$C=2$，因此特解为$y_p[n]=2 n 2^n$，通解为
     \begin{equation}
-        y[n]=y_h[n]+y_p[n]=A+B\cdot 2^n+4 n 2^n.
+        y[n]=y_h[n]+y_p[n]=A+B\cdot 2^n+2 n 2^n.
     \end{equation}
 \end{example}
 
@@ -121,7 +121,7 @@
 
 \subsection{基本解}\label{sub:h_solution}
 
-如果将方程的非齐次项视作系统的激励$e[n]$，将方程的解视作系统的响应$r[n]$，则齐次解对应系统的的零输入响应$y_{\zi}[n]$，特解对应系统的零状态响应$y_{\zs}[n]$。容易验证，零输入响应对激励具有线性性和时不变性，因此这种系统是一个线性时不变系统，并且我们很快会看到它还是因果的。
+把$e[n]$作为激励、$r[n]$作为响应时，零输入响应由齐次方程和给定的起始状态确定；零状态响应则由非齐次方程和全零起始状态确定。下文讨论的激励到零状态响应的映射是线性时不变的。
 
 对于离散系统，通常认为激励是在$n=0$时刻施加的，此时这个激励就可能影响到式\eqref{eq-7-4-18}所列的初始值。连续系统中，我们用起始状态来描述系统的初始储能，从而避开了初值条件依赖于激励的问题。类似地，对于离散系统，定义：
 \begin{definition}[离散系统的初始值与零输入初始值]
@@ -150,10 +150,10 @@
 \end{equation}
 
 类比微分方程的情况，设特征方程的根为$\lambda_1,\lambda_2,\cdots,\lambda_s$，重数分别为$k_1,k_2,\cdots,k_s$，则可以猜测单位脉冲响应具有如下形式：
-\begin{equation}
+\begin{equation}\label{eq:impulse_homogeneous_modes}
     h[n]=y_h[n]u[n]=\paren{\sum_{i=1}^{s}P_i(n) \lambda_i^n}u[n],
 \end{equation}
-其中$P_i(n)$为关于$n$的多项式，$\deg P_i=k_i-1$。
+其中$P_i(n)$为关于$n$的多项式，$\deg P_i\leq k_i-1$。
 
 代入$n=0,1,\cdots,N-1$，可以得到$N$个方程，解出多项式$P_i(n)$的系数，即可得到单位脉冲响应$h[n]$，从而得到差分方程的解。
 
@@ -187,7 +187,7 @@
     \sum_{k=0}^{N}a_k r[n-k]=\sum_{l=0}^{M}b_l e[n-l].
 \end{equation}
 需要说明的是，当$N\leq M$时，需要在求解单位脉冲响应时考虑$\delta[n]$的后向差分，或更直接地，将单位脉冲响应设为
-\begin{equation}
+\begin{equation}\label{eq:impulse_modes_feedthrough}
     h[n]=\paren{\sum_{i=1}^{s}P_i(n) \lambda_i^n}u[n]+\sum_{i=0}^{M-N}B_i\delta[n-i],
 \end{equation}
 其中$B_i$为常数，代入$n=0,1,\cdots,M$，解出多项式$P_i(n)$的系数与常数$B_i$，即可得到单位脉冲响应$h[n]$，从而得到差分方程的解。
@@ -203,7 +203,7 @@
     \begin{equation}
         y_h[n]=A n+B.
     \end{equation}
-    由于$N=M=2$，将单位脉冲响应设为
+    由于$N=M=2$，按式\eqref{eq:impulse_modes_feedthrough}将单位脉冲响应设为
     \begin{equation}
         h[n]=(A n+B)u[n]+C\delta[n].
     \end{equation}
@@ -226,7 +226,7 @@
     \end{equation}
 \end{example}
 
-从基本解的形式可以看出$h[n]$总是因果信号，因此\textbf{差分方程所描述的系统是因果的线性时不变系统}。
+式\eqref{eq:impulse_homogeneous_modes}中的各项都乘有$u[n]$。式\eqref{eq:impulse_modes_feedthrough}计入的延迟脉冲也都在$n\geq0$时出现，故这两种形式的单位脉冲响应都是因果序列。
 
 在得到单位脉冲响应后，差分方程的解就可以通过卷积和来得到：
 \begin{equation}\label{eq-7-4-37}
@@ -289,7 +289,7 @@
     设$x[n]$的单边z变换为$X(z)$，则
     \begin{align}
         \mathcal{Z}\{x[n-k]u[n]\}&=z^{-k}X(z)+\sum_{i=0}^{k-1}x[i-k]z^{-i}=z^{-k}\sbr{X(z)+\sum_{i=1}^{k}x[-i]z^{i}},\label{eq-7-4-46} \\
-        \mathcal{Z}\{x[n+k]u[n]\}&=z^{k}X(z)-\sum_{i=-k}^{-1}x[i+k]z^{-i}=z^{k}\sbr{X(z)-\sum_{i=0}^{k-1}x[i]z^{-i}}.
+        \mathcal{Z}\{x[n+k]u[n]\}&=z^{k}X(z)-\sum_{i=-k}^{-1}x[i+k]z^{-i}=z^{k}\sbr{X(z)-\sum_{i=0}^{k-1}x[i]z^{-i}}.\label{eq:unilateral_z_advance}
     \end{align}
 \end{proposition}
 \begin{proof}
@@ -415,7 +415,7 @@
 \end{equation}
 
 \begin{example}
-    求解差分方程
+    再考虑前面的差分方程\eqref{eq-7-4-15}
     \begin{equation}
         y[n]-3y[n-1]+2y[n-2]=2^n
     \end{equation}

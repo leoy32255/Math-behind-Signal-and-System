@@ -3,12 +3,12 @@
 
 \subsection{频率响应特性}\label{sub:discrete_system_freq_response}
 
-离散系统的系统函数$H(z)$是单位脉冲响应$h[n]$的z变换。在系统稳定的情况下，$h[n]\in l^1$，此时可以对单位脉冲响应做离散时间傅里叶变换，得到系统的\textbf{频率响应特性}，记为$H(\e^{\im\Omega})$，它是系统函数在单位圆上的限制，也是$h[n]$的DTFT，即
+离散系统的系统函数$H(z)$是单位脉冲响应$h[n]$的z变换。由离散系统稳定性的时域判据（\cref{prop:discrete_time_stability}），在系统稳定的情况下，$h[n]\in l^1$，此时可以对单位脉冲响应做离散时间傅里叶变换，得到系统的\textbf{频率响应特性}，记为$H(\e^{\im\Omega})$，它是系统函数在单位圆上的限制，也是$h[n]$的DTFT，即
 \begin{equation}\label{eq-7-2-1}
     H(\e^{\im\Omega})=\evalat{H(z)}{z=\e^{\im\Omega}}{}=\DTFT(h[n])(\e^{\im\Omega}).
 \end{equation}
 
-利用DTFT的时域卷积和性质（\cref{prop:DTFT_operation}），我们有：
+利用DTFT的时域卷积和公式\eqref{eq:dtft_time_convolution}，我们有：
 \begin{equation}\label{eq-7-2-2}
     R(\e^{\im\Omega})=H(\e^{\im\Omega})E(\e^{\im\Omega}).
 \end{equation}
@@ -86,7 +86,7 @@ Paley-Wiener准则表明系统的对数幅度响应$\abs{\ln\abs{H(\e^{\im\Omega
     \begin{equation}
         H(\e^{\im\Omega_1})=0.0079\e^{\im 1.372\pi},\quad H(\e^{\im\Omega_2})=0.9975\e^{\im 0.273\pi}.
     \end{equation}
-    利用上述单频余弦响应公式，滤波器输出序列为
+    利用单频余弦序列的响应引理（\cref{lemma:digital_cos_filter}），滤波器输出序列为
     \begin{equation}
         r[n]=0.0079\cos(\Omega_1 n+1.372\pi)+0.9975\cos(\Omega_2 n+0.273\pi),
     \end{equation}

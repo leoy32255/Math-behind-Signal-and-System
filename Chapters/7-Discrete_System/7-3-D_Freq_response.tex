@@ -95,19 +95,19 @@
         E(z)=\sum_{n=0}^{\infty}\e^{\im\Omega n}z^{-n}=\frac{1}{1-\e^{\im\Omega}z^{-1}},\quad |z|>1,
     \end{equation}
     因此响应的z变换为
-    \begin{equation}
+    \begin{equation}\label{eq:switched_exponential_response}
         R(z)=H(z)E(z)=\frac{H(z)}{1-\e^{\im\Omega}z^{-1}}.
     \end{equation}
     为了求出$R(z)$的逆z变换，我们考虑使用留数定理的方法。由于系统函数$H(z)$的收敛域包含$|z|\geq 1$，只要选取一个半径$R>1$的圆$C_R:t\mapsto R\e^{\im t},\ t\in[0,2\pi)$作为围道，就能够保证$R(z)$在$C_R$上解析，从而留数定理的方法适用。
 
-    设$H(z)$没有本性奇点，记它的极点集合为$\{p_k\}$，它们都在围道$C_R$的内部。由\hyperref[thm:z_inverse]{逆z变换的留数公式}，有：
+    以下设$H(z)$为有理函数，取$n\geq1$，记它的极点集合为$\{p_k\}$，它们都在围道$C_R$的内部。由\hyperref[thm:z_inverse]{逆z变换的留数公式}，有：
     \begin{align}
         r[n]&=\frac{1}{2\pi\im}\oint_{C_R}R(z)z^{n-1}\,\dd z \nonumber \\
         &=\sum_{k}\Res\paren{R(z)z^{n-1},p_k}+\Res\paren{R(z)z^{n-1},\e^{\im\Omega}} \nonumber \\
-        &=\sum_{k}\Res\paren{H(z)z^{n-1},p_k}+\Res\paren{\frac{H(z)z^{n-1}}{1-\e^{\im\Omega}z^{-1}},\e^{\im\Omega}},
+        &=\sum_{k}\Res\paren{R(z)z^{n-1},p_k}+\Res\paren{\frac{H(z)z^{n-1}}{1-\e^{\im\Omega}z^{-1}},\e^{\im\Omega}},
     \end{align}
 
-    其中
+    由响应的变换式\eqref{eq:switched_exponential_response}，单位圆上这一项为
     \begin{align}
         \Res\paren{\frac{H(z)z^{n-1}}{1-\e^{\im\Omega}z^{-1}},\e^{\im\Omega}}&=\lim_{z\to \e^{\im\Omega}}(z-\e^{\im\Omega})\frac{H(z)z^{n-1}}{1-\e^{\im\Omega}z^{-1}} \nonumber \\
         &=\lim_{z\to \e^{\im\Omega}}H(z)z^n \nonumber \\
@@ -116,9 +116,9 @@
 
     对于其余极点，可以选取一个充分靠近单位圆的围道$C_r:t\mapsto r\e^{\im t},\ t\in[0,2\pi)$，其中$r=1-\epsilon$，$\epsilon$充分小使得$H(z)$的极点均包含在其中，于是
     \begin{align}
-        \abs{\sum_{k}\Res\paren{H(z)z^{n-1},p_k}}&=\abs{\frac{1}{2\pi\im}\oint_{C_r}H(z)z^{n-1}\,\dd z} \nonumber \\
-        &\leq \frac{1}{2\pi}\int_{0}^{2\pi}|H(r\e^{\im t})|r^{n-1}\,\dd t \nonumber \\
-        &\leq \max_{t\in[0,2\pi)}|H(r\e^{\im t})|r^{n-1}.
+        \abs{\sum_{k}\Res\paren{R(z)z^{n-1},p_k}}&=\abs{\frac{1}{2\pi\im}\oint_{C_r}R(z)z^{n-1}\,\dd z} \nonumber \\
+        &\leq \frac{1}{2\pi}\int_{0}^{2\pi}|R(r\e^{\im t})|r^{n}\,\dd t \nonumber \\
+        &\leq \max_{t\in[0,2\pi)}|R(r\e^{\im t})|r^{n}.
     \end{align}
     令$n\to\infty$，由于$r<1$，上式给出的暂态项上界以指数函数的速度趋于$0$。也就是说，响应中包含两部分，一部分是快速衰减的暂态项，另一部分是稳态项。在$n$充分大时，近似有
     \begin{equation}\label{eq-7-3-18}
@@ -144,7 +144,7 @@
     \end{equation}
     其中$\Omega_m$为调制频率，$\Omega_c$为载波频率，且满足$0<\Omega_m\ll\Omega_c<\pi$。利用积化和差公式以及单边余弦序列的z变换公式\eqref{eq-6-1-5}，可以求得激励信号的z变换为
     \begin{align}
-        E(z)&=\mathcal{Z}\braces{\frac{1}{2}\paren{\cos(\Omega_c+\Omega_m)n+\cos(\Omega_c-\Omega_m)n}u[n]} \nonumber \\
+        E(z)&=\mathcal{Z}\braces{\frac{1}{2}\paren{\cos((\Omega_c+\Omega_m)n)+\cos((\Omega_c-\Omega_m)n)}u[n]} \nonumber \\
         &=\frac{1}{4}\left[\frac{z}{z-\e^{\im(\Omega_c+\Omega_m)}}+\frac{z}{z-\e^{-\im(\Omega_c+\Omega_m)}}\right. \nonumber \\
         &\qquad+\left.\frac{z}{z-\e^{\im(\Omega_c-\Omega_m)}}+\frac{z}{z-\e^{-\im(\Omega_c-\Omega_m)}}\right],\quad |z|>1,
     \end{align}

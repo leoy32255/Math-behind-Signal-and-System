@@ -4,13 +4,13 @@
 \subsection{Schwartz函数在傅里叶变换下的封闭性}\label{sub:fourier_close}
 在\refsub{schwartz}中，我们介绍了Schwartz函数类及其对偶空间分布，并直接假定了Schwartz函数类在傅里叶变换下的封闭性。这一小节将填补这个逻辑漏洞，并介绍Schwartz函数类的一些其他好处。由于不涉及具体的计算，简洁起见，我们将在本节使用角频率$\omega$。
 
-首先，可以根据Schwartz函数类的定义
+首先，可以根据\hyperref[def:schwartz]{Schwartz函数类的定义}
 \begin{equation}
     \mathcal{S}(\mathbb{R})=\braces{\varphi\in C^{\infty}(\mathbb{R})\;\middle|\;\lim_{|x|\to\infty}|x|^m\varphi^{(n)}(x)=0,\ \forall m,n\in\mathbb{N}}
 \end{equation}
 给出它们在$|x|\to\infty$时的估计，从而Schwartz函数$\varphi$必满足$\int_{-\infty}^{\infty}|\varphi^{(n)}(x)|\,\dd x<\infty,\ n\in\mathbb{N}$，即Schwartz函数类是$L^1(\mathbb{R})$的子集，于是
 \begin{align}
-    \int_{-\infty}^{\infty}\varphi(t)\e^{-\im\omega t}\,\dd t&\leq \int_{-\infty}^{\infty}|\varphi(t)||\e^{-\im\omega t}|\,\dd t \nonumber \\
+    \abs{\int_{-\infty}^{\infty}\varphi(t)\e^{-\im\omega t}\,\dd t}&\leq \int_{-\infty}^{\infty}|\varphi(t)||\e^{-\im\omega t}|\,\dd t \nonumber \\
     &=\int_{-\infty}^{\infty}|\varphi(t)|\,\dd t<\infty,
 \end{align}
 即Schwartz函数的傅里叶变换是良定义的，傅里叶逆变换同理。
@@ -21,20 +21,20 @@
     设$\varphi\in\mathcal{S}(\mathbb{R})$，则$\mathcal{F} \varphi,\mathcal{F}^{-1}\varphi\in\mathcal{S}(\mathbb{R})$。
 \end{theorem}
 \begin{proof}
-    只需证明$\lim_{|\omega|\to\infty}|\omega|^m\mathcal{F}\varphi^{(n)}(\omega)=0,\ \forall m,n\in\mathbb{N}$。由傅里叶变换的时域微分公式\eqref{eq-2-2-27}，
+    只需证明$\lim_{|\omega|\to\infty}|\omega|^m(\mathcal{F}\varphi)^{(n)}(\omega)=0,\ \forall m,n\in\mathbb{N}$。由傅里叶变换的时域微分公式\eqref{eq-2-2-27}，
     \begin{align}
         \mathcal{F}\sbr{\varphi'}(\omega)&=\im\omega \mathcal{F}\varphi(\omega), \\
         \mathcal{F}\sbr{\varphi^{(n)}}(\omega)&=(\im\omega)^n \mathcal{F}\varphi(\omega).
     \end{align}
-    根据Riemann-Lebesgue引理（见\refsub{riemman_lebesgue_lemma}），
+    根据\hyperref[thm:riemann_lebesgue]{Riemann-Lebesgue引理}，
     \begin{equation}
         \varphi^{(n)}\in L^1(\mathbb{R})\implies\lim_{|\omega|\to\infty}\mathcal{F}\sbr{\varphi^{(n)}(\omega)}=0,
     \end{equation}
     即
     \begin{equation}
-        \lim_{|\omega|\to\infty}(\im\omega)^n \mathcal{F}\varphi(\omega)\to 0,
+        \lim_{|\omega|\to\infty}(\im\omega)^n \mathcal{F}\varphi(\omega)=0,
     \end{equation}
-    故$\mathcal{F}\varphi(\omega)\in\mathcal{S}(\mathbb{R})$，同理可证明$\mathcal{F}^{-1}\varphi(\omega)\in\mathcal{S}(\mathbb{R})$。
+    再用频域微分公式\eqref{eq-2-2-28}，$(\mathcal{F}\varphi)^{(n)}=\mathcal{F}[(-\im t)^n\varphi]$。由于$t^n\varphi$仍为Schwartz函数，把上一步用于它即可得到所有阶导数的速降估计。逆变换同理。
 \end{proof}
 
 \subsection{时限与带限的关系}\label{sub:time_freq_limit}
@@ -100,12 +100,12 @@
 \end{lralign}
 随着$a$的增大，时域函数$f(at)$变得越来越集中，而频域函数$\mathcal{F} f\paren{\frac{x}{a}}$则变得越来越分散，反之亦然。
 我们可以用方差来定量描述这一关系。
-\begin{theorem}
-    时域函数、频域函数的方差之积满足不等式
+\begin{theorem}\label{thm:time_frequency_uncertainty}
+    时域函数、频域函数的标准差之积满足不等式
     \begin{equation}\label{eq-A-3-17}
         \sigma(f)\sigma(F)\geq \frac{1}{4\pi},
     \end{equation}
-    其中$f\in L^1(\mathbb{R})\cap L^2(\mathbb{R})$，$F(\xi)=\int_{-\infty}^{\infty}f(t)\e^{-2\pi\im\xi t}\,\dd t$，$\sigma(f),\sigma(F)$分别为$f,F$的方差。
+    其中$f\ne0$，时域和频域的二阶矩有限，$f\in L^1(\mathbb{R})\cap L^2(\mathbb{R})$，$F(\xi)=\int_{-\infty}^{\infty}f(t)\e^{-2\pi\im\xi t}\,\dd t$，$\sigma(f),\sigma(F)$分别为归一化能量密度$|f|^2/\|f\|_2^2$和$|F|^2/\|F\|_2^2$的标准差。
 \end{theorem}
 物理规律中许多现象都可以归结为这一数学事实，例如著名的\textbf{海森堡不确定性原理}(Heisenberg's uncertainty principle)\footnote{尽管广义的不确定性原理应该归结为算符或矩阵的不对易，但由于动量空间波函数是位置空间波函数的傅里叶变换，以上结果的确能够证明$\sigma_x \sigma_p\geq\frac{\hbar}{2}$。}。读者可以自行验证，高斯函数使上述不等式取等号。
 \begin{proof}
@@ -115,7 +115,7 @@
     \switch
         \int_{-\infty}^{\infty}|f(t)|^2\,\dd t=\frac{1}{2\pi}\int_{-\infty}^{\infty}|\mathcal{F} f(\omega)|^2\,\dd\omega.
     \end{lralign}
-    要使它们都是概率密度函数，我们就需要把$|f|^2,|F|^2$归一化，在频率形式的傅里叶变换下，这是自动成立的，而如果使用角频率来做傅里叶变换，则需要引入额外的归一化系数，因此下面仅使用频率。
+    以下取频率形式，并将$f$除以$\|f\|_2$。由前式，此时$|f|^2$和$|F|^2$的积分均为$1$，可直接作为概率密度。
 
     %我们知道，如果随机变量$X$的概率密度函数为$f(x)$，并且其方差有定义（二阶中心矩存在），则方差为$\sigma^2=\int_{-\infty}^{\infty}(x-\mu)^2 f(x)\,dx$，其中$\mu=\int_{-\infty}^{\infty}x f(x)\,dx$为数学期望。
 
@@ -127,12 +127,12 @@
     \begin{align}
         4\pi^2 \sigma^2(f)\sigma^2(F)&=4\pi^2 \int_{-\infty}^{\infty}t^2|f(t)|^2\,\dd t\int_{-\infty}^{\infty}\xi^2|F(\xi)|^2\,\dd\xi \nonumber \\
         &=\int_{-\infty}^{\infty}t^2|f(t)|^2\,\dd t\int_{-\infty}^{\infty}|2\pi\im\xi F(\xi)|^2\,\dd\xi \nonumber \\
-        &=\int_{-\infty}^{\infty}t^2|f(t)|^2\,\dd t\int_{-\infty}^{\infty}\abs{\mathcal{F}\sbr{f'(t)}(\xi)}^2\,\dd\xi \qquad \text{(时域微分性质)} \nonumber \\
+        &=\int_{-\infty}^{\infty}t^2|f(t)|^2\,\dd t\int_{-\infty}^{\infty}\abs{\mathcal{F}\sbr{f'(t)}(\xi)}^2\,\dd\xi \qquad \text{（时域微分公式\eqref{eq-2-2-27}）} \nonumber \\
         &=\int_{-\infty}^{\infty}t^2|f(t)|^2\,\dd t\int_{-\infty}^{\infty}|f'(t)|^2\,\dd t \qquad \text{(Plancherel定理)} \nonumber \\
         &\geq \paren{\int_{-\infty}^{\infty}|tf(t)||f'(t)|\,\dd t}^2 \qquad \text{(Cauchy-Schwarz不等式)} \nonumber \\
-        &=\frac{1}{4}\paren{\evalat{t|f(t)|^2}{-\infty}{\infty}-\int_{-\infty}^{\infty}|f(t)|^2\,\dd t}^2. \qquad \text{(分部积分)}
+        &\geq\frac{1}{4}\paren{\evalat{t|f(t)|^2}{-\infty}{\infty}-\int_{-\infty}^{\infty}|f(t)|^2\,\dd t}^2. \qquad \text{(分部积分)}
     \end{align}
-    上述过程中，我们通过Plancherel定理说明了$f'(t)\in L^2(\mathbb{R})$，因此$f(t)$几乎处处可导，$t|f(t)|^2$几乎处处连续，而期望$\int_{-\infty}^{\infty}t|f(t)|^2\,\dd t=0<\infty$，因此$\lim_{|t|\to\infty}t|f(t)|^2=0$；又已知$\int_{-\infty}^{\infty}|f(t)|^2\,\dd t=1$，因此，$\sigma(f)\sigma(F)\geq \displaystyle\frac{1}{4\pi}$，得证。
+    频域二阶矩有限，由时域微分公式和Plancherel定理知弱导数$f'\in L^2$。取$f$的局部绝对连续代表元，则$(t|f|^2)'=|f|^2+2t\Re(\overline f f')$可积，因为$tf,f'\in L^2$。故$t|f|^2$在两端有有限极限，又因$t|f|^2\in L^1$，两极限均为零。代入上式并用$\int|f|^2=1$即得所述下界。
 \end{proof}
 
 使用方差的定义可以轻松地得到一个有用的不等式，它给出了一种基于方差估计函数集中程度的方法，这就是\textbf{Chebyshev不等式}：
@@ -162,9 +162,9 @@
     \end{equation}
     即$f$在区间$[-2\sigma(f),2\sigma(f)]$之外的能量不超过总能量的$1/4$。
 \end{example}
-可见，刚证明的方差乘积不等式又可以表述为时域上的“宽度”与频域上的“宽度”之积有下界，由此可以定义函数的时宽、带宽积：
+由标准差乘积不等式（\cref{thm:time_frequency_uncertainty}），若分别取两倍标准差作为时域和频域的宽度，它们的乘积便有下界。这给出时宽和带宽的一种定义：
 \begin{definition}[时宽-带宽积]
-    设$f\in L^1(\mathbb{R})\cap L^2(\mathbb{R})$，$F(\xi)=\int_{-\infty}^{\infty}f(t)\e^{-2\pi\im\xi t}\,\dd t$，且它们的方差存在，则$f$的\textbf{时宽}(time width)和\textbf{带宽}(bandwidth)定义分别为
+    设非零函数$f\in L^1(\mathbb{R})\cap L^2(\mathbb{R})$，$F(\xi)=\int_{-\infty}^{\infty}f(t)\e^{-2\pi\im\xi t}\,\dd t$，且它们的方差存在，则$f$的\textbf{时宽}(time width)和\textbf{带宽}(bandwidth)定义分别为
     \begin{equation}
         T=2\sigma(f),\quad B=2\sigma(F),
     \end{equation}

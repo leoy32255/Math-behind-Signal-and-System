@@ -16,7 +16,7 @@
 \begin{align}
     D_N(t)&=\sum_{k=-N}^{N}\e^{\im k\omega t} \nonumber \\
     &=\e^{-\im N\omega t}\frac{1-\e^{\im(2N+1)\omega t}}{1-\e^{\im\omega t}} \nonumber \\
-    &=\frac{\e^{\im(N+1)\omega t}-\e^{-\im N\omega t}}{\e^{\im\omega t}-1}, \\
+    &=\frac{\e^{\im(N+1)\omega t}-\e^{-\im N\omega t}}{\e^{\im\omega t}-1},\label{eq:dirichlet_exponential_quotient} \\
     D_N(t)&=1+\sum_{k=1}^{N}\paren{\e^{\im k\omega t}+\e^{-\im k\omega t}} \nonumber \\
     &=1+2\sum_{k=1}^{N}\cos(k\omega t) \nonumber \\
     &=1+\frac{2}{\sin\paren{\frac{\omega t}{2}}}\sum_{k=1}^{N}\cos(k\omega t)\sin\paren{\frac{\omega t}{2}} \nonumber \\
@@ -32,7 +32,7 @@
 \end{figure}
 
 傅里叶级数的部分和是Dirichlet核与被展开函数的\hyperref[def:period_conv]{周期卷积}：
-\begin{proposition}
+\begin{proposition}\label{prop:fourier_partial_sum_convolution}
     \begin{equation}
         S_N^f(t)=\frac{1}{T}\int_{T}f(\tau)D_N(t-\tau)\,\dd\tau=(f*D_N)(t).
     \end{equation}
@@ -44,12 +44,12 @@
         &=\frac{1}{T}\int_{T}f(\tau)\sum_{k=-N}^{N}\e^{\im k\omega (t-\tau)}\,\dd\tau \nonumber \\
         &=\frac{1}{T}\int_{T}f(\tau)D_N(t-\tau)\,\dd\tau \nonumber \\
         &=\frac{1}{T}\int_{T}f(t-\tau)D_N(\tau)\,\dd\tau \qquad (\tau\to t-\tau) \nonumber \\
-        &=\frac{1}{T}\int_{T}f(t+\tau)D_N(\tau)\,\dd\tau. \qquad (\tau\to t+\tau)
+        &=\frac{1}{T}\int_{T}f(t+\tau)D_N(\tau)\,\dd\tau. \qquad (\tau\to-\tau,\ D_N\text{为偶函数})
     \end{align}
 \end{proof}
 
 在讨论傅里叶级数的收敛性前，先给出两个引理。第一个引理表明Dirichlet核在半周期上积分值为$\displaystyle\frac{T}{2}$，在证明傅里叶级数的逐点收敛性时将用到它。
-\begin{lemma}
+\begin{lemma}\label{lem:dirichlet_half_period}
     \begin{equation}
         \int_{-\frac{T}{2}}^{0}D_N(t)\,\dd t=\int_{0}^{\frac{T}{2}}D_N(t)\,\dd t=\frac{T}{2}.
     \end{equation}
@@ -57,9 +57,9 @@
 \begin{proof}
     \begin{align}
         D_N(t)&=1+2\sum_{k=1}^{N}\cos(k\omega t), \\
-        \int_{0}^{\frac{T}{2}}D_N(t)\,\dd t&=\int_{0}^{\frac{T}{2}}\paren{1+\sum_{k=1}^{N}\cos(k\omega t)}\,\dd t \nonumber \\
-        &=\frac{T}{2}+\sum_{k=1}^{N}\evalat{\frac{\sin(k\omega t)}{k\omega}}{0}{\frac{T}{2}} \nonumber \\
-        &=\frac{T}{2}+\frac{1}{\omega}\sum_{k=1}^{N}\frac{\sin(k\pi)}{k}=\frac{T}{2}.
+        \int_{0}^{\frac{T}{2}}D_N(t)\,\dd t&=\int_{0}^{\frac{T}{2}}\paren{1+2\sum_{k=1}^{N}\cos(k\omega t)}\,\dd t \nonumber \\
+        &=\frac{T}{2}+2\sum_{k=1}^{N}\evalat{\frac{\sin(k\omega t)}{k\omega}}{0}{\frac{T}{2}} \nonumber \\
+        &=\frac{T}{2}+\frac{2}{\omega}\sum_{k=1}^{N}\frac{\sin(k\pi)}{k}=\frac{T}{2}.
     \end{align}
     $D_N(t)$是偶函数，得证。
 \end{proof}
@@ -75,25 +75,25 @@
     \begin{align}
         \abs{f(t)-\sum_{n=-N}^{N}c_n \e^{\im n\omega t}}^2&=\paren{f(t)-\sum_{n=-N}^{N}c_n \e^{\im n\omega t}}\overline{\paren{f(t)-\sum_{n=-N}^{N}c_n \e^{\im n\omega t}}} \nonumber \\
         &=\paren{f(t)-\sum_{n=-N}^{N}c_n \e^{\im n\omega t}}\paren{\overline{f(t)}-\sum_{n=-N}^{N}\overline{c_n}\e^{-\im n\omega t}} \nonumber \\
-        &=|f(t)|^2-\sum_{n=-N}^{N}\paren{\overline{c_n}f(t)\e^{\im n\omega t}+c_n\overline{f(t)}\e^{-\im n\omega t}}+\sum_{m,n=-N}^{N}c_m\overline{c_n}\e^{\im(m-n)\omega t}.
+        &=|f(t)|^2-\sum_{n=-N}^{N}\paren{\overline{c_n}f(t)\e^{-\im n\omega t}+c_n\overline{f(t)}\e^{\im n\omega t}}+\sum_{m,n=-N}^{N}c_m\overline{c_n}\e^{\im(m-n)\omega t}.
     \end{align}
     将上式在一个周期上积分，我们知道
     \begin{equation}
-        \int_{T}f(t)\e^{\im n\omega t}\,\dd t=Tc_n,\quad \int_{T}\e^{\im(m-n)\omega t}\,\dd t=\begin{dcases}
+        \int_{T}f(t)\e^{-\im n\omega t}\,\dd t=Tc_n,\quad \int_{T}\e^{\im(m-n)\omega t}\,\dd t=\begin{dcases}
             0, & \text{if } m\neq n, \\
             T, & \text{if } m=n,
         \end{dcases}
     \end{equation}
     故
     \begin{align}
-        &\int_{T}|f(t)|^2\,\dd t-\sum_{n=-N}^{N}\paren{\overline{c_n}\int_{T}f(t)\e^{\im n\omega t}\,\dd t+c_n\int_{T}\overline{f(t)}\e^{-\im n\omega t}\,\dd t} \nonumber \\
+        &\int_{T}|f(t)|^2\,\dd t-\sum_{n=-N}^{N}\paren{\overline{c_n}\int_{T}f(t)\e^{-\im n\omega t}\,\dd t+c_n\int_{T}\overline{f(t)}\e^{\im n\omega t}\,\dd t} \nonumber \\
         &\quad+\sum_{m,n=-N}^{N}c_m\overline{c_n}\int_{T}\e^{\im(m-n)\omega t}\,\dd t \nonumber \\
         &=\int_{T}|f(t)|^2\,\dd t-T\sum_{n=-N}^{N}(\overline{c_n} c_n+c_n\overline{c_n})+T\sum_{n=-N}^{N}\overline{c_n}c_n \nonumber \\
         &=\int_{T}|f(t)|^2\,\dd t-T\sum_{n=-N}^{N}|c_n|^2.
     \end{align}
     这是非负函数的积分，积分值非负，即
     \begin{equation}
-        \sum_{-\infty}^{\infty}|c_n|^2\leq \frac{1}{T}\int_{T}|f(t)|^2\,\dd t<\infty.
+        \sum_{n=-\infty}^{\infty}|c_n|^2\leq \frac{1}{T}\int_{T}|f(t)|^2\,\dd t<\infty.
     \end{equation}
 \end{proof}
 
@@ -107,13 +107,13 @@
         \lim_{N\to\infty}S_N^f(t_0)=\frac{f(t_0+)+f(t_0-)}{2}.
     \end{equation}
 \end{theorem}
-\begin{proof}
+\begin{proof}由部分和的卷积表示（\cref{prop:fourier_partial_sum_convolution}）及Dirichlet核的半周期积分（\cref{lem:dirichlet_half_period}），用核的偶性将$f$的自变量写成$t_0+\tau$，有
     \begin{align}
-        S_N^f(t_0)-\frac{f(t_0^+)+f(t_0^-)}{2}&=\frac{1}{T}\left(\int_{T}f(t_0-\tau)D_N(\tau)\,\dd\tau\right. \nonumber \\
+        S_N^f(t_0)-\frac{f(t_0^+)+f(t_0^-)}{2}&=\frac{1}{T}\left(\int_{T}f(t_0+\tau)D_N(\tau)\,\dd\tau\right. \nonumber \\
         &\qquad-\left.\int_{0}^{\frac{T}{2}}f(t_0^+)D_N(\tau)\,\dd\tau-\int_{-\frac{T}{2}}^{0}f(t_0^-)D_N(\tau)\,\dd\tau\right) \nonumber \\
-        &=\frac{1}{T}\left(\int_{0}^{\frac{T}{2}}(f(t_0-\tau)-f(t_0^+))D_N(\tau)\,\dd\tau\right. \nonumber \\
-        &\qquad+\left.\int_{-\frac{T}{2}}^{0}(f(t_0-\tau)-f(t_0^-))D_N(\tau)\,\dd\tau\right),
-    \end{align}
+        &=\frac{1}{T}\left(\int_{0}^{\frac{T}{2}}(f(t_0+\tau)-f(t_0^+))D_N(\tau)\,\dd\tau\right. \nonumber \\
+        &\qquad+\left.\int_{-\frac{T}{2}}^{0}(f(t_0+\tau)-f(t_0^-))D_N(\tau)\,\dd\tau\right),
+    \end{align}将Dirichlet核的指数形式\eqref{eq:dirichlet_exponential_quotient}代入两段积分，可以合并为
     \begin{equation}
         S_N^f(t_0)-\frac{f(t_0^+)+f(t_0^-)}{2}=\frac{1}{T}\int_{T}g(t)\paren{\e^{\im(N+1)\omega t}-\e^{-\im N\omega t}}\,\dd t,
     \end{equation}
@@ -134,7 +134,7 @@
 在分段光滑的条件下，容易得到$f'(t)$的傅里叶系数，注意微积分基本定理可以分区间使用：
 \begin{proposition}[导函数的傅里叶系数]
     \label{prop:derivative_fourier_series}
-    设周期函数$f(t)\in PS(\mathbb{R})$的基波角频率为$\omega$，三角形式的傅里叶系数为$\{a_n\}_{n=0}^\infty$和$\{b_n\}_{n=1}^\infty$，复指数形式的傅里叶系数为$\{c_n\}_{n\in\mathbb{Z}}$，则其导函数$f'(t)$的对应的傅里叶系数为：
+    设$f(t)$是连续且分段光滑的周期函数的基波角频率为$\omega$，三角形式的傅里叶系数为$\{a_n\}_{n=0}^\infty$和$\{b_n\}_{n=1}^\infty$，复指数形式的傅里叶系数为$\{c_n\}_{n\in\mathbb{Z}}$，则其导函数$f'(t)$的对应的傅里叶系数为：
     \begin{equation}\label{eq-A-1-19}
         a'_n=n\omega b_n,\quad b'_n=-n\omega a_n,\quad c'_n=\im n\omega c_n.
     \end{equation}
@@ -143,7 +143,7 @@
     以$c_n$为例：
     \begin{align}
         c'_n&=\frac{1}{T}\int_{T}f'(t)\e^{-\im n\omega t}\,\dd t \nonumber \\
-        &=\frac{1}{T}\evalat{f(t)\e^{-\im n\omega t}}{0}{T}+\im n\omega\int_{T}f(t)\e^{-\im n\omega t}\,\dd t \nonumber \\
+        &=\frac{1}{T}\evalat{f(t)\e^{-\im n\omega t}}{0}{T}+\frac{\im n\omega}{T}\int_{T}f(t)\e^{-\im n\omega t}\,\dd t \nonumber \\
         &=\im n\omega c_n.
     \end{align}
 \end{proof}
@@ -162,10 +162,10 @@ $f$的原函数$F$的傅里叶系数同理，并且只要\hyperref[def:piecewise
     直流分量$A_0/2=C_0$仅依赖于不定积分的常数$C$。
 \end{proposition}
 
-分段光滑还能推出傅里叶级数的\textbf{一致收敛性}：
+若周期函数处处连续，分段光滑还能推出傅里叶级数的\textbf{一致收敛性}：
 \begin{theorem}\label{thm:uniform_convergency}
     \begin{equation}
-        f\in PS([0,T])\implies S_N^f(t)\rightrightarrows f(t).
+        f\in C(\mathbb{R})\cap PS([0,T])\implies S_N^f(t)\rightrightarrows f(t).
     \end{equation}
 \end{theorem}
 
@@ -177,12 +177,12 @@ $f$的原函数$F$的傅里叶系数同理，并且只要\hyperref[def:piecewise
     \begin{equation}
         \sum_{n=-\infty}^{\infty}|c_n \e^{\im n\omega t}|=\sum_{n=-\infty}^{\infty}|c_n|<\infty.
     \end{equation}
-    记$c'_n$为$f'$的傅里叶系数，由导函数的傅里叶系数公式知$c'_n=\im n\omega c_n$，
+    记$c'_n$为$f'$的傅里叶系数，由导函数的傅里叶系数公式\eqref{eq-A-1-19}知$c'_n=\im n\omega c_n$，
     \begin{align}
         \sum_{n=-\infty}^{\infty}|c_n|&=|c_0|+\sum_{n\neq 0}\abs{\frac{c'_n}{n\omega}} \nonumber \\
         &\leq |c_0|+\frac{1}{\omega}\paren{\sum_{n\neq 0}\frac{1}{n^2}}^{1/2}\paren{\sum_{n\neq 0}|c'_n|^2}^{1/2}<\infty.
     \end{align}
-    最后一步使用了Cauchy-Schwarz不等式。
+    其中用Cauchy-Schwarz不等式估计乘积，再对$f'$应用\hyperref[lemma:bessel_inequality]{Bessel不等式}。结合逐点收敛性，级数一致收敛于$f$。
 \end{proof}
 
 请读者思考：我们探究了指数形式傅里叶级数收敛的条件，对于三角函数形式的傅里叶级数应该怎么办？
@@ -201,19 +201,19 @@ $f$的原函数$F$的傅里叶系数同理，并且只要\hyperref[def:piecewise
     其中$C$为常数。
 \end{theorem}
 \begin{proof}
-    内闭一致收敛性由分段光滑函数的傅里叶级数收敛定理（\cref{thm:uniform_convergency}）得到。反复使用导函数的傅里叶系数公式（\cref{prop:derivative_fourier_series}），$f^{(p)}(t)$的复指数形式的傅里叶系数为
+    内闭一致收敛性由分段光滑函数的傅里叶级数收敛定理（\cref{thm:uniform_convergency}）得到。反复使用式\eqref{eq-A-1-19}中复指数系数的关系，$f^{(p)}(t)$的复指数形式的傅里叶系数为
     \begin{equation}
         c^{(p)}_k=(\im k\omega)^p c_k,
     \end{equation}
     因此
     \begin{align}
         \max\abs{f(t)-S_N^f(t)}&=\max\abs{\sum_{k=N+1}^{\infty}c_k\e^{\im k\omega t}+\sum_{k=-\infty}^{-(N+1)}c_k\e^{\im k\omega t}} \nonumber \\
-        &\leq\sum_{|k|>N}|c_k|=\sum_{|k|>N}\frac{|c_k^{(p)}|}{(k\omega)^p}.
+        &\leq\sum_{|k|>N}|c_k|=\sum_{|k|>N}\frac{|c_k^{(p)}|}{|k\omega|^p}.
     \end{align}
     由Cauchy不等式可得：
     \begin{align}
-        \sum_{|k|>N}\frac{|c_k^{(p)}|}{(k\omega)^p}&\leq\paren{\sum_{|k|>N}\frac{1}{(k\omega)^{2p}}}^{1/2}\paren{\sum_{|k|>N}|c^{(p)}_k|^2}^{1/2} \nonumber \\
-        &<\frac{1}{\omega^{p}}\paren{\sum_{|k|>N}\frac{1}{k^{2p}}}^{1/2}\paren{\sum_{k\in\mathbb{Z}}|c^{(p)}_k|^2}^{1/2}.
+        \sum_{|k|>N}\frac{|c_k^{(p)}|}{|k\omega|^p}&\leq\paren{\sum_{|k|>N}\frac{1}{(k\omega)^{2p}}}^{1/2}\paren{\sum_{|k|>N}|c^{(p)}_k|^2}^{1/2} \nonumber \\
+        &\leq\frac{1}{\omega^{p}}\paren{\sum_{|k|>N}\frac{1}{k^{2p}}}^{1/2}\paren{\sum_{k\in\mathbb{Z}}|c^{(p)}_k|^2}^{1/2}.
     \end{align}
     $f\in C^p(\mathbb{R})$表明$f^{(p)}(t)$是连续函数，因此$f^{(p)}(t)\in L^2([0,T])$，由\hyperref[lemma:bessel_inequality]{Bessel不等式}可得：
     \begin{equation}
@@ -221,7 +221,7 @@ $f$的原函数$F$的傅里叶系数同理，并且只要\hyperref[def:piecewise
     \end{equation}
     因此
     \begin{equation}
-        \sum_{|k|>N}\frac{|c_k^{(p)}|}{(k\omega)^p}<\frac{\norm{f^{(p)}}_2}{\sqrt{T}\omega^{p}}\paren{\sum_{|k|>N}\frac{1}{k^{2p}}}^{1/2}.
+        \sum_{|k|>N}\frac{|c_k^{(p)}|}{|k\omega|^p}\leq\frac{\norm{f^{(p)}}_2}{\sqrt{T}\omega^{p}}\paren{\sum_{|k|>N}\frac{1}{k^{2p}}}^{1/2}.
     \end{equation}
     利用
     \begin{equation}
@@ -233,6 +233,6 @@ $f$的原函数$F$的傅里叶系数同理，并且只要\hyperref[def:piecewise
     \end{equation}
     因此
     \begin{equation}
-        \max\abs{f(t)-S_N^f(t)}<\frac{2\norm{f^{(p)}}_2}{\sqrt{(2p-1)T}\omega^{p}}\cdot\frac{1}{N^{p-0.5}}.
+        \max\abs{f(t)-S_N^f(t)}\leq\frac{2\norm{f^{(p)}}_2}{\sqrt{(2p-1)T}\omega^{p}}\cdot\frac{1}{N^{p-0.5}}.
     \end{equation}
 \end{proof}

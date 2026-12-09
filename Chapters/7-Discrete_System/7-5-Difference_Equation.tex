@@ -66,7 +66,7 @@
     A^k=(PJP^{-1})^k=PJ^k P^{-1}.
 \end{equation}
 
-Cayley-Hamilton定理（见\refsub{eigenvector}）的内容是，设矩阵$A$的特征多项式为
+\hyperref[thm:cayley_hamilton]{Cayley-Hamilton定理}的内容是，设矩阵$A$的特征多项式为
 \begin{equation}
     p(\lambda)=\det(\lambda I-A)=\sum_{i=0}^{N}c_i\lambda^i,
 \end{equation}
@@ -215,7 +215,7 @@ Cayley-Hamilton定理（见\refsub{eigenvector}）的内容是，设矩阵$A$的
 \begin{equation}
     \mathbf{y}[n+1]=A\mathbf{y}[n]+\mathbf{f}[n],\quad \mathbf{y}_0=\mathbf{y}[0],
 \end{equation}
-两边同时乘以$u[n]$并进行单边z变换，得到
+两边同时乘以$u[n]$，对左侧使用单边z变换的超前移位公式\eqref{eq:unilateral_z_advance}，得到
 \begin{equation}
     z\mathbf{Y}(z)-z\mathbf{y}_0=A\mathbf{Y}(z)+\mathbf{F}(z),
 \end{equation}
@@ -238,7 +238,7 @@ Cayley-Hamilton定理（见\refsub{eigenvector}）的内容是，设矩阵$A$的
     &=\mathcal{Z}^{-1}\braces{\Phi(z)\mathbf{F}(z)}+\mathcal{Z}^{-1}\braces{z\Phi(z)\mathbf{y}_0} \nonumber \\
     &=\mathcal{Z}^{-1}\Bigl\{z^{-1}\mathcal{Z}\{\phi[n]u[n]\}\mathbf{F}(z)\Bigr\}+\phi[n]u[n]\mathbf{y}_0.
 \end{align}
-利用单边z变换的移位性质以及卷积定理，得到
+由延迟移位公式\eqref{eq-7-4-46}和\hyperref[prop:z_convolution_sum]{卷积和定理}，得到
 \begin{align}
     \mathcal{Z}^{-1}\Bigl\{z^{-1}\mathcal{Z}\{\phi[n]u[n]\}\mathbf{F}(z)\Bigr\}&=(\phi[n-1]u[n-1])*(\mathbf{f}[n]u[n]) \nonumber \\
     &=\sum_{i=0}^{n-1}\phi[n-1-i]\mathbf{f}[i] \nonumber \\
@@ -529,7 +529,7 @@ Cayley-Hamilton定理（见\refsub{eigenvector}）的内容是，设矩阵$A$的
     是列满秩的，即$\rank\mathcal{O}=N$。
 \end{theorem}
 
-以上两个定理的证明都与\refsub{state_variable_analysis}中一致。
+这两个秩判据分别对应连续系统的\hyperref[thm:continuous_controllability_rank]{可控性满秩判别法}和\hyperref[thm:continuous_observability_rank]{可观性满秩判别法}，两种情形都可通过对偶系统把可观性化为可控性。
 
 最后，我们使用单边z变换来分析由状态变量方程描述的系统。对方程组
 \begin{equation}
@@ -540,17 +540,17 @@ Cayley-Hamilton定理（见\refsub{eigenvector}）的内容是，设矩阵$A$的
     \end{aligned}
 \end{equation}
 两边同时乘以$u[n]$并做单边z变换，有
-\begin{equation}\label{eq-7-5-55}
-    \begin{aligned}
-        z\mathbf{Q}(z)-z\mathbf{q}_0&=A\mathbf{Q}(z)+B\mathbf{E}(z), \\
-        \mathbf{R}(z)&=C\mathbf{Q}(z)+D\mathbf{E}(z).
-    \end{aligned}
-\end{equation}
-由上述方程组中的第一式，
+\begin{subequations}\label{eq-7-5-55}
+    \begin{align}
+        z\mathbf{Q}(z)-z\mathbf{q}_0&=A\mathbf{Q}(z)+B\mathbf{E}(z),\label{eq:z_state_equation} \\
+        \mathbf{R}(z)&=C\mathbf{Q}(z)+D\mathbf{E}(z).\label{eq:z_output_equation}
+    \end{align}
+\end{subequations}
+从状态方程\eqref{eq:z_state_equation}解出$\mathbf{Q}(z)$，
 \begin{equation}
     \mathbf{Q}(z)=z(zI-A)^{-1}\mathbf{q}_0+(zI-A)^{-1}B\mathbf{E}(z)=z\Phi(z)\mathbf{q}_0+\Phi(z)B\mathbf{E}(z),
 \end{equation}
-将上式代入式\eqref{eq-7-5-55}中的第二式，得到
+将上式代入输出方程\eqref{eq:z_output_equation}，得到
 \begin{align}
     \mathbf{R}(z)&=C\sbr{z\Phi(z)\mathbf{q}_0+\Phi(z)B\mathbf{E}(z)}+D\mathbf{E}(z) \nonumber \\
     &=zC\Phi(z)\mathbf{q}_0+[C\Phi(z)B+D]\mathbf{E}(z).

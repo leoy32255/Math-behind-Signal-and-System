@@ -4,7 +4,7 @@
 \subsection{收敛横坐标和收敛域}\label{sub:converge_abscissa}
 在定义单边拉普拉斯变换时，式\eqref{eq:laplace_exponential_class}要求$\abs{f(t)}\leq C\e^{at}$，这样拉普拉斯积分$\mathcal{L}f(s)=\int_{0}^{\infty}f(t)\e^{-st}\,\dd t$在$\Re(s)>a$上收敛，但是我们不知道这一要求是否是最精确的。本节就来讨论拉普拉斯变换的收敛横坐标和收敛域的问题，并由此给出一些由拉普拉斯变换分析时域性质的方法。
 
-为了寻找收敛横坐标，我们有两种思路：
+本小节中，我们从时域和复频域两个角度，给出收敛横坐标$\sigma_c$的估计方法。
 
 \subsubsection{思路一：从时域出发，分析$\abs{f(t)}$的增长速率}
 由于$f\in\mathcal{E}$，在有限区间上的表现不会影响拉普拉斯积分的收敛性，因此我们只需考虑$t\to\infty$时$f$的增长速率。我们用$\abs{f(t)}\sim C\e^{at}$表示$\abs{f(t)}$与$C\e^{at}$在$t\to\infty$时具有相同增长速率，即
@@ -22,30 +22,45 @@
 \end{equation}
 不存在，但很明显$\mathcal{L}f(s)$在$\Re(s)>1$上收敛。对照这个反例改进这一方法，得到：
 \begin{theorem}
-    设$f\in\mathcal{E}$，则收敛横坐标可由以下公式得到：
+    设$f\in\mathcal{E}$，则收敛横坐标$\sigma_c$满足：
     \begin{equation}\label{eq-5-4-4}
-        \sigma_c=\varlimsup_{t\to\infty}\frac{\ln\abs{f(t)}}{t}.
+        \sigma_c\le\varlimsup_{t\to\infty}\frac{\ln\abs{f(t)}}{t}.
     \end{equation}
 \end{theorem}
 \begin{proof}
+    记
     \begin{equation}
-        \sigma_c=\varlimsup_{t\to\infty}\frac{\ln\abs{f(t)}}{t}\iff\forall\epsilon>0,\ \exists T>0,\ \text{使得}\ \forall t>T,\ \frac{\ln\abs{f(t)}}{t}<\sigma_c+\epsilon,
+        \varlimsup_{t\to\infty}\frac{\ln\abs{f(t)}}{t}=\alpha
     \end{equation}
-    因此$t$充分大时，$\abs{f(t)}<\e^{(\sigma_c+\epsilon)t}$，从而$\mathcal{L}f(s)$在$\Re(s)>\sigma_c+\epsilon$上收敛，$\epsilon$任意，故$\mathcal{L}f(s)$在$\Re(s)>\sigma_c$上收敛。
-
-    另一方面，如果$\exists a'<\sigma_c$，使得$\mathcal{L}f(s)$在$\Re(s)>a'$上收敛，则$\mathcal{L}f(s)$在$\displaystyle\frac{a'+\sigma_c}{2}$上收敛，因此
+    则根据上极限的定义，对于任意$\epsilon>0$，存在$T>0$，使得$t>T$时，有
     \begin{equation}
-        \int_{0}^{\infty}\abs{f(t)}\e^{-\frac{a'+\sigma_c}{2}t}\,\dd t<\infty,
+        \frac{\ln\abs{f(t)}}{t}<\alpha+\epsilon,
     \end{equation}
-    由此可知，$\abs{f(t)}\e^{-\frac{a'+\sigma_c}{2}t}\to 0,\ t\to\infty$，即$t$充分大时，$\abs{f(t)}<\e^{\frac{a'+\sigma_c}{2}t}$，从而
-    \begin{equation}
-        \varlimsup_{t\to\infty}\frac{\ln\abs{f(t)}}{t}\leq\frac{a'+\sigma_c}{2}<\sigma_c.
-    \end{equation}
+    因此$t$充分大时，$\abs{f(t)}<\e^{(\alpha+\epsilon)t}$，从而$\mathcal{L}f(s)$在$\Re(s)\ge\alpha+\epsilon$上收敛，$\epsilon$为任意正数，故$\mathcal{L}f(s)$在$\Re(s)>\alpha$上收敛，即$\sigma_c\le\alpha$。
 \end{proof}
+
+对于我们通常考虑的函数，尤其是常系数线性系统的脉冲响应，上述定理总能取等号。但是，为了说明定理中的不等号不能改进为等号，我们给出如下例子：
+\begin{example}
+    对每个正整数$n$，在区间$I_n=[n-\e^{-n}/2,n+\e^{-n}/2]$上作一个三角峰：令$f$在两端取$0$，在中点$n$取$1$，两侧均作线性插值。在这些区间之外令$f(t)=0$。所得函数连续，且$0\leq f(t)\leq1$，故$f\in\mathcal{E}$。由于每个峰顶都有$f(n)=1$，
+    \[
+        \varlimsup_{t\to\infty}\frac{\ln\abs{f(t)}}{t}=0.
+    \]
+    固定$\sigma=\Re(s)$，考虑区间$I_n$对拉普拉斯积分的贡献：第$n$个三角峰的面积为$\e^{-n}/2$；当$n\to\infty$时，被积函数$\e^{-\sigma(t-n)}$在$t\in I_n$上一致趋于$1$，因此
+    \[
+        \int_{I_n}f(t)\e^{-\sigma t}\,\dd t\sim\frac{1}{2}\e^{-(1+\sigma)n}.
+    \]
+    当$\Re(s)>-1$时，对各峰的贡献求和可知拉普拉斯积分绝对收敛；而在实点$s=-1$，每个峰的贡献趋于$1/2$，故积分发散。因此$\sigma_c=-1$，严格小于峰顶给出的对数增长上极限$0$。
+\end{example}
 
 其实，以上的定理和证明对$\displaystyle\varlimsup_{t\to\infty}\frac{\ln\abs{f(t)}}{t}=\pm\infty$的情形也是成立的，它们分别对应$\mathcal{L}f(s)$无定义和$\mathcal{L}f(s)$为整函数的情形，例如$\e^{t^2}$和$\e^{-t^2}$。
 
 \subsubsection{思路二：从复频域出发，已知$F(s)$在$\Re(s)>a$上是$f$的拉普拉斯变换，讨论它在更大的区域上是否也是$f$的拉普拉斯变换}
+
+这一思路中，我们假设已知复频域函数，推断时域函数对应的单边拉普拉斯变换收敛域，则容易看出，复频域函数的所有极点都必须位于收敛域之外。定义
+\begin{equation}
+    \sigma_s=\sup\braces{\Re(s_j)\in\mathbb{C}\;\middle|\;s_j\text{为}F(s)\text{的奇点}},
+\end{equation}
+则显然有$\sigma_c\geq\sigma_s$，至此我们得到了收敛横坐标的上下界的估计式。下面将说明，多数情况下，$\sigma_c=\sigma_s$，即收敛横坐标通常可以通过分析复频域函数的奇点来确定。
 
 设$\mathcal{L}f(s)$在$\Re(s)>a$上良定义且等于$F(s)$，我们讨论$F(s)$在更大的区域，即$\Re(s)>a'\ (a'<a)$上是否也是$f$的拉普拉斯变换。我们在推导\hyperref[thm:laplace_inversion_1]{单边拉普拉斯反演公式}时处理过类似的情况，因此我们先来看$F(s)$满足这一定理的条件时的情形。
 
@@ -53,10 +68,6 @@
     设$F(s)$是某个函数$f\in\mathcal{E}$的拉普拉斯变换，且对于$\alpha>1$，有：
     \begin{equation}
         \abs{F(s)}\leq C\abs{s}^{-\alpha},\quad \forall\Re(s)>a',
-    \end{equation}
-    令
-    \begin{equation}
-        \sigma_s=\sup\braces{\Re(s_j)\in\mathbb{C}\;\middle|\;s_j\text{为}F(s)\text{的奇点}},
     \end{equation}
     则有$\sigma_c=\sigma_s$。
 \end{theorem}

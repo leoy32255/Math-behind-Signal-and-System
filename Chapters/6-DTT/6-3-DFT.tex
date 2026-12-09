@@ -208,7 +208,7 @@
 \begin{theorem}[离散傅里叶变换的卷积和定理]\label{thm:DFT_conv}
     设$x[n],y[n]$是周期为$N$的序列，其DFT分别为$X[k],Y[k]$，则有
     \begin{align}
-        (x*y)[n]&\xleftrightarrow{\mathrm{DFT}}X[k]Y[k], \\
+        (x*y)[n]&\xleftrightarrow{\mathrm{DFT}}X[k]Y[k],\label{eq:dft_time_convolution} \\
         x[n]y[n]&\xleftrightarrow{\mathrm{DFT}}\frac{1}{N}(X * Y)[k].
     \end{align}
 \end{theorem}
@@ -220,7 +220,7 @@
         &=\DFT(x*y)[k].
     \end{align}
 
-    可以仿照\refsub{convolution}，使用时域卷积定理给出频域卷积定理的证明；也可以直接代入DFT的定义验证：
+    可以仿照\refsub{convolution}，用刚证明的时域卷积式\eqref{eq:dft_time_convolution}给出频域卷积定理的证明；也可以直接代入DFT的定义验证：
     \begin{align}
         \frac{1}{N}(X * Y)[k]&=\frac{1}{N}\sum_{l=0}^{N-1}X[l]Y[k-l] \nonumber \\
         &=\frac{1}{N}\sum_{l=0}^{N-1}\paren{\sum_{n=0}^{N-1}x[n]W_N^{ln}}\paren{\sum_{m=0}^{N-1}y[m]W_N^{k m}W_N^{-lm}} \nonumber \\
@@ -387,12 +387,12 @@
 \end{equation}
 
 将$X(\e^{\im\Omega})$与$\shah_{2\pi/N}$相乘，相当于在$\Omega$轴上以$2\pi/N$为间隔进行采样，在点$\Omega_k=2\pi k/N$处，得到的样值为
-\begin{equation}
+\begin{equation}\label{eq:dtft_dft_grid}
     \sum_{n=0}^{N-1}x[n]\e^{-\im\Omega_k n}=\sum_{n=0}^{N-1}x[n]W_N^{kn},
 \end{equation}
 这正是周期序列$\tilde{x}[n]$的DFT的值$X[k]$。
 
-结合离散傅里叶反演公式可知：对于长为$N$的序列，只要给定了DTFT在$N$个等间隔点处的取值（这相当于对DTFT进行理想采样），就可以完全还原出原序列。
+结合\hyperref[thm:DFT_inv]{离散傅里叶反演公式}可知：对于长为$N$的序列，只要给定了DTFT在$N$个等间隔点处的取值（这相当于对DTFT进行理想采样），就可以完全还原出原序列。
 
 这正是“\textbf{时域周期化，频域采样}”的观点在DTFT上的体现。
 
@@ -421,19 +421,19 @@
 
 \subsubsection{离散傅里叶变换是连续傅里叶变换的逼近}
 
-假设$f(t)$是在时域、频域上同时紧支的连续信号（\cref{thm:time_freq_limit}表明，这样的信号是不存在的，但近似满足这种关系的信号却很多），对$f(t)$进行理想采样时，将得到一个有限长序列$x[n]$\footnote{工程上，只有有限长的数字信号才能够存储和处理，但在信号与系统课程中，我们暂时不考虑量化带来的影响。}，在采样间隔趋向于$0$时，$x[n]$就能很好地还原$f(t)$的特征。下面说明，对$x[n]$的离散傅里叶变换$X[k]$在频域上也能很好地还原$f(t)$的特征。
+以下用有限长序列的DFT近似连续信号的傅里叶变换。由时限与带限不能兼得的结论（\cref{thm:time_freq_limit}），非零信号的时域截断与有效频带都需要考虑误差。工程上只保留有限个采样值$x[n]$\footnote{本节只讨论采样与截断，暂不考虑量化误差。}。
 
-简洁起见，假设$\supp(f)\subset[0,L]$，$\supp(\mathcal{F} f)\subset[-\omega_m,\omega_m]$，取$N$个等间隔点作为采样点，即
+设观察区间为$[0,L]$，取采样间隔$T=L/N$，得到
 \begin{equation}
     x[n]=f\paren{\frac{nL}{N}},\quad n=0,1,\dots,N-1.
 \end{equation}
 
-采样间隔充分小时，采样频率高于Nyquist频率，即频域上周期化时不会产生交叠。因此，离散时间傅里叶变换$X(\e^{\im\Omega})$在$[-\pi,\pi]$范围内就是原函数的傅里叶变换$\mathcal{F} f(\omega)$在$[-\pi/T,\pi/T]$范围内的伸缩，即
+对固定的模拟角频率$\omega$，$T X(\e^{\im\omega T})$正是$\int_0^L f(t)\e^{-\im\omega t}\,\dd t$的左端点Riemann和。若观察区间外的积分可以忽略，并且采样足够密，令$\Omega=\omega T$便有近似关系
 \begin{equation}
-    X(\e^{\im\Omega})=\mathcal{F} f\paren{\frac{\Omega}{T}},\quad \Omega\in[-\pi,\pi].
+    T X(\e^{\im\Omega})\approx\mathcal{F} f\paren{\frac{\Omega}{T}},\quad \Omega\in[-\pi,\pi].
 \end{equation}
 
-因此，DTFT能够完全还原出原函数的频域特征。由于离散傅里叶变换是DTFT在频域上采样的结果，通过零填充的方式，总能使得离散傅里叶变换的频域采样点足够密集，从而很好地还原出原函数的频域特征。
+由式\eqref{eq:dtft_dft_grid}，DFT在等间隔频率上给出这个有限长序列的DTFT。零填充可以加密这些频率点，但时域截断与采样产生的误差仍由观察区间和采样间隔决定。
 
 \subsubsection{频谱泄露}
 
@@ -518,6 +518,6 @@ $x[n]$的奇数项和偶数项都是长度为$N/2$的序列，他们的离散傅
 
 不难想到，离散傅里叶逆变换也能够通过类似的方式进行快速计算。
 
-对于$N$不是$2$的幂次的情况，如果我们希望用DFT作为桥梁去近似计算其他变换的结果，那么可以通过零填充的方式将序列长度扩展到$2$的幂次，从而使用快速傅里叶变换算法进行计算。根据上一小节的内容，零填充能够使我们更好地逼近其他变换的结果。
+对于$N$不是$2$的幂次的情况，如果我们希望用DFT作为桥梁去近似计算其他变换的结果，那么可以通过零填充的方式将序列长度扩展到$2$的幂次，从而使用快速傅里叶变换算法进行计算。由式\eqref{eq:dtft_dft_grid}，增加DFT点数相当于在同一DTFT曲线上加密频率采样。
 
 如果$N$不是$2$的幂次，并且我们希望计算离散傅里叶变换本身，就需要使用其他快速算法。例如，当$N$可以分解为小质数的乘积时，可以进行混合基数快速傅里叶变换；当$N$是质数时，可以使用Bluestein算法或Chirp-Z变换算法；如果仅仅需要计算前几个频点的值，则可以使用Goertzel算法（见\cite{dsp}）。这些算法多数都已经被实现为高效的库函数，可以直接调用。

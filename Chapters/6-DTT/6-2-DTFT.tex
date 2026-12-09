@@ -55,7 +55,7 @@
     \end{equation}
 \end{proposition}
 
-混叠是由于对信号的高频成分处理不当而产生的，混叠所得信号一定为（相对）低频的信号，因为此时错误地使用了“恒等式”来进行信号的复原：
+混叠是由于对信号的高频成分处理不当而产生的，混叠所得信号一定为（相对）低频的信号，因为此时把带限条件下的频谱重建公式\eqref{eq-4-2-5}用于超出这一频带的信号：
 \begin{equation}
     \mathcal{F} f=\chi_{[-\nu_m,\nu_m]}\cdot\paren{\mathcal{F} f*\shah_{1/T}},
 \end{equation}
@@ -64,17 +64,17 @@
 \begin{example}
     序列$x[n]=\cos(n\pi)$的数字角频率为$\Omega=\pi$，假定采样间隔$T=1$，对应的连续信号为$f(t)=\cos(\pi t)$，其模拟角频率为$\omega=\pi$。
 
-    利用\hyperref[thm:shannon_reconstruction]{Shannon采样定理}还原函数，所得连续信号为
+    将这些样值代入\hyperref[thm:shannon_reconstruction]{Shannon插值公式}。按对称主值求和，所得插值函数为
     \begin{equation}
         f_{\mathrm{re}}(t)=\sum_{n=-\infty}^{\infty}\cos(n\pi)\sinc\paren{\frac{t-nT}{T}}=\sum_{n=-\infty}^{\infty}(-1)^n\sinc(t-n),
     \end{equation}
     利用$\sin\pi(t-n)=(-1)^n\sin\pi t$，可得
     \begin{equation}
-        f_{\mathrm{re}}(t)=\frac{\sin\pi t}{\pi}\sum_{n=-\infty}^{\infty}\frac{(-1)^n}{t-n}=\cos(\pi t).
+        f_{\mathrm{re}}(t)=\frac{\sin\pi t}{\pi}\sum_{n=-\infty}^{\infty}\frac{1}{t-n}=\cos(\pi t).
     \end{equation}
-    我们用到了：$\displaystyle\sum_{n=-\infty}^{\infty}\frac{(-1)^n}{t-n}$在主值意义下收敛于$\pi\cot(\pi t)$，可以利用留数定理证明之。
+    这里对$t\notin\mathbb{Z}$按对称主值求和，$\displaystyle\lim_{N\to\infty}\sum_{n=-N}^{N}\frac{1}{t-n}=\pi\cot(\pi t)$；整数点的值由采样值给出。
 
-    还原出的函数是以$\Omega\cdot T=\pi$为模拟角频率的函数。然而，$\cos((2k+1)\pi t),\ k\in\mathbb{N}^*$以采样间隔$T=1$采样后也会得到同样的序列，但由于它们的模拟角频率太高，如果不改变采样点，就无法通过采样序列还原出来。
+    该插值函数的模拟角频率为$\Omega/T=\pi$。在这个临界频率上，叠加任意倍数的$\sin(\pi t)$也不会改变整数点的样值。频率更高的$\cos((2k+1)\pi t)$（$k=1,2,\ldots$）同样产生这个序列，说明仅凭样值无法区分这些连续信号。
 \end{example}
 
 \subsubsection{序列的周期性}
@@ -133,7 +133,7 @@
     f(t)=\frac{1}{2\pi}\int_{-\pi}^{\pi}\mathcal{X}(\Omega)\e^{\im\Omega t}\,\dd\Omega=\mathcal{F}^{-1}\sbr{\mathcal{X}\cdot\chi_{[-\pi,\pi]}}(t).
 \end{equation}
 
-对$f(t)\cdot\shah$做傅里叶变换。由卷积定理，有
+对$f(t)\cdot\shah$做傅里叶变换。用时域乘积的傅里叶变换公式\eqref{eq-2-3-8}，有
 \begin{align}
     \mathcal{F}\sbr{f(t)\cdot\shah}(\Omega)&=\frac{1}{2\pi}\mathcal{F} f(\Omega)*\mathcal{F}\shah \nonumber \\
     &=\paren{\mathcal{X}(\Omega)\chi_{[-\pi,\pi]}}*\shah_{2\pi} \nonumber \\
@@ -184,7 +184,7 @@ DTFT是良定义的，因为
     x[n]\in l^1\implies \sum_{n=-\infty}^{\infty}\abs{x[n]\e^{-\im\Omega n}}\leq \sum_{n=-\infty}^{\infty}|x[n]|<\infty.
 \end{equation}
 
-以上探究$x[n]$的分解与合成的过程，已经指出DTFT的反演公式，它可以看作是\hyperref[thm:z_inverse]{逆z变换公式}在单位圆上的特例。单位圆在收敛域内，是由$x[n]\in l^1$保证的。
+若单位圆位于z变换的开收敛环域内，将$z=\e^{\im\Omega}$代入\hyperref[thm:z_inverse]{逆z变换公式}便得到DTFT反演式。对任意$x\in l^1$，单位圆上的级数都绝对一致收敛，也可以逐项积分取出$x[n]$。
 \begin{theorem}[离散时间傅里叶反演公式]\label{thm:DTFT_inv}
     设$x[n]\in l^1$的DTFT为$X(\e^{\im\Omega})$，则$X(\e^{\im\Omega})$的离散时间傅里叶逆变换(IDTFT)即为$x[n]$，即：
     \begin{equation}\label{eq-6-2-27}
@@ -251,9 +251,9 @@ DTFT的运算性质列举如下：
         \item 频移性质：$\e^{\im\Omega_0 n}x[n]\xleftrightarrow{\mathrm{DTFT}}X(\e^{\im(\Omega-\Omega_0)})$
         \item 共轭性质：$\overline{x[n]}\xleftrightarrow{\mathrm{DTFT}}\overline{X(\e^{-\im\Omega})}$
         \item 反转性质：$x^-[n]\xleftrightarrow{\mathrm{DTFT}}X(\e^{-\im\Omega})$
-        \item 时域卷积和定理：$x[n]*y[n]\xleftrightarrow{\mathrm{DTFT}}X(\e^{\im\Omega})Y(\e^{\im\Omega})$
+        \item 时域卷积和定理：\begin{equation}\label{eq:dtft_time_convolution}x[n]*y[n]\xleftrightarrow{\mathrm{DTFT}}X(\e^{\im\Omega})Y(\e^{\im\Omega}).\end{equation}
         \item 频域卷积定理：$x[n]y[n]\xleftrightarrow{\mathrm{DTFT}}\displaystyle\frac{1}{2\pi}\int_{-\pi}^{\pi}X(\e^{\im\theta})Y(\e^{\im(\Omega-\theta)})\,\dd\theta$
-        \item 频域微分性质：$nx[n]\xleftrightarrow{\mathrm{DTFT}}\im\displaystyle\frac{\dd X(\e^{\im\Omega})}{\dd\Omega}$
+        \item 频域微分性质：若$\sum_{n\in\mathbb{Z}}|nx[n]|<\infty$，则$nx[n]\xleftrightarrow{\mathrm{DTFT}}\im\displaystyle\frac{\dd X(\e^{\im\Omega})}{\dd\Omega}$
     \end{itemize}
 \end{proposition}
 \begin{proof}
@@ -263,13 +263,13 @@ DTFT的运算性质列举如下：
     \end{equation}
     以上性质除最后一条以外全部是z变换的性质在单位圆上的特例。这里仅给出频域微分性质的证明。由于
     \begin{equation}
-        \abs{X(\e^{\im\Omega})}=\abs{\sum_{n=-\infty}^{\infty}x[n]\e^{-\im\Omega n}}\leq \sum_{n=-\infty}^{\infty}|x[n]|=\norm{x[n]}_1<\infty,
+        \sum_{n=-\infty}^{\infty}\abs{-\im n x[n]\e^{-\im\Omega n}}=\sum_{n=-\infty}^{\infty}|nx[n]|<\infty,
     \end{equation}
-    $X(\e^{\im\Omega})$作为一个函数项级数是一致收敛的，因此可以逐项求导：
+    导数级数在整个实轴上一致收敛，因此可以逐项求导：
     \begin{equation}
         \im\frac{\dd X(\e^{\im\Omega})}{\dd\Omega}=\im\sum_{n=-\infty}^{\infty}x[n]\frac{\dd}{\dd\Omega}\e^{-\im\Omega n}=\sum_{n=-\infty}^{\infty}nx[n]\e^{-\im\Omega n}.
     \end{equation}
-    注意它与z域微分性质（\cref{prop:z_operation}）的形式不同。
+    注意它与z域微分公式\eqref{eq:z_frequency_derivative}的形式不同。
 \end{proof}
 
 作为共轭性质的推论，我们有：

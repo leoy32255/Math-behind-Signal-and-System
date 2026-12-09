@@ -1,0 +1,4 @@
+interface:
+  display_name: "添加索引"
+  short_description: "为本书新增或改写的段落补交叉引用，按假设和结论选准同名定理"
+  default_prompt: "用 $add-tex-refs 给我选中的段落添加索引，核对同名定理的适用条件。"

@@ -114,7 +114,7 @@
 \end{example}
 可以看到，同一个复变函数在不同的域上展开，对应不同的表达式，并且在不同类型的收敛域上对应不同类型的信号，其共性是可以用奇点位置判断收敛域。
 
-上例实际上展示了一种求逆z变换的方法，即将$X(z)$做幂级数展开，然后根据幂级数的系数确定$x[n]$。更一般地，$X(z)$是一个真分式函数时，可以通过部分分式分解将$X(z)$表示为若干简单分式之和，然后对每个简单分式进行类似上例的幂级数展开，从而得到$x[n]$。这种方法在实际应用中非常常见，我们将在\refsub{z_inverse}中详细介绍。
+上例实际上展示了一种求逆z变换的方法，即将$X(z)$做幂级数展开，然后根据幂级数的系数确定$x[n]$。更一般地，$X(z)$是一个真分式函数时，可以通过部分分式分解将$X(z)$表示为若干简单分式之和，然后对每个简单分式进行类似上例的幂级数展开，从而得到$x[n]$。
 
 \subsection{z变换的运算性质}\label{sub:z_operation}
 \begin{proposition}[z变换的运算性质]\label{prop:z_operation}
@@ -126,7 +126,7 @@
         \item 指数加权性质：$\displaystyle a^{n}x[n]\xleftrightarrow{\mathcal{Z}}X\paren{\frac{z}{a}}\ (z\neq 0)$，收敛域变为$\abs{a}r<\abs{z}<\abs{a}R$；
         \item 反转性质：$\displaystyle x[-n]\xleftrightarrow{\mathcal{Z}}X\paren{\frac{1}{z}}$；
         \item 升采样定理：$x[n/L]\xleftrightarrow{\mathcal{Z}}X(z^L)$，收敛域变为$r^{1/L}<\abs{z}<R^{1/L}$；
-        \item 降采样定理：$\displaystyle x[nM]\xleftrightarrow{\mathcal{Z}}\frac{1}{M}\sum_{k=0}^{M-1}X\paren{z^{\frac{1}{M}}\e^{-\im\frac{2\pi}{M}k}}$，收敛域为$r^M<\abs{z}<R^M$；
+        \item 降采样定理：$\displaystyle x[nM]\xleftrightarrow{\mathcal{Z}}\frac{1}{M}\sum_{k=0}^{M-1}X\paren{z^{\frac{1}{M}}\e^{-\im\frac{2\pi}{M}k}}$，收敛域至少包含$r^M<\abs{z}<R^M$；
         \item z域微分性质：$\displaystyle nx[n]\xleftrightarrow{\mathcal{Z}}-z\frac{\dd X(z)}{\dd z}$。
     \end{itemize}
 \end{proposition}
@@ -156,7 +156,7 @@
     \end{equation}
 
     2.\ z域微分：在Laurent级数的收敛域内，级数是内闭一致收敛的，因此可以逐项求导，即
-    \begin{equation}
+    \begin{equation}\label{eq:z_frequency_derivative}
         -z\frac{\dd X(z)}{\dd z}=-z\frac{\dd}{\dd z}\paren{\sum_{n=-\infty}^{\infty}x[n]z^{-n}}=-z\sum_{n=-\infty}^{\infty}x[n](-n)z^{-n-1}=\sum_{n=-\infty}^{\infty}nx[n]z^{-n}.
     \end{equation}
 \end{proof}
@@ -169,7 +169,7 @@
     \end{equation}
 \end{definition}
 类似连续信号的卷积定理，有：
-\begin{proposition}[卷积和定理]
+\begin{proposition}[卷积和定理]\label{prop:z_convolution_sum}
     在$X(z)$与$Y(z)$共同的收敛域内，有
     \begin{equation}
         x[n]*y[n]\xleftrightarrow{\mathcal{Z}}X(z)Y(z).
@@ -215,7 +215,7 @@
 本小节介绍亚纯函数来为逆z变换做准备。逆z变换即由$X(z)$求$x[n]$，根据Laurent级数展开的唯一性，容易想到有两种常用的方法：
 \begin{itemize}
     \item 将$X(z)$展开为Laurent级数，直接读取系数；
-    \item 利用留数的计算公式，$z^{n-1}X(z)=\sum_{m=-\infty}^{\infty}x[m]z^{n-m-1}$在$z=0$处的留数即为$x[n]$。
+    \item 对$z^{n-1}X(z)$沿收敛环域内绕原点正向一周的圆积分，取出Laurent级数中$z^{-1}$的系数$x[n]$。若被积函数在圆内亚纯，也可用\hyperref[thm:residue]{留数定理}计算。
 \end{itemize}
 
 在前面的\cref{exmp:ROC}中，我们已经展示了前一种方法，可以看出，在完成部分分式展开之后，这个方法是非常有效的。但是，在$X(z)$收敛域不同的情况下展开，我们得到了三种Laurent级数，这似乎与Laurent级数的唯一性矛盾；在$x[n]$为右边信号的情况下，展开式的负幂次项构成级数，$z=0$为本性奇点，这与原信号在$z=0$处全纯的结果矛盾。实际上，这是因为在收敛域不是$\abs{z}<1/2$的情况下，我们将分式$1/(2z-1)$展开为负幂次项级数时，是在做$z=\infty$处的Laurent展开，这样展开得到的Laurent级数不能用来判定$z=0$处的奇点类型。
@@ -316,7 +316,7 @@ $f(z)$在$\infty$处的性质是通过$f(1/z)$在$z=0$处的性质来研究的�
 \begin{example}
     设$X(z)=\e^{1/z}$，求$x[n]$。
 
-    解：$X(z)$在$z=0$处有本性奇点，因此不能使用留数计算（注意我们获得留数计算公式的方法，是将Laurent级数乘以$z^{n-1}$，从而化为Taylor级数）。但它的展开式很容易获得：
+    解：$X(z)$在$z=0$处有本性奇点，有限阶极点的留数公式不适用。这里直接从Laurent展开读取系数：
     \begin{equation}
         X(z)=\sum_{n=0}^{\infty}\frac{1}{n!}z^{-n},
     \end{equation}
@@ -440,30 +440,30 @@ $n<-1$时，\textbf{无穷远处的留数为$0$}，这并不是偶然现象，�
 
 注意到上个例子中我们可以选取两条一样的围道，只要它处于收敛域内，即$1<r=R<2$。由此我们可以总结出逆z变换的一般方法：
 \begin{theorem}[逆z变换，留数定理方法]\label{thm:z_inverse}
-    设序列$x[n]$的z变换为$X(z)\in\mathcal{M}(\hat{\mathbb{C}})$（即它是有理函数），其收敛域为$r<\abs{z}<R$，任取围道$C\subset\mathcal{A}_0(r,R)$，则有
+    设序列$x[n]$的z变换为$X(z)$，其收敛域为$r<\abs{z}<R$，取环域内绕原点正向一周的简单闭曲线$C$，则有
     \begin{equation}\label{eq-6-1-55}
         x[n]=\mathcal{Z}^{-1}X[n]=\frac{1}{2\pi\im}\oint_{C}X(z)z^{n-1}\,\dd z.
     \end{equation}
 \end{theorem}
 
-前面的几个例子已经说明了它的道理，但严格的证明写起来较为复杂，因此本书不再单独给出证明。围道的任意性是由Cauchy积分定理保证的，因为$X(z)$在$\mathcal{A}_0(r,R)$内全纯。请读者注意：$z^{n-1}\ (n<0)$可能会在$z=0$处产生高阶极点，此时就必须转化为计算围道外的留数，但无需考虑$\infty$处的留数。
+在收敛环域内沿$C$逐项积分，只有$z^{-1}$项的积分为$2\pi\im$，即得上式。若$X$是有理函数，还可用留数定理计算该积分；当原点的极点阶数较高时，也可改算围道外的留数，并计入无穷远点的贡献。
 
 \subsection{z域卷积定理}\label{sub:z_convolution}
 
-利用上述逆z变换公式，我们还可以得到\textbf{z域卷积定理}：
+利用上一小节的\hyperref[thm:z_inverse]{逆z变换公式}，我们还可以得到\textbf{z域卷积定理}：
 \begin{theorem}[z域卷积定理]
-    设序列$x[n],y[n]$的z变换分别为$X(z),Y(z)$，收敛域分别为$\mathcal{A}_0(r_1,R_1),\ \mathcal{A}_0(r_2,R_2)$，则在$\mathcal{A}_0(r_1 r_2,R_1 R_2)$内取围道$C$，有
+    设序列$x[n],y[n]$的z变换分别为$X(z),Y(z)$，收敛域分别为$\mathcal{A}_0(r_1,R_1),\ \mathcal{A}_0(r_2,R_2)$，则对$r_1r_2<|z|<R_1R_2$，取半径$\rho$满足$\max(r_1,|z|/R_2)<\rho<\min(R_1,|z|/r_2)$的正向圆周$C$（$r_2=0$时将$|z|/r_2$理解为$+\infty$），有
     \begin{equation}
         x[n]y[n]\xleftrightarrow{\mathcal{Z}}\frac{1}{2\pi\im}\oint_{C}X(\nu)Y\paren{\frac{z}{\nu}}\nu^{-1}\,\dd\nu.
     \end{equation}
 \end{theorem}
 \begin{proof}
-    对于收敛域，可以用z变换的收敛域公式\eqref{eq-6-1-8}验证：
+    由收敛半径公式\eqref{eq-6-1-8}和非负数列乘积的上极限不等式，乘积序列的内、外半径分别满足
     \begin{align}
-        r & =\varlimsup_{n\to\infty}\abs{x[n]y[n]}^{\frac{1}{n}}=\varlimsup_{n\to\infty}\abs{x[n]}^{\frac{1}{n}}\cdot\varlimsup_{n\to\infty}\abs{y[n]}^{\frac{1}{n}}=r_1 r_2,                                            \\
-        R & =\paren{\varlimsup_{n\to\infty}\abs{x[-n]y[-n]}^{\frac{1}{n}}}^{-1}=\paren{\varlimsup_{n\to\infty}\abs{x[-n]}^{\frac{1}{n}}}^{-1}\cdot\paren{\varlimsup_{n\to\infty}\abs{y[-n]}^{\frac{1}{n}}}^{-1}=R_1 R_2.
+        r & =\varlimsup_{n\to\infty}\abs{x[n]y[n]}^{\frac{1}{n}}\leq\varlimsup_{n\to\infty}\abs{x[n]}^{\frac{1}{n}}\cdot\varlimsup_{n\to\infty}\abs{y[n]}^{\frac{1}{n}}=r_1 r_2,                                            \\
+        R & =\paren{\varlimsup_{n\to\infty}\abs{x[-n]y[-n]}^{\frac{1}{n}}}^{-1}\geq\paren{\varlimsup_{n\to\infty}\abs{x[-n]}^{\frac{1}{n}}}^{-1}\cdot\paren{\varlimsup_{n\to\infty}\abs{y[-n]}^{\frac{1}{n}}}^{-1}=R_1 R_2.
     \end{align}
-    在$\mathcal{A}_0(r_1 r_2,R_1 R_2)$内取围道$C$，则对于任意$\nu\in C$，都有$\nu\in\mathcal{A}_0(r_1,R_1)$，且$z/\nu\in\mathcal{A}_0(r_2,R_2)$，因此$X(\nu),Y(z/\nu)$均全纯。由上述逆z变换公式，有
+    这保证了上述$z$处的收敛。对选定的半径$\rho$，$X(\nu)$与$Y(z/\nu)$的Laurent级数均在$C$上绝对一致收敛，沿圆周积分会选出$\nu^{-1}$的系数：
     \begin{align}
         \oint_{C}X(\nu)Y\paren{\frac{z}{\nu}}\nu^{-1}\,\dd\nu & =\oint_{C}\paren{\sum_{m=-\infty}^{\infty}x[m]\nu^{-m}}\paren{\sum_{k=-\infty}^{\infty}y[k]\paren{\frac{z}{\nu}}^{-k}}\nu^{-1}\,\dd\nu\nonumber \\
                                                               & =\sum_{m=-\infty}^{\infty}\sum_{k=-\infty}^{\infty}x[m]y[k]z^{-k}\oint_{C}\nu^{-(m-k+1)}\,\dd\nu\nonumber                                       \\

@@ -89,7 +89,7 @@
 
 \subsection{离散系统的系统函数}\label{sub:discrete_system_function}
 
-在上一小节中，我们得到卷积和公式\eqref{eq-7-1-12}，即$r[n]=(h*e)[n]$。对等式两边做z变换，得到
+在上一小节中，我们得到卷积和公式\eqref{eq-7-1-12}，即$r[n]=(h*e)[n]$。对等式两边做z变换，由\hyperref[prop:z_convolution_sum]{卷积和定理}得到
 \begin{equation}
     R(z)=H(z)E(z),
 \end{equation}
@@ -101,7 +101,7 @@
     \end{equation}
 \end{definition}
 
-离散系统与连续系统的系统函数分析方法是类似的：一般来说，我们考虑的离散系统的系统函数为有理函数，可以绘制系统函数的零极点图，并通过它来分析系统的滤波特性、稳定性、因果性等时域特性；此外，\textbf{系统流图与Mason增益公式对于离散系统仍然适用}，系统的串联（级联）、并联与反馈的定义与连续系统完全一致，信号流图的标准型也仍然适用于离散系统，因此\refsec{Signal_Flow_Graph}中的内容不再单独讨论。
+离散系统与连续系统的系统函数分析方法是类似的：一般来说，我们考虑的离散系统的系统函数为有理函数，可以绘制系统函数的零极点图，并通过它来分析系统的滤波特性、稳定性、因果性等时域特性；此外，\textbf{信号流图与\hyperref[thm:mason_matrix_gain]{Mason增益公式}对于离散系统仍然适用}，系统的串联（级联）、并联与反馈的定义与连续系统完全一致，信号流图的标准型也仍然适用于离散系统，因此\refsec{Signal_Flow_Graph}中的内容不再单独讨论。
 
 与连续系统不同的是，连续系统的分析通常使用双边拉普拉斯变换，其收敛域是带状区域$\sigma_c<\Re(s)<\Sigma_c$；而离散系统的分析通常使用双边z变换，其收敛域是环状区域$r<|z|<R$。%这使得离散系统的稳定性的z域判则不同于连续系统。
 
@@ -116,10 +116,10 @@
     类比连续系统，容易理解因果性与上述条件的等价性，首先来验证卷积和也具有类似于卷积的“支集相加”性质：设序列$x[n],y[n]$分别在区间$[n_1,n_2]$与$[m_1,m_2]$内非零，而在其他位置均为$0$，则
     \begin{align}
         (x*y)[n]&=\sum_{k=-\infty}^{\infty}x[k]y[n-k], \\
-        (x*y)[n]\neq 0&\iff k\in[n_1,n_2],\ n-k\in[m_1,m_2]\iff n\in[n_1+m_1,n_2+m_2].
+        (x*y)[n]\neq 0&\implies \exists k\in[n_1,n_2],\ n-k\in[m_1,m_2]\implies n\in[n_1+m_1,n_2+m_2].
     \end{align}
 
-    对于离散系统，如果它是因果的，那么对于任意激励信号$e[n]$，响应$r[n]$都满足$r[n]=0,\ n<0$，因此单位脉冲响应也满足$h[n]=0,\ n<0$；反之，如果单位脉冲响应满足$h[n]=0,\ n<0$，则对于任意激励信号$e[n]$，响应$r[n]=(h*e)[n]$在$n<0$时为$0$，因此系统是因果的。
+    对因果线性时不变系统，单位脉冲激励在$n<0$时为零，故其零状态响应$h[n]$也在$n<0$时为零。反过来，若$h[k]=0$对$k<0$成立，卷积和式\eqref{eq-7-1-12}只含$e[n-k]$（$k\geq0$），故当前响应仅取决于当前和过去的激励。
 \end{proof}
 
 \begin{proposition}[因果性的z域判则]\label{prop:causal_z}
@@ -130,7 +130,7 @@
 
 \subsubsection{稳定性}
 
-\begin{proposition}[稳定性的时域判则]
+\begin{proposition}[稳定性的时域判则]\label{prop:discrete_time_stability}
     一个离散系统是稳定系统当且仅当$h\in l^1(\mathbb{Z})$。
 \end{proposition}
 \begin{proof}
@@ -162,13 +162,13 @@
     $e\in l^{\infty}(\mathbb{Z})$，但$r\notin l^{\infty}(\mathbb{Z})$，系统不稳定。
 \end{proof}
 
-对稳定性的时域判据做z变换，立即得到：
+由稳定性的时域判据，$\sum_n|h[n]|<\infty$，这恰好是系统函数的z变换级数在单位圆上绝对收敛的条件：
 
 \begin{proposition}[稳定性的z域判则]\label{prop:stability_z}
-    一个离散系统是稳定系统当且仅当其系统函数的收敛域包含单位圆。
+    一个离散系统是稳定系统当且仅当其单位脉冲响应的z变换级数在单位圆上绝对收敛。
 \end{proposition}
 
-综上，对于离散线性时不变系统，因果且稳定就等价于其系统函数的收敛域包含以下区域：
+综上，对于离散线性时不变系统，因果且稳定就等价于其单位脉冲响应的z变换级数在以下区域绝对收敛，并在无穷远点取有限值：
 \begin{equation}
     \braces{z\in\hat{\mathbb{C}}\;\middle|\;|z|\geq 1}.
 \end{equation}
